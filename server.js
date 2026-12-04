@@ -171,7 +171,17 @@ function serveStatic(req, res, url) {
   const base = path.basename(file);
   if (!file.startsWith(__dirname) || base.startsWith('.') || NEVER_SERVE.has(base)) { res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Forbidden'); }
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Not found'); }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+  const ext = path.extname(file).toLowerCase();
+  if (ext === '.html') {
+    let html = fs.readFileSync(file, 'utf8');
+    if (html.indexOf('auth.js') === -1) {
+      const tag = '<script src="auth.js"></script>';
+      html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, tag + '</body>') : html + tag;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return res.end(html);
+  }
+  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 }
 
