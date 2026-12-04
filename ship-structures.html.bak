@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA academic reference for Ship Structures and Materials.">
+  <title>Ship Structures & Materials | MARITERRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ship-structures.css">
+  <script src="ship-structures.js" defer></script>
+</head>
+
+<body class="ship-structures-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ocean-grid"></div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-symbol">M</span>
+      <span>MARITERRA<small>MARITIME KNOWLEDGE</small></span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+    </nav>
+
+    <a class="header-back" href="academics.html">← Academic Hub</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> SHIP CONSTRUCTION · DISCIPLINE 15</div>
+
+        <h1>SHIP STRUCTURES <span>& MATERIALS</span></h1>
+
+        <p class="hero-description">
+          The engineering science behind ship strength, structural integrity,
+          marine materials, fatigue, corrosion and structural performance.
+        </p>
+
+        <div class="hero-meta">
+          <span><b>15</b> / 22 DISCIPLINES</span>
+          <span>ENGINEERING REFERENCE</span>
+          <span>MARITERRA ACADEMIC HUB</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#learning" class="primary-btn">Explore the discipline <span>↗</span></a>
+          <a href="#references" class="secondary-btn">Academic references</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="images/ship-structures-hero.png"
+          alt="Modern cargo vessel with visible internal structural framework"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+        >
+        <div class="hero-fallback">
+          <span>⚓</span>
+          <strong>SHIP STRUCTURAL ENGINEERING</strong>
+          <small>HULL · FRAMES · STRENGTH · MATERIALS</small>
+        </div>
+        <div class="visual-ring ring-one"></div>
+        <div class="visual-ring ring-two"></div>
+        <div class="visual-label label-top">STRUCTURAL INTEGRITY</div>
+        <div class="visual-label label-bottom">MARINE ENGINEERING SYSTEMS</div>
+      </div>
+    </section>
+
+    <section class="overview-strip">
+      <div><strong>01</strong><span>STRUCTURAL DESIGN</span></div>
+      <div><strong>02</strong><span>STRENGTH ANALYSIS</span></div>
+      <div><strong>03</strong><span>MARINE MATERIALS</span></div>
+      <div><strong>04</strong><span>INTEGRITY & INSPECTION</span></div>
+    </section>
+
+    <section class="intro-section section-wrap">
+      <div class="section-heading">
+        <span class="section-kicker">DISCIPLINE OVERVIEW</span>
+        <h2>Understanding the <span>Ship as a Structure</span></h2>
+      </div>
+
+      <p class="intro-text">
+        A ship is a complex load-bearing structure exposed to hydrostatic pressure,
+        wave-induced loads, cargo forces, machinery vibration, temperature variation
+        and a continuously aggressive marine environment. Its structural design
+        requires the integration of mechanics, material science, fabrication,
+        classification requirements, inspection and life-cycle maintenance.
+      </p>
+
+      <div class="principle-grid">
+        <article class="principle-card">
+          <span class="principle-icon">⌁</span>
+          <h3>Structural Mechanics</h3>
+          <p>Understand loads, stress fields, deformation, stability and failure mechanisms.</p>
+        </article>
+        <article class="principle-card">
+          <span class="principle-icon">◈</span>
+          <h3>Material Engineering</h3>
+          <p>Evaluate steel, aluminium, composites, weldability and marine degradation.</p>
+        </article>
+        <article class="principle-card">
+          <span class="principle-icon">⌬</span>
+          <h3>Structural Integrity</h3>
+          <p>Connect design, construction, inspection, repairs and operational life.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="learning-section section-wrap" id="learning">
+      <div class="section-heading">
+        <span class="section-kicker">ACADEMIC LEARNING SYSTEM</span>
+        <h2>Explore the <span>Learning Modules</span></h2>
+        <p>Fourteen connected engineering topics, from structural fundamentals to damage assessment.</p>
+      </div>
+
+      <div class="learning-layout">
+        <aside class="learning-sidebar">
+          <div class="sidebar-title">DISCIPLINE CONTENT</div>
+          <div id="module-navigation" class="module-navigation"></div>
+
+          <div class="progress-card">
+            <div class="progress-label">
+              <span>YOUR PROGRESS</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+            <small id="progress-count">0 of 14 modules completed</small>
+          </div>
+        </aside>
+
+        <div class="lesson-area">
+          <div id="lesson-content" class="lesson-content" aria-live="polite">
+            <div class="loading-state">Preparing Ship Structures & Materials...</div>
+          </div>
+
+          <div class="lesson-controls">
+            <button type="button" id="previous-module" class="secondary-btn">← Previous</button>
+            <button type="button" id="complete-module" class="complete-btn">Mark as completed ✓</button>
+            <button type="button" id="next-module" class="primary-btn">Next module →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="engineering-lab section-wrap" id="engineering-lab">
+      <div class="section-heading">
+        <span class="section-kicker">INTERACTIVE ENGINEERING LAB</span>
+        <h2>Structural <span>Calculation Tools</span></h2>
+        <p>Educational calculations based on simplified engineering models.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <div class="calculator-panel">
+          <div class="calculator-tabs">
+            <button class="calc-tab active" data-calc="stress" type="button">Normal Stress</button>
+            <button class="calc-tab" data-calc="bending" type="button">Bending Stress</button>
+            <button class="calc-tab" data-calc="strain" type="button">Strain</button>
+            <button class="calc-tab" data-calc="fatigue" type="button">Miner's Rule</button>
+          </div>
+
+          <form id="engineering-calculator" novalidate>
+            <div id="calculator-fields"></div>
+            <button class="primary-btn calculate-btn" type="submit">Calculate result ↗</button>
+          </form>
+        </div>
+
+        <div class="calculator-result" aria-live="polite">
+          <span class="result-kicker">ENGINEERING OUTPUT</span>
+          <div id="calculation-result">
+            <span class="result-symbol">∑</span>
+            <h3>Awaiting input</h3>
+            <p>Select a calculation, enter valid values and run the model.</p>
+          </div>
+          <div class="result-note">
+            <strong>Engineering limitation</strong>
+            <p>These simplified tools are for learning. They do not replace approved class calculations, detailed structural analysis or professional verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study-section section-wrap">
+      <div class="section-heading">
+        <span class="section-kicker">ENGINEERING IN PRACTICE</span>
+        <h2>Structural <span>Failure Analysis</span></h2>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <div class="case-number">CASE 01</div>
+          <h3>Fatigue Cracking at Welded Connections</h3>
+          <p>Investigate stress concentration, cyclic loading, crack initiation and inspection strategy.</p>
+          <span class="case-tag">FATIGUE · FRACTURE</span>
+        </article>
+        <article class="case-card">
+          <div class="case-number">CASE 02</div>
+          <h3>Corrosion-Related Plate Deterioration</h3>
+          <p>Evaluate thickness reduction, corrosion patterns, remaining strength and repair decisions.</p>
+          <span class="case-tag">CORROSION · SURVEY</span>
+        </article>
+        <article class="case-card">
+          <div class="case-number">CASE 03</div>
+          <h3>Hull Structural Damage</h3>
+          <p>Examine local deformation, load redistribution, damage extent and temporary versus permanent repairs.</p>
+          <span class="case-tag">DAMAGE · REPAIR</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="assessment-section section-wrap" id="assessment">
+      <div class="section-heading">
+        <span class="section-kicker">KNOWLEDGE ASSESSMENT</span>
+        <h2>Test Your <span>Engineering Understanding</span></h2>
+        <p>Twenty questions covering structural mechanics, materials and integrity.</p>
+      </div>
+
+      <div id="quiz-container" class="quiz-container">
+        <div class="quiz-start">
+          <span class="quiz-symbol">✧</span>
+          <h3>Ship Structures Assessment</h3>
+          <p>20 questions · Automatic grading · Answer explanations</p>
+          <button id="start-quiz" class="primary-btn" type="button">Start assessment →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="references-section section-wrap" id="references">
+      <div class="section-heading">
+        <span class="section-kicker">ACADEMIC REFERENCES</span>
+        <h2>Technical <span>Knowledge Sources</span></h2>
+        <p>Official regulatory instruments, classification material and technical guidance.</p>
+      </div>
+
+      <div id="references-container" class="references-grid"></div>
+
+      <div class="reference-disclaimer">
+        <strong>Scope and applicability</strong>
+        <p>
+          Regulatory instruments and classification rules have defined scopes,
+          vessel types, construction dates and applicability conditions. Always
+          consult the current edition and the applicable flag, class and statutory
+          requirements for a real vessel.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">MARITERRA</a>
+    <p>Advancing Maritime Knowledge & Engineering Understanding</p>
+    <span>SHIP STRUCTURES & MATERIALS · DISCIPLINE 15</span>
+  </footer>
+</body>
+</html>

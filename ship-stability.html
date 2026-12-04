@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA academic discipline: Ship Stability and Hydrodynamics.">
+  <title>Ship Stability & Hydrodynamics | MARITERRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ship-stability.css">
+  <script src="ship-stability.js" defer></script>
+</head>
+<body class="stability-page">
+  <div class="ocean-background" aria-hidden="true">
+    <div class="star-field"></div>
+    <div class="storm-glow"></div>
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+    <div class="wave wave-three"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-mark">M</span>
+      <span>MARITERRA<small>MARITIME KNOWLEDGE</small></span>
+    </a>
+    <nav class="top-links">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+    </nav>
+    <a class="hub-button" href="academics.html">DISCIPLINE HUB ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> NAVAL ARCHITECTURE • MARINE HYDRODYNAMICS</div>
+        <h1>SHIP STABILITY <span>&</span><br>HYDRODYNAMICS</h1>
+        <p class="hero-lead">
+          From hydrostatic equilibrium to nonlinear ship motions and computational
+          fluid dynamics — understand how a vessel floats, responds, survives and moves.
+        </p>
+        <div class="hero-tags">
+          <span>18 ACADEMIC MODULES</span><span>ENGINEERING CALCULATORS</span><span>20-QUESTION ASSESSMENT</span>
+        </div>
+        <a class="primary-cta" href="#learning">EXPLORE THE DISCIPLINE <span>↓</span></a>
+      </div>
+
+      <div class="hero-visual">
+        <img src="images/ship-stability-cover.png"
+             alt="Ship stability and hydrodynamics engineering illustration"
+             class="hero-image"
+             data-image-detail="A ship viewed in a dynamic marine environment. This cover introduces the relationship between hull geometry, buoyancy, stability, waves and vessel response.">
+        <div class="hero-image-shade"></div>
+        <div class="hero-caption">
+          <span>01 / 18</span>
+          <strong>THE SCIENCE OF A SHIP IN WATER</strong>
+          <small>HYDROSTATICS • DYNAMICS • PERFORMANCE</small>
+        </div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="floating-symbol symbol-a">∇</div>
+        <div class="floating-symbol symbol-b">GZ</div>
+        <div class="floating-symbol symbol-c">ρ</div>
+      </div>
+    </section>
+
+    <section class="metrics-strip">
+      <div><strong>18</strong><span>LEARNING MODULES</span></div>
+      <div><strong>04</strong><span>ENGINEERING CALCULATORS</span></div>
+      <div><strong>06</strong><span>OPERATIONAL CASE STUDIES</span></div>
+      <div><strong>10</strong><span>ACADEMIC REFERENCES</span></div>
+    </section>
+
+    <section class="intro-section">
+      <div class="section-kicker">DISCIPLINE OVERVIEW</div>
+      <h2>Beyond floating. <span>Understanding vessel behaviour.</span></h2>
+      <p>
+        Ship stability and hydrodynamics combine naval architecture, fluid mechanics,
+        structural response and marine operations. The discipline examines equilibrium,
+        intact and damaged stability, resistance, propulsion interaction, seakeeping,
+        manoeuvring and numerical flow simulation.
+      </p>
+      <div class="notice">
+        <strong>Engineering-use notice</strong>
+        The educational calculators and examples on this page are simplified learning
+        tools. They are not approved stability software and must never replace the
+        vessel's approved stability booklet, loading computer, class requirements,
+        statutory criteria or advice from a qualified naval architect.
+      </div>
+    </section>
+
+    <section class="workspace" id="learning">
+      <aside class="discipline-sidebar">
+        <div class="sidebar-heading">
+          <span class="section-kicker">DISCIPLINE INDEX</span>
+          <span class="sidebar-count">18 MODULES</span>
+        </div>
+        <div class="progress-card">
+          <div class="progress-top"><span>Learning progress</span><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <small id="progress-label">0 of 18 modules completed</small>
+        </div>
+        <div id="discipline-index" class="module-index">
+          <p class="loading-message">Loading academic modules...</p>
+        </div>
+        <button class="reset-progress" id="reset-progress" type="button">↺ Reset learning progress</button>
+      </aside>
+
+      <div class="learning-main">
+        <div class="module-topline">
+          <span id="module-number">MODULE 01 / 18</span>
+          <span class="live-label"><i></i> ACADEMIC LEARNING MODE</span>
+        </div>
+        <div id="module-content" aria-live="polite">
+          <div class="module-loading">
+            <div class="loader-ring"></div>
+            <p>Preparing engineering knowledge...</p>
+          </div>
+        </div>
+        <div class="module-navigation">
+          <button id="previous-module" class="secondary-button" type="button">← Previous module</button>
+          <button id="complete-module" class="secondary-button complete-button" type="button">Mark as completed ✓</button>
+          <button id="next-module" class="primary-button" type="button">Next module →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-library section-block">
+      <div class="section-kicker">ENGINEERING VISUAL LIBRARY</div>
+      <h2>See the physics. <span>Read the engineering.</span></h2>
+      <p class="section-intro">Select an illustration to inspect its engineering meaning, key variables and practical use.</p>
+      <div class="visual-grid">
+        <button class="visual-card" type="button" data-visual="hydrostatic">
+          <img src="images/hydrostatic-engineering.png" alt="Ship hydrostatic engineering diagram">
+          <span class="visual-card-overlay"><small>HYDROSTATICS</small><strong>Hydrostatic Properties</strong><em>OPEN ENGINEERING NOTES ↗</em></span>
+        </button>
+        <button class="visual-card" type="button" data-visual="gz">
+          <img src="images/righting-arm-dynamics.png" alt="Ship righting arm and GZ curve">
+          <span class="visual-card-overlay"><small>STABILITY</small><strong>Righting Arm & GZ Curve</strong><em>OPEN ENGINEERING NOTES ↗</em></span>
+        </button>
+        <button class="visual-card" type="button" data-visual="motions">
+          <img src="images/ship-motions-seakeeping.png" alt="Ship motions in waves">
+          <span class="visual-card-overlay"><small>SEAKEEPING</small><strong>Ship Motions in Waves</strong><em>OPEN ENGINEERING NOTES ↗</em></span>
+        </button>
+        <button class="visual-card" type="button" data-visual="cfd">
+          <img src="images/ship-cfd-simulation.png" alt="Ship CFD flow simulation">
+          <span class="visual-card-overlay"><small>NUMERICAL HYDRODYNAMICS</small><strong>Computational Fluid Dynamics</strong><em>OPEN ENGINEERING NOTES ↗</em></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="calculator-section section-block" id="calculators">
+      <div class="section-kicker">INTERACTIVE ENGINEERING LAB</div>
+      <h2>Engineering <span>calculators.</span></h2>
+      <p class="section-intro">Enter consistent SI or maritime units as indicated. Results are educational estimates.</p>
+      <div class="calculator-grid">
+        <article class="calculator-card">
+          <div class="calculator-icon">∇</div>
+          <h3>Displacement & GM</h3>
+          <p>Estimate displacement, BM and initial GM from simplified hydrostatic inputs.</p>
+          <label>Water density (kg/m³)<input id="hydro-rho" type="number" value="1025" min="1" step="any"></label>
+          <label>Displaced volume ∇ (m³)<input id="hydro-volume" type="number" value="12000" min="0.01" step="any"></label>
+          <label>Waterplane inertia I (m⁴)<input id="hydro-inertia" type="number" value="85000" min="0" step="any"></label>
+          <label>KB (m)<input id="hydro-kb" type="number" value="3.8" step="any"></label>
+          <label>KG (m)<input id="hydro-kg" type="number" value="6.2" step="any"></label>
+          <button type="button" class="calc-button" data-calc="hydro">CALCULATE</button>
+          <output id="hydro-result" class="calc-result">Awaiting input</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">GZ</div>
+          <h3>Righting Moment</h3>
+          <p>Calculate the signed righting moment using a supplied GZ value.</p>
+          <label>Displacement mass (tonnes)<input id="gz-mass" type="number" value="12500" min="0" step="any"></label>
+          <label>GZ (m)<input id="gz-arm" type="number" value="0.65" step="any"></label>
+          <button type="button" class="calc-button" data-calc="gz">CALCULATE</button>
+          <output id="gz-result" class="calc-result">Awaiting input</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">◉</div>
+          <h3>Free Surface Correction</h3>
+          <p>Estimate FSC from liquid density and transverse second moment of area.</p>
+          <label>Liquid density ρ (t/m³)<input id="fsc-density" type="number" value="1.025" min="0" step="any"></label>
+          <label>Transverse inertia i (m⁴)<input id="fsc-inertia" type="number" value="45" min="0" step="any"></label>
+          <label>Ship displacement Δ (tonnes)<input id="fsc-delta" type="number" value="12500" min="0.01" step="any"></label>
+          <button type="button" class="calc-button" data-calc="fsc">CALCULATE</button>
+          <output id="fsc-result" class="calc-result">Awaiting input</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">≈</div>
+          <h3>Wave Encounter Frequency</h3>
+          <p>Deep-water approximation. Sign convention for heading and relative velocity must be defined.</p>
+          <label>Wave period T (s)<input id="wave-period" type="number" value="8" min="0.01" step="any"></label>
+          <label>Ship speed U (m/s)<input id="wave-speed" type="number" value="6" min="0" step="any"></label>
+          <label>Wave direction relative to bow μ (degrees)<input id="wave-angle" type="number" value="180" min="0" max="360" step="any"></label>
+          <button type="button" class="calc-button" data-calc="wave">CALCULATE</button>
+          <output id="wave-result" class="calc-result">Awaiting input</output>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section section-block">
+      <div class="section-kicker">APPLIED MARITIME ENGINEERING</div>
+      <h2>Operational <span>case studies.</span></h2>
+      <div id="case-studies" class="case-grid"></div>
+    </section>
+
+    <section class="quiz-section section-block" id="assessment">
+      <div class="section-kicker">KNOWLEDGE ASSESSMENT</div>
+      <h2>Test your <span>engineering judgement.</span></h2>
+      <p class="section-intro">20 questions covering hydrostatics, stability, seakeeping, resistance and CFD.</p>
+      <div class="quiz-panel">
+        <div class="quiz-start" id="quiz-start-panel">
+          <div class="quiz-emblem">20<span>Q</span></div>
+          <h3>Ship Stability Assessment</h3>
+          <p>Choose the best technical answer. After submission, every answer will include an explanation.</p>
+          <button type="button" class="primary-button" id="start-quiz">START ASSESSMENT →</button>
+        </div>
+        <div id="quiz-container" hidden>
+          <div class="quiz-progress-row"><span id="quiz-progress-text">Question 1 / 20</span><span id="quiz-score-live">0 answered</span></div>
+          <div class="progress-track"><span id="quiz-progress-fill"></span></div>
+          <div id="quiz-questions"></div>
+          <button type="button" class="primary-button" id="submit-quiz">SUBMIT ANSWERS</button>
+        </div>
+        <div id="quiz-results" hidden></div>
+      </div>
+    </section>
+
+    <section class="references-section section-block" id="references">
+      <div class="section-kicker">ACADEMIC REFERENCE</div>
+      <h2>Engineering knowledge. <span>Traceable sources.</span></h2>
+      <p class="section-intro">
+        Ten selected regulatory, technical and academic sources. Select any reference
+        to inspect its scope, relevance and limitations.
+      </p>
+      <div class="reference-note">
+        Regulatory documents and class rules must be checked in their current applicable
+        editions. A reference listed here does not automatically establish compliance
+        for a particular vessel or voyage.
+      </div>
+      <div id="reference-list" class="reference-grid">
+        <p class="loading-message">Loading academic references...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">MARITERRA <span>×</span> ENGINEERING KNOWLEDGE</div>
+    <p>Academic discipline developed for maritime learning and engineering awareness.</p>
+    <small>MARITERRA • Founded by Engineer Zeinab Mohamed</small>
+  </footer>
+
+  <div class="detail-modal" id="detail-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+<script src="marina.js" defer></script>
+</body>
+</html>

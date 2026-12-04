@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA Engineering Reference — Thermodynamics & Fluid Mechanics: thermodynamic systems, heat transfer, fluid flow, marine applications and interactive engineering laboratories.">
+  <title>Thermodynamics & Fluid Mechanics | MARITERRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="thermodynamics-fluid-mechanics.css">
+  <script src="thermodynamics-fluid-mechanics.js" defer></script>
+</head>
+
+<body class="tfm-page">
+  <div class="space-field" aria-hidden="true">
+    <span class="star star-a"></span><span class="star star-b"></span>
+    <span class="star star-c"></span><span class="star star-d"></span>
+    <span class="star star-e"></span><span class="star star-f"></span>
+    <span class="star star-g"></span><span class="star star-h"></span>
+    <span class="star star-i"></span><span class="star star-j"></span>
+  </div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="tfm-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA home">
+      <span class="brand-mark">M</span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>ENGINEERING KNOWLEDGE SYSTEM</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a class="active" href="#overview">Discipline</a>
+      <a href="#engineering-lab">Engineering Lab</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <a class="header-back" href="academics.html">
+      <span aria-hidden="true">←</span> Academic Hub
+    </a>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="tfm-hero" id="overview">
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> DISCIPLINE 09 / ENGINEERING SCIENCES</div>
+        <h1>THERMODYNAMICS <span>&</span><br><em>FLUID MECHANICS</em></h1>
+        <p class="hero-lead">
+          Understand how energy transforms, heat moves, and fluids behave —
+          from fundamental physical laws to the machinery and systems that keep ships operating.
+        </p>
+        <div class="hero-tags">
+          <span>ENERGY SYSTEMS</span><span>HEAT TRANSFER</span>
+          <span>FLUID DYNAMICS</span><span>MARINE APPLICATIONS</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#learning-modules">Explore the Discipline <span>↘</span></a>
+          <a class="btn-ghost" href="#engineering-lab">Enter Engineering Lab <span>⌁</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Animated thermodynamic and fluid flow illustration">
+        <div class="energy-ring ring-outer"></div>
+        <div class="energy-ring ring-inner"></div>
+        <div class="hero-core">
+          <div class="core-symbol">Δ</div>
+          <span>ENERGY</span>
+          <small>IN / OUT / TRANSFER</small>
+        </div>
+        <div class="orbit-label label-hot">Q · HEAT</div>
+        <div class="orbit-label label-work">W · WORK</div>
+        <div class="orbit-label label-flow">ṁ · FLOW</div>
+        <div class="hero-spark spark-one"></div>
+        <div class="hero-spark spark-two"></div>
+      </div>
+      <div class="hero-bottom-line">
+        <span>MARITERRA / ACADEMIC REFERENCE</span>
+        <span>THERMODYNAMICS + FLUID MECHANICS</span>
+        <span>09 — 22</span>
+      </div>
+    </section>
+
+    <!-- DISCIPLINE INTRO -->
+    <section class="section-shell intro-section">
+      <div class="section-heading">
+        <div class="eyebrow">01 / DISCIPLINE FRAMEWORK</div>
+        <h2>The Science Behind <span>Marine Systems</span></h2>
+      </div>
+      <div class="intro-grid">
+        <article class="intro-main glass-panel">
+          <div class="panel-symbol">∑</div>
+          <h3>One discipline. Two connected sciences.</h3>
+          <p>
+            Thermodynamics studies energy, heat, work and the limits of energy conversion.
+            Fluid mechanics studies fluids at rest and in motion, including pressure,
+            momentum, flow resistance and energy exchange.
+          </p>
+          <p>
+            These sciences meet throughout a ship: in diesel-engine cooling circuits,
+            lubrication systems, pumps, compressors, boilers, steam services, heat exchangers,
+            HVAC installations and seawater pipelines.
+          </p>
+          <p class="critical-note">
+            Engineering principle: a formula is useful only when its assumptions, boundary
+            conditions, units and operating limits are understood.
+          </p>
+        </article>
+        <div class="intro-stats">
+          <article class="stat-card"><span class="stat-icon">01</span><strong>Energy</strong><small>Conservation & conversion</small></article>
+          <article class="stat-card"><span class="stat-icon">02</span><strong>Entropy</strong><small>Direction & irreversibility</small></article>
+          <article class="stat-card"><span class="stat-icon">03</span><strong>Heat</strong><small>Transfer & thermal control</small></article>
+          <article class="stat-card"><span class="stat-icon">04</span><strong>Flow</strong><small>Pressure, velocity & losses</small></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING MODULES -->
+    <section class="section-shell modules-section" id="learning-modules">
+      <div class="section-heading section-heading-row">
+        <div>
+          <div class="eyebrow">02 / ACADEMIC KNOWLEDGE ARCHITECTURE</div>
+          <h2>Explore the <span>Learning Modules</span></h2>
+          <p class="section-subtitle">Select a module to explore its principles, equations, engineering interpretation and marine applications.</p>
+        </div>
+        <div class="module-count"><strong id="module-count">15</strong><small>KNOWLEDGE MODULES</small></div>
+      </div>
+
+      <div class="learning-layout">
+        <aside class="module-sidebar glass-panel">
+          <div class="sidebar-title"><span class="pulse-dot"></span> KNOWLEDGE INDEX</div>
+          <div id="module-navigation" class="module-navigation">
+            <button class="module-nav-item active" data-module="0"><span>01</span> Thermodynamic Foundations</button>
+            <button class="module-nav-item" data-module="1"><span>02</span> Properties of Pure Substances</button>
+            <button class="module-nav-item" data-module="2"><span>03</span> First Law & Energy Analysis</button>
+            <button class="module-nav-item" data-module="3"><span>04</span> Second Law & Entropy</button>
+            <button class="module-nav-item" data-module="4"><span>05</span> Gas Power Cycles</button>
+            <button class="module-nav-item" data-module="5"><span>06</span> Steam & Rankine Cycles</button>
+            <button class="module-nav-item" data-module="6"><span>07</span> Heat Transfer Fundamentals</button>
+            <button class="module-nav-item" data-module="7"><span>08</span> Heat Exchangers</button>
+            <button class="module-nav-item" data-module="8"><span>09</span> Fluid Statics</button>
+            <button class="module-nav-item" data-module="9"><span>10</span> Fluid Dynamics & Bernoulli</button>
+            <button class="module-nav-item" data-module="10"><span>11</span> Pipe Flow & Pressure Losses</button>
+            <button class="module-nav-item" data-module="11"><span>12</span> Pumps & Turbomachinery</button>
+            <button class="module-nav-item" data-module="12"><span>13</span> Compressible Flow & Compressors</button>
+            <button class="module-nav-item" data-module="13"><span>14</span> Marine Engineering Applications</button>
+            <button class="module-nav-item" data-module="14"><span>15</span> Engineering Failure Analysis</button>
+          </div>
+          <div class="sidebar-progress">
+            <div class="progress-label"><span>MODULE PROGRESS</span><strong id="progress-label">0 / 15</strong></div>
+            <div class="progress-track"><span id="module-progress"></span></div>
+          </div>
+        </aside>
+
+        <article class="module-view glass-panel" id="module-content" aria-live="polite">
+          <div class="module-view-top">
+            <span class="module-kicker" id="module-kicker">MODULE 01 / CORE PRINCIPLES</span>
+            <span class="module-status" id="module-status">IN PROGRESS</span>
+          </div>
+          <h3 id="module-title">Thermodynamic Foundations</h3>
+          <p class="module-intro" id="module-intro">The language and framework used to describe energy, heat, work and thermodynamic systems.</p>
+          <div class="module-content-grid">
+            <div>
+              <h4>Learning objectives</h4>
+              <ul id="module-objectives" class="content-list"></ul>
+            </div>
+            <div>
+              <h4>Engineering focus</h4>
+              <div id="module-focus" class="focus-box"></div>
+            </div>
+          </div>
+          <div class="lesson-block">
+            <h4>Technical explanation</h4>
+            <div id="module-lessons"></div>
+          </div>
+          <div class="equation-panel">
+            <div class="equation-heading"><span>KEY RELATION</span><span>ENGINEERING EQUATION</span></div>
+            <div class="equation" id="module-equation">ΔU = Q − W</div>
+            <p id="module-equation-note">For a closed system, the change in internal energy equals heat added minus work done by the system.</p>
+          </div>
+          <div class="marine-application">
+            <span class="application-icon">⚓</span>
+            <div><strong>MARINE APPLICATION</strong><p id="module-marine"></p></div>
+          </div>
+          <div class="module-footer">
+            <button class="btn-outline" id="previous-module" type="button">← Previous</button>
+            <button class="btn-complete" id="complete-module" type="button">Mark as studied ✓</button>
+            <button class="btn-primary small" id="next-module" type="button">Next module →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ENGINEERING VISUAL LAB -->
+    <section class="section-shell lab-section" id="engineering-lab">
+      <div class="section-heading">
+        <div class="eyebrow">03 / ENGINEERING VISUAL LAB</div>
+        <h2>Inside the <span>Energy & Flow Systems</span></h2>
+        <p class="section-subtitle">Explore the physical systems. Select a visual to open its engineering breakdown, operating principle and component explanations.</p>
+      </div>
+
+      <div class="visual-grid">
+        <button class="visual-card visual-thermo" type="button" data-visual="rankine">
+          <span class="visual-number">LAB 01</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Simplified steam power cycle diagram">
+              <defs><linearGradient id="steamGrad" x1="0" x2="1"><stop stop-color="#f6c66d"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+              <path d="M90 65 H300 V170 H90 Z" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5 6"/>
+              <rect x="35" y="78" width="90" height="72" rx="10" fill="#261b48" stroke="#c084fc" stroke-width="2"/>
+              <rect x="165" y="25" width="95" height="60" rx="10" fill="#152a40" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="290" y="78" width="95" height="72" rx="10" fill="#34223d" stroke="#f0c46a" stroke-width="2"/>
+              <rect x="165" y="160" width="95" height="48" rx="9" fill="#152c32" stroke="#5eead4" stroke-width="2"/>
+              <g fill="#fff" font-size="11" text-anchor="middle" font-family="Inter"><text x="80" y="108">BOILER</text><text x="212" y="50">TURBINE</text><text x="337" y="108">CONDENSER</text><text x="212" y="189">PUMP</text></g>
+              <g fill="none" stroke="url(#steamGrad)" stroke-width="3" stroke-linecap="round"><path d="M125 95 H165"/><path d="M260 55 H337 V78"/><path d="M337 150 V184 H260"/><path d="M165 184 H80 V150"/></g>
+              <g fill="#e9d5ff"><path d="M158 90 l8 5 -8 5"/><path d="M330 70 l7 8 7 -8"/><path d="M268 177 l-8 7 8 7"/><path d="M88 158 l-8 -8 -8 8"/></g>
+            </svg>
+          </div>
+          <span class="visual-title">Rankine Steam Cycle</span>
+          <span class="visual-desc">Boiler · Turbine · Condenser · Feed pump</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+
+        <button class="visual-card visual-pump" type="button" data-visual="centrifugal">
+          <span class="visual-number">LAB 02</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Centrifugal pump cutaway illustration">
+              <circle cx="205" cy="115" r="77" fill="#181a3a" stroke="#a78bfa" stroke-width="3"/>
+              <circle cx="205" cy="115" r="22" fill="#32204e" stroke="#e9d5ff" stroke-width="2"/>
+              <g stroke="#38bdf8" stroke-width="8" stroke-linecap="round" fill="none">
+                <path d="M205 93 Q240 68 260 91"/><path d="M227 115 Q254 135 236 155"/><path d="M205 137 Q180 164 154 143"/><path d="M183 115 Q157 91 176 72"/>
+              </g>
+              <path d="M282 75 H370 V155 H282" fill="none" stroke="#f0c46a" stroke-width="3"/>
+              <path d="M45 115 H183" stroke="#5eead4" stroke-width="12" stroke-linecap="round"/>
+              <path d="M40 115 l15 -9 v18z" fill="#5eead4"/>
+              <g fill="#fff" font-family="Inter" font-size="11"><text x="42" y="91">SUCTION</text><text x="305" y="62">DISCHARGE</text><text x="180" y="215">IMPELLER</text></g>
+              <circle cx="205" cy="115" r="90" fill="none" stroke="#a855f7" stroke-dasharray="3 8" class="svg-orbit"/>
+            </svg>
+          </div>
+          <span class="visual-title">Centrifugal Pump</span>
+          <span class="visual-desc">Impeller · Casing · Suction · Discharge</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+
+        <button class="visual-card visual-heat" type="button" data-visual="exchanger">
+          <span class="visual-number">LAB 03</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Shell and tube heat exchanger illustration">
+              <rect x="55" y="58" width="310" height="115" rx="48" fill="#121b35" stroke="#a78bfa" stroke-width="3"/>
+              <g stroke="#38bdf8" stroke-width="5" fill="none"><path d="M80 83 H340"/><path d="M80 103 H340"/><path d="M80 123 H340"/><path d="M80 143 H340"/></g>
+              <g stroke="#f0b86a" stroke-width="4" fill="none"><path d="M55 115 H30 V45 H105"/><path d="M365 115 H390 V185 H315"/></g>
+              <g fill="#fff" font-family="Inter" font-size="11"><text x="30" y="31">HOT SIDE</text><text x="300" y="207">COLD SIDE</text><text x="165" y="192">TUBE BUNDLE</text></g>
+              <path d="M105 45 l-8 -7 v14z M315 185 l8 -7 v14z" fill="#f0b86a"/>
+            </svg>
+          </div>
+          <span class="visual-title">Heat Exchanger</span>
+          <span class="visual-desc">Thermal exchange · Tube bundle · Flow paths</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+
+        <button class="visual-card visual-pipe" type="button" data-visual="pipe">
+          <span class="visual-number">LAB 04</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Pipe flow and pressure loss diagram">
+              <path d="M30 75 H150 L180 105 H240 L270 75 H390 V155 H270 L240 125 H180 L150 155 H30 Z" fill="#171c3b" stroke="#a78bfa" stroke-width="3"/>
+              <path d="M38 115 H380" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 8" class="flow-dash"/>
+              <g fill="#fff" font-family="Inter" font-size="12"><text x="40" y="57">P₁</text><text x="350" y="57">P₂</text><text x="175" y="190">PIPE RESTRICTION</text></g>
+              <path d="M75 95 l18 20 -18 20 M340 95 l18 20 -18 20" fill="none" stroke="#f0c46a" stroke-width="3"/>
+              <circle cx="95" cy="115" r="7" fill="#f0c46a"/><circle cx="325" cy="115" r="7" fill="#f0c46a"/>
+            </svg>
+          </div>
+          <span class="visual-title">Pipe Flow & Pressure Loss</span>
+          <span class="visual-desc">Velocity · Friction · Pressure drop</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+
+        <button class="visual-card visual-engine" type="button" data-visual="engine">
+          <span class="visual-number">LAB 05</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Piston cylinder thermodynamic system">
+              <rect x="135" y="35" width="150" height="145" rx="10" fill="#171b39" stroke="#a78bfa" stroke-width="3"/>
+              <rect x="148" y="50" width="124" height="63" fill="#51264d" opacity=".8"/>
+              <rect x="148" y="113" width="124" height="18" fill="#c4b5fd" stroke="#fff" stroke-width="2"/>
+              <path d="M210 131 V190" stroke="#38bdf8" stroke-width="12"/>
+              <path d="M170 35 V18 H250 V35" fill="none" stroke="#f0c46a" stroke-width="3"/>
+              <path d="M180 75 l-12 -12 M210 75 V53 M240 75 l12 -12" stroke="#f0c46a" stroke-width="3" fill="none"/>
+              <g fill="#fff" font-family="Inter" font-size="11"><text x="25" y="95">HEAT INPUT Q</text><text x="292" y="95">PISTON</text><text x="178" y="215">WORK OUTPUT</text></g>
+              <path d="M115 90 H145 M275 90 H305" stroke="#f0c46a" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <span class="visual-title">Piston–Cylinder System</span>
+          <span class="visual-desc">Heat input · Boundary work · State change</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+
+        <button class="visual-card visual-compressor" type="button" data-visual="compressor">
+          <span class="visual-number">LAB 06</span>
+          <div class="visual-art">
+            <svg viewBox="0 0 420 230" role="img" aria-label="Air compressor schematic">
+              <rect x="65" y="65" width="110" height="95" rx="14" fill="#202044" stroke="#a78bfa" stroke-width="3"/>
+              <circle cx="120" cy="112" r="28" fill="none" stroke="#38bdf8" stroke-width="4"/>
+              <path d="M120 84 Q145 105 120 112 Q100 130 120 140" stroke="#38bdf8" stroke-width="4" fill="none"/>
+              <path d="M175 112 H230" stroke="#f0c46a" stroke-width="5"/>
+              <rect x="230" y="52" width="105" height="125" rx="28" fill="#142b39" stroke="#5eead4" stroke-width="3"/>
+              <path d="M230 82 H335 M230 145 H335" stroke="#5eead4" stroke-dasharray="4 5"/>
+              <g fill="#fff" font-family="Inter" font-size="11"><text x="80" y="48">COMPRESSOR</text><text x="245" y="198">AIR RECEIVER</text></g>
+              <path d="M38 112 H65" stroke="#38bdf8" stroke-width="5"/><path d="M38 112 l10 -7 v14z" fill="#38bdf8"/>
+              <path d="M335 112 H385" stroke="#f0c46a" stroke-width="5"/><path d="M385 112 l-10 -7 v14z" fill="#f0c46a"/>
+            </svg>
+          </div>
+          <span class="visual-title">Air Compression System</span>
+          <span class="visual-desc">Compression · Cooling · Air receiver</span>
+          <span class="visual-open">OPEN SYSTEM BREAKDOWN ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section-shell calculator-section" id="calculators">
+      <div class="section-heading">
+        <div class="eyebrow">04 / ENGINEERING CALCULATOR</div>
+        <h2>Calculate. <span>Interpret. Apply.</span></h2>
+        <p class="section-subtitle">Use the calculators as learning tools. Check assumptions and units before applying results to real equipment.</p>
+      </div>
+
+      <div class="calculator-grid">
+        <article class="calculator-card glass-panel">
+          <div class="calculator-head"><span class="calc-icon">⚡</span><div><small>THERMODYNAMICS</small><h3>First Law — Closed System</h3></div></div>
+          <p class="calc-description">Calculate the change in internal energy using heat transfer and boundary work.</p>
+          <label for="heat-input">Heat added, Q (kJ)</label>
+          <input id="heat-input" type="number" step="any" value="500">
+          <label for="work-output">Work done by system, W (kJ)</label>
+          <input id="work-output" type="number" step="any" value="180">
+          <button class="btn-primary calc-button" id="calculate-energy" type="button">Calculate ΔU</button>
+          <div class="calc-result" id="energy-result" aria-live="polite">ΔU = 320 kJ</div>
+          <small class="calc-formula">ΔU = Q − W</small>
+        </article>
+
+        <article class="calculator-card glass-panel">
+          <div class="calculator-head"><span class="calc-icon">〰</span><div><small>FLUID MECHANICS</small><h3>Continuity Equation</h3></div></div>
+          <p class="calc-description">Estimate outlet velocity for steady incompressible flow through a pipe.</p>
+          <label for="flow-rate">Volume flow rate, Q (m³/s)</label>
+          <input id="flow-rate" type="number" step="any" value="0.025">
+          <label for="pipe-diameter">Pipe internal diameter, D (m)</label>
+          <input id="pipe-diameter" type="number" step="any" value="0.10">
+          <button class="btn-primary calc-button" id="calculate-flow" type="button">Calculate velocity</button>
+          <div class="calc-result" id="flow-result" aria-live="polite">v = 3.18 m/s</div>
+          <small class="calc-formula">v = Q / A ; A = πD² / 4</small>
+        </article>
+
+        <article class="calculator-card glass-panel">
+          <div class="calculator-head"><span class="calc-icon">♨</span><div><small>HEAT TRANSFER</small><h3>Sensible Heat</h3></div></div>
+          <p class="calc-description">Calculate heat transfer for a fluid with approximately constant specific heat.</p>
+          <label for="mass-flow">Mass, m (kg)</label>
+          <input id="mass-flow" type="number" step="any" value="120">
+          <label for="specific-heat">Specific heat, cp (kJ/kg·K)</label>
+          <input id="specific-heat" type="number" step="any" value="4.18">
+          <label for="temperature-change">Temperature change, ΔT (K)</label>
+          <input id="temperature-change" type="number" step="any" value="12">
+          <button class="btn-primary calc-button" id="calculate-heat" type="button">Calculate heat</button>
+          <div class="calc-result" id="heat-result" aria-live="polite">Q = 6,019.2 kJ</div>
+          <small class="calc-formula">Q = m × cp × ΔT</small>
+        </article>
+
+        <article class="calculator-card glass-panel">
+          <div class="calculator-head"><span class="calc-icon">◉</span><div><small>PIPE FLOW</small><h3>Reynolds Number</h3></div></div>
+          <p class="calc-description">Classify flow using mean velocity, pipe diameter and kinematic viscosity.</p>
+          <label for="reynolds-velocity">Mean velocity, v (m/s)</label>
+          <input id="reynolds-velocity" type="number" step="any" value="1.8">
+          <label for="reynolds-diameter">Pipe diameter, D (m)</label>
+          <input id="reynolds-diameter" type="number" step="any" value="0.08">
+          <label for="kinematic-viscosity">Kinematic viscosity, ν (m²/s)</label>
+          <input id="kinematic-viscosity" type="number" step="any" value="0.000001">
+          <button class="btn-primary calc-button" id="calculate-reynolds" type="button">Calculate Re</button>
+          <div class="calc-result" id="reynolds-result" aria-live="polite">Re = 144,000 · Turbulent</div>
+          <small class="calc-formula">Re = vD / ν</small>
+        </article>
+      </div>
+      <p class="calculator-disclaimer">Educational calculations only. Simplified models may omit heat losses, transient effects, property variation, elevation changes, fittings, cavitation limits and equipment-specific constraints.</p>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="section-shell case-section" id="case-study">
+      <div class="section-heading">
+        <div class="eyebrow">05 / MARINE ENGINEERING CASE STUDY</div>
+        <h2>Diagnose the <span>Cooling-System Problem</span></h2>
+      </div>
+      <div class="case-layout glass-panel">
+        <div class="case-visual">
+          <div class="case-thermometer"><span></span></div>
+          <div class="case-visual-label">JACKET WATER<br><strong>HIGH TEMPERATURE</strong></div>
+          <div class="case-pulse"></div>
+        </div>
+        <div class="case-content">
+          <span class="case-tag">ENGINE ROOM / TROUBLESHOOTING SCENARIO</span>
+          <h3>Main Engine Jacket-Water Temperature Rising</h3>
+          <p>
+            During steady sea passage, the jacket-water outlet temperature rises above its
+            normal operating trend. The cooling-water pump is running, but the temperature
+            difference across the cooler has changed.
+          </p>
+          <h4>Investigate the evidence</h4>
+          <ul>
+            <li>Confirm actual temperature readings and sensor reliability.</li>
+            <li>Compare inlet/outlet temperatures and flow indications.</li>
+            <li>Check seawater strainer differential pressure and cooler condition.</li>
+            <li>Consider air locking, fouling, valve position and pump performance.</li>
+          </ul>
+          <div class="case-question">
+            <strong>What is the most defensible first engineering approach?</strong>
+            <div class="case-options" id="case-options">
+              <button type="button" data-answer="a">A. Immediately increase engine load to test the system.</button>
+              <button type="button" data-answer="b">B. Verify measurements, compare operating data and trace heat-transfer and flow conditions.</button>
+              <button type="button" data-answer="c">C. Assume the thermostat is defective and replace it without checks.</button>
+            </div>
+            <p id="case-feedback" class="case-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section-shell quiz-section" id="assessment">
+      <div class="section-heading">
+        <div class="eyebrow">06 / KNOWLEDGE ASSESSMENT</div>
+        <h2>Engineering <span>Knowledge Check</span></h2>
+        <p class="section-subtitle">20 questions covering thermodynamics, heat transfer, fluid mechanics and marine engineering applications.</p>
+      </div>
+      <div class="quiz-shell glass-panel">
+        <div class="quiz-topline">
+          <span>FINAL DISCIPLINE ASSESSMENT</span>
+          <span id="quiz-counter">QUESTION 01 / 20</span>
+        </div>
+        <div class="quiz-progress"><span id="quiz-progress"></span></div>
+        <div id="quiz-question-area">
+          <div class="quiz-topic" id="quiz-topic">THERMODYNAMICS</div>
+          <h3 id="quiz-question">Which statement best describes the first law of thermodynamics?</h3>
+          <div id="quiz-answers" class="quiz-answers"></div>
+        </div>
+        <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+        <div class="quiz-controls">
+          <button class="btn-outline" id="quiz-previous" type="button" disabled>← Previous</button>
+          <button class="btn-primary" id="quiz-next" type="button">Next question →</button>
+          <button class="btn-complete hidden" id="quiz-submit" type="button">Submit assessment</button>
+          <button class="btn-outline hidden" id="quiz-restart" type="button">Restart assessment ↻</button>
+        </div>
+        <div id="quiz-result" class="quiz-result hidden" aria-live="polite"></div>
+      </div>
+      <div class="assessment-rule"><span>PASS MARK</span><strong>70%</strong><span>20 QUESTIONS</span><span>ANSWER REVIEW INCLUDED</span></div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="section-shell references-section" id="references">
+      <div class="section-heading">
+        <div class="eyebrow">07 / TECHNICAL SOURCES</div>
+        <h2>References & <span>Further Study</span></h2>
+        <p class="section-subtitle">Use authoritative textbooks, standards and manufacturer documentation. Always consult the applicable edition and equipment manual.</p>
+      </div>
+      <div class="references-grid">
+        <a class="reference-card" href="https://www.mheducation.com/" target="_blank" rel="noopener noreferrer"><span>01 / TEXTBOOKS</span><strong>Fundamentals of Engineering Thermodynamics</strong><small>Moran, Shapiro et al. — thermodynamic principles and analysis</small><b>Explore publisher ↗</b></a>
+        <a class="reference-card" href="https://www.wiley.com/" target="_blank" rel="noopener noreferrer"><span>02 / TEXTBOOKS</span><strong>Introduction to Fluid Mechanics</strong><small>Fox, McDonald and Pritchard — fluid mechanics foundations</small><b>Explore publisher ↗</b></a>
+        <a class="reference-card" href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer"><span>03 / OPEN EDUCATION</span><strong>MIT OpenCourseWare</strong><small>Thermodynamics, heat transfer and fluid mechanics course materials</small><b>Explore MIT OCW ↗</b></a>
+        <a class="reference-card" href="https://www.imo.org/" target="_blank" rel="noopener noreferrer"><span>04 / MARITIME</span><strong>International Maritime Organization</strong><small>International maritime instruments and environmental requirements</small><b>Explore IMO ↗</b></a>
+        <a class="reference-card" href="https://www.wartsila.com/encyclopedia" target="_blank" rel="noopener noreferrer"><span>05 / MARINE ENGINEERING</span><strong>Wärtsilä Encyclopedia</strong><small>Marine machinery, propulsion, energy and system terminology</small><b>Explore encyclopedia ↗</b></a>
+        <a class="reference-card" href="https://www.alfalaval.com/" target="_blank" rel="noopener noreferrer"><span>06 / EQUIPMENT</span><strong>Alfa Laval</strong><small>Heat exchangers, separation and marine thermal systems</small><b>Explore technical resources ↗</b></a>
+        <a class="reference-card" href="https://www.sulzer.com/" target="_blank" rel="noopener noreferrer"><span>07 / EQUIPMENT</span><strong>Sulzer</strong><small>Pumping systems, hydraulic performance and industrial flow</small><b>Explore technical resources ↗</b></a>
+        <a class="reference-card" href="https://www.atlascopco.com/" target="_blank" rel="noopener noreferrer"><span>08 / EQUIPMENT</span><strong>Atlas Copco</strong><small>Compression technology and compressed-air engineering</small><b>Explore technical resources ↗</b></a>
+        <a class="reference-card" href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer"><span>09 / CLASSIFICATION</span><strong>DNV</strong><small>Maritime technical standards, classification and assurance</small><b>Explore DNV ↗</b></a>
+      </div>
+      <p class="reference-note">This page is an independent educational reference. It does not replace approved training, class requirements, statutory publications, manufacturer instructions or vessel-specific procedures.</p>
+    </section>
+  </main>
+
+  <footer class="tfm-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MARITERRA</strong><small>THE FUTURE OF MARITIME KNOWLEDGE</small></span></a>
+    <p>Engineering knowledge for a deeper understanding of the maritime world.</p>
+    <small>Designed & developed by Engineer Zeinab Mohamed · © MARITERRA</small>
+  </footer>
+
+  <!-- VISUAL DETAIL MODAL -->
+  <div class="visual-modal" id="visual-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="visual-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close visual explanation">×</button>
+      <div class="modal-eyebrow">ENGINEERING VISUAL LAB / COMPONENT ANALYSIS</div>
+      <h2 id="visual-modal-title">System title</h2>
+      <p id="visual-modal-intro" class="modal-intro"></p>
+      <div class="modal-layout">
+        <div class="modal-diagram" id="visual-modal-diagram"></div>
+        <div class="modal-details">
+          <h3>System components</h3>
+          <div id="visual-modal-components"></div>
+        </div>
+      </div>
+      <div class="modal-operation">
+        <h3>How the system operates</h3>
+        <p id="visual-modal-operation"></p>
+      </div>
+      <div class="modal-engineering-note" id="visual-modal-note"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+<script src="marina.js" defer></script>
+</body>
+</html>
