@@ -1,0 +1,111 @@
+/* MARITERRA | Marine Engineering Technology page. Loads after academics.css and tech.css */
+.me-page{background:#050818}
+.me-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.me-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.me-page .tgrid4{grid-template-columns:repeat(2,1fr)}.me-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.me-page .tgrid4,.me-page .tgrid3{grid-template-columns:1fr}}
+.me-page .discipline-image.noimg{background:linear-gradient(135deg,#12254d,#0a0716)}
+/* loader: a flywheel spins up and pistons pump while the engine starts */
+.me-loader{background:radial-gradient(circle at 50% 45%,#1a1230,#03050f 72%)}
+.me-crank{position:relative;width:210px;height:170px;display:grid;place-items:center}
+.me-crank svg{position:absolute;inset:0;width:100%;height:100%}
+.me-crank .fly{stroke:rgba(251,191,36,.5);stroke-width:2;fill:#0b2447;transform-origin:105px 85px;animation:spinUp 2.4s cubic-bezier(.4,0,.2,1) infinite}
+.me-crank .fly circle:last-child{fill:#0b2447;stroke:rgba(103,232,249,.6);stroke-width:1.5}
+.me-crank .fly path{stroke:rgba(103,232,249,.35);stroke-width:1.2}
+@keyframes spinUp{0%{transform:rotate(0deg)}100%{transform:rotate(720deg)}}
+.me-crank .pist rect{fill:#0b2447;stroke:rgba(103,232,249,.55);stroke-width:1.5}
+.me-crank .pist rect:first-child{animation:pump 1.2s ease-in-out infinite}
+.me-crank .pist rect:last-child{animation:pump 1.2s .6s ease-in-out infinite}
+@keyframes pump{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+.me-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:26px;font-weight:700;text-shadow:0 0 18px #fbbf24;margin-top:10px;letter-spacing:2px}
+.me-num span{font-size:13px;color:#fcd34d;margin-left:4px;letter-spacing:1px}
+/* mouse glow: warm engine-room light */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(251,191,36,.13),rgba(34,211,238,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* torque gauge: hex ring fills with scroll */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fcd34d;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #fbbf24}
+.dg-hex{width:56px;height:56px;position:relative;display:grid;place-items:center}
+.dg-hex svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dg-hex .track{fill:none;stroke:rgba(251,191,36,.25);stroke-width:2.5}
+.dg-hex .fillp{fill:none;stroke:#fbbf24;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;filter:drop-shadow(0 0 4px #fbbf24)}
+.dg-hex .core-nd{width:8px;height:8px;border-radius:50%;background:#e9d5ff;box-shadow:0 0 10px #c4b5fd}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.me-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.me-scene{position:absolute;inset:0;overflow:hidden}
+.me-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.me-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(5,8,24,.15),rgba(5,8,24,.75) 70%),linear-gradient(0deg,#050818 0%,transparent 30%),linear-gradient(180deg,rgba(5,8,24,.7),transparent 25%)}
+/* rising heat puffs */
+.me-heat{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.me-heat b{position:absolute;bottom:-18px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.75),rgba(251,191,36,0) 70%);filter:blur(1px);animation:heat 8s linear infinite;opacity:.6}
+.me-heat b:nth-child(1){left:9%;animation-delay:-1s}.me-heat b:nth-child(2){left:18%;animation-delay:-5.2s}
+.me-heat b:nth-child(3){left:27%;animation-delay:-2.4s}.me-heat b:nth-child(4){left:36%;animation-delay:-6.6s}
+.me-heat b:nth-child(5){left:45%;animation-delay:-.6s}.me-heat b:nth-child(6){left:54%;animation-delay:-3.4s}
+.me-heat b:nth-child(7){left:63%;animation-delay:-7.2s}.me-heat b:nth-child(8){left:72%;animation-delay:-2s}
+.me-heat b:nth-child(9){left:81%;animation-delay:-4.8s}.me-heat b:nth-child(10){left:90%;animation-delay:-1.4s}
+@keyframes heat{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.7}100%{transform:translateY(-100vh) scale(1.5);opacity:0}}
+/* rotating gear rings */
+.me-gear{position:absolute;inset:0;pointer-events:none}
+.me-gear i{position:absolute;border:2px dashed rgba(103,232,249,.22);border-radius:50%;animation:gearSpin 26s linear infinite}
+.me-gear i:nth-child(1){width:340px;height:340px;left:-110px;top:12%;animation-duration:30s}
+.me-gear i:nth-child(2){width:230px;height:230px;right:-70px;top:44%;animation-direction:reverse;animation-duration:22s}
+.me-gear i:nth-child(3){width:150px;height:150px;left:12%;bottom:8%;animation-duration:16s}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+.me-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.me-hero-content .eyebrow{justify-content:center}
+.me-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.me-hero-content h1 span{color:#fcd34d;text-shadow:0 0 30px rgba(251,191,36,.8)}
+.think-title{animation:thinkIn 1.5s .3s both ease}
+@keyframes thinkIn{0%{opacity:0;filter:blur(14px);letter-spacing:14px}100%{opacity:1;filter:blur(0);letter-spacing:0}}
+.me-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.me-hero-content .hero-buttons{justify-content:center}
+.me-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(6,12,34,.65);border:1px solid rgba(103,232,249,.5);color:#e0faff;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(34,211,238,.25);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* engine diagram pulsing at the bottom of the hero */
+.me-core{position:absolute;left:50%;bottom:9%;width:230px;height:120px;margin-left:-115px;pointer-events:none;z-index:2}
+.me-core svg{width:100%;height:100%;overflow:visible}
+.me-core .cn{fill:#fbbf24;filter:drop-shadow(0 0 6px #fbbf24)}
+.me-core .ce{stroke:rgba(103,232,249,.45);stroke-width:1.4;fill:none}
+.me-core .ce circle:first-of-type{fill:none;stroke:rgba(251,191,36,.5);stroke-width:1.6}
+.me-core .pulse{stroke:#fde68a;stroke-width:1.6;fill:none;stroke-dasharray:6 40;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+@media(max-width:700px){.me-core{transform:scale(.75);bottom:6%}.me-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.me-heat b,.me-gear i,.me-core .pulse,.think-title,.me-crank .fly,.me-crank .pist rect{animation:none}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.me-page .reveal{opacity:1;transform:none}
+.me-page .page-loader{animation:meLoaderSafe 0s 3.2s forwards}
+@keyframes meLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.me-page .t-modal.show{z-index:10000}
+
+/* ===== her design steering: luxurious, calm, alive ===== */
+/* staged loader: soft bloom behind the flywheel, a slow start-line, graceful exit */
+.me-loader .me-bloom{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.16),transparent 65%);animation:bloom 2.4s ease-in-out infinite}
+@keyframes bloom{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.me-loader .me-bar{width:180px;height:2px;margin-top:14px;border-radius:2px;background:rgba(251,191,36,.18);overflow:hidden;position:relative}
+.me-loader .me-bar i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,191,36,.2),#fbbf24);transform-origin:left;animation:fillBar 3s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes fillBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.me-page .page-loader{transition:opacity .8s ease,visibility .8s ease,transform .8s ease}
+.me-page .page-loader.loaded{transform:scale(1.05)}
+/* living images: a slow breathing drift on every picture */
+.me-page .discipline-image img{animation:kenburns 20s ease-in-out infinite alternate;will-change:transform}
+.me-page .discipline-group:nth-child(2) .discipline-image img{animation-direction:alternate-reverse}
+@keyframes kenburns{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.14) translate(-2%,2%)}}
+/* a calm shine crossing each card picture now and then */
+.me-page .discipline-image{position:relative;overflow:hidden}
+.me-page .discipline-image::after{content:"";position:absolute;top:-30%;bottom:-30%;width:36%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:shine 9s ease-in-out infinite}
+.me-page .discipline-group:nth-child(2) .discipline-image::after{animation-delay:-3s}
+.me-page .discipline-group:nth-child(3) .discipline-image::after{animation-delay:-6s}
+@keyframes shine{0%,72%{left:-50%}92%,100%{left:130%}}
+/* hero image breathes slowly (parallax moves the container, not the img) */
+.me-scene img{animation:heroBreath 18s ease-in-out infinite alternate}
+@keyframes heroBreath{from{transform:scale(1.06)}to{transform:scale(1.14)}}
+/* directory and modal pictures share the living treatment */
+.me-page #ldImg{animation:kenburns 22s ease-in-out infinite alternate;transition:opacity .45s ease}
+.me-page #ldImg.swap{opacity:0}
+.me-page #tImg{animation:kenburns 24s ease-in-out infinite alternate}
+.me-page .explain-img{position:relative;overflow:hidden}
+.me-page .explain-img img{animation:kenburns 24s ease-in-out infinite alternate-reverse}
+@media(prefers-reduced-motion:reduce){.me-page .discipline-image img,.me-page .discipline-image::after,.me-scene img,.me-page #ldImg,.me-page #tImg,.me-page .explain-img img,.me-loader .me-bloom,.me-loader .me-bar i{animation:none}}

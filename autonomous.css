@@ -1,0 +1,85 @@
+/* MARITERRA | Autonomous Ships page. Loads after academics.css and tech.css */
+.au-page{background:#04071a}
+.au-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.au-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.au-page .tgrid4{grid-template-columns:repeat(2,1fr)}.au-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.au-page .tgrid4,.au-page .tgrid3{grid-template-columns:1fr}}
+.au-page .discipline-image.noimg{background:linear-gradient(135deg,#0b2447,#070816)}
+/* loader: autonomy systems boot in sequence */
+.au-loader{background:radial-gradient(circle at 50% 45%,#0b1b3d,#03050f 72%)}
+.au-boot{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.au-boot svg{position:absolute;inset:0;width:100%;height:100%}
+.au-boot .ring{fill:none;stroke:rgba(34,211,238,.4);stroke-width:1.5}
+.au-boot .ring.draw{stroke-dasharray:578;stroke-dashoffset:578;animation:drawRing 2.4s ease forwards}
+@keyframes drawRing{to{stroke-dashoffset:0}}
+.au-boot .node{fill:#0b2447;stroke:rgba(103,232,249,.5);stroke-width:1.5}
+.au-boot .node.n1{animation:nodeOn 2.4s .2s infinite}
+.au-boot .node.n2{animation:nodeOn 2.4s .8s infinite}
+.au-boot .node.n3{animation:nodeOn 2.4s 1.4s infinite}
+.au-boot .node.n4{animation:nodeOn 2.4s 2s infinite}
+@keyframes nodeOn{0%,12%{fill:#0b2447;stroke:rgba(103,232,249,.5)}30%,78%{fill:#22d3ee;stroke:#a5f3fc;filter:drop-shadow(0 0 6px #22d3ee)}92%,100%{fill:#0b2447;stroke:rgba(103,232,249,.5)}}
+.au-boot .core{fill:#22d3ee;animation:corePulse 2.4s ease-in-out infinite}
+@keyframes corePulse{0%,100%{opacity:.5;r:5}50%{opacity:1;r:7}}
+.au-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:30px;font-weight:700;text-shadow:0 0 18px #22d3ee;margin-top:6px}
+.au-num span{font-size:16px;color:#67e8f9;margin-left:2px}
+/* mouse glow */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(34,211,238,.14),rgba(124,58,237,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* autonomy gauge */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#67e8f9;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #22d3ee}
+.dg-core{width:54px;height:54px;border:1.5px solid rgba(34,211,238,.6);border-radius:12px;position:relative;box-shadow:0 0 14px rgba(34,211,238,.35) inset;overflow:hidden}
+.dg-core i{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(rgba(34,211,238,.15),rgba(34,211,238,.55));transition:height .15s linear}
+.dg-core:after{content:"";position:absolute;inset:8px;border:1px dashed rgba(196,181,253,.5);border-radius:6px}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.au-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.au-scene{position:absolute;inset:0;overflow:hidden}
+.au-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.au-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(4,7,26,.15),rgba(4,7,26,.75) 70%),linear-gradient(0deg,#04071a 0%,transparent 30%),linear-gradient(180deg,rgba(4,7,26,.7),transparent 25%)}
+/* horizontal scan bar sweeping the scene */
+.au-scan{position:absolute;top:0;bottom:0;width:120px;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+ background:linear-gradient(90deg,transparent,rgba(34,211,238,.16) 40%,rgba(103,232,249,.5) 50%,rgba(34,211,238,.16) 60%,transparent);
+ animation:scanX 9s linear infinite}
+@keyframes scanX{0%{left:-140px}100%{left:105%}}
+/* satellite orbit at the top of the hero */
+.au-orbit{position:absolute;left:50%;top:-6%;width:min(120vh,130vw);height:min(120vh,130vw);margin-left:calc(min(120vh,130vw)/-2);border:1px solid rgba(34,211,238,.16);border-radius:50%;pointer-events:none;animation:spinSlow 60s linear infinite}
+.au-orbit i{position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#a5f3fc;box-shadow:0 0 12px #22d3ee}
+.au-orbit.o2{width:min(96vh,104vw);height:min(96vh,104vw);margin-left:calc(min(96vh,104vw)/-2);top:2%;animation-duration:44s;animation-direction:reverse}
+.au-orbit.o2 i{background:#e9d5ff;box-shadow:0 0 12px #c4b5fd}
+@keyframes spinSlow{to{transform:rotate(-360deg)}}
+/* pulsing detection halos rising from the ship zone */
+.au-halos{position:absolute;inset:0;pointer-events:none}
+.au-halos b{position:absolute;left:50%;bottom:12%;width:40px;height:40px;margin-left:-20px;border:1.5px solid rgba(34,211,238,.55);border-radius:50%;opacity:0;animation:halo 6s ease-out infinite}
+.au-halos b:nth-child(2){animation-delay:-2s}
+.au-halos b:nth-child(3){animation-delay:-4s}
+@keyframes halo{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(16)}}
+.au-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.au-hero-content .eyebrow{justify-content:center}
+.au-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.au-hero-content h1 span{color:#67e8f9;text-shadow:0 0 30px rgba(34,211,238,.8)}
+.boot-title{animation:bootIn 1.6s .3s both cubic-bezier(.2,.7,.2,1)}
+@keyframes bootIn{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-16px);filter:blur(8px)}60%{filter:blur(0)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.au-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.au-hero-content .hero-buttons{justify-content:center}
+.au-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(6,12,34,.65);border:1px solid rgba(103,232,249,.5);color:#e0faff;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(34,211,238,.25);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* autonomous ship sailing with rotating sensor beams */
+.au-lane{position:absolute;left:0;right:0;bottom:11%;height:110px;pointer-events:none;z-index:2}
+.au-lane:before{content:"";position:absolute;left:0;right:0;top:84px;border-top:2px dotted rgba(103,232,249,.4)}
+.au-ship{position:absolute;top:0;left:-180px;width:150px;color:#67e8f9;animation:sail 26s linear infinite;filter:drop-shadow(0 0 12px rgba(34,211,238,.9))}
+.au-ship svg{width:100%;overflow:visible;fill:rgba(8,16,44,.95);stroke:#67e8f9;stroke-width:2}
+.au-ship .bob{animation:bob 3s ease-in-out infinite}
+.au-ship .beam{transform-origin:75px 26px;animation:beam 4s linear infinite;fill:rgba(34,211,238,.16);stroke:none}
+@keyframes beam{to{transform:rotate(360deg)}}
+@keyframes sail{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 360px))}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-width:700px){.au-ship{width:100px}.au-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.au-scan,.au-orbit,.au-halos b,.au-ship,.au-ship .beam,.boot-title,.au-boot .node,.au-boot .core,.au-boot .ring.draw{animation:none}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.au-page .reveal{opacity:1;transform:none}
+.au-page .page-loader{animation:auLoaderSafe 0s 3.2s forwards}
+@keyframes auLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.au-page .t-modal.show{z-index:10000}

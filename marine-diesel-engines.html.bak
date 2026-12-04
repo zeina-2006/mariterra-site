@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <title>Marine Diesel Engines | MARITERRA</title>
+
+  <meta name="description"
+    content="An in-depth academic reference covering marine diesel engine principles, construction, combustion, fuel systems, performance, operation and maintenance.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="marine-diesel-engines.css">
+  <script src="marine-diesel-engines.js" defer></script>
+</head>
+
+<body class="mde-page">
+
+  <a class="skip-link" href="#main-content">Skip to learning content</a>
+
+  <div class="page-loader" id="page-loader">
+    <div class="loader-core"></div>
+    <p>INITIALIZING MARINE DIESEL SYSTEMS</p>
+    <span>MARITERRA ACADEMIC REFERENCE</span>
+  </div>
+
+  <header class="mde-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-symbol">M</span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="header-nav">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="academics.html#disciplines">Disciplines</a>
+    </nav>
+
+    <a class="header-back" href="academics.html">
+      <span>←</span> Academic Hub
+    </a>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="mde-hero">
+      <div class="hero-background-grid"></div>
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          MARITIME ENGINEERING · ACADEMIC DISCIPLINE 07
+        </div>
+
+        <h1>
+          MARINE DIESEL
+          <span>ENGINES</span>
+        </h1>
+
+        <p class="hero-description">
+          An integrated engineering reference exploring the science,
+          construction, operation, performance, monitoring and maintenance
+          of marine diesel propulsion engines.
+        </p>
+
+        <div class="hero-tags">
+          <span>Thermodynamics</span>
+          <span>Combustion</span>
+          <span>Propulsion</span>
+          <span>Engine Analysis</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#learning-workspace" class="primary-action">
+            Explore the Discipline <span>↗</span>
+          </a>
+          <a href="#references" class="secondary-action">
+            Academic References
+          </a>
+        </div>
+
+        <div class="hero-statistics">
+          <div>
+            <strong>01</strong>
+            <span>Engineering Discipline</span>
+          </div>
+          <div>
+            <strong>DEEP</strong>
+            <span>Technical Learning</span>
+          </div>
+          <div>
+            <strong>20+</strong>
+            <span>Assessment Questions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="images/marine-diesel-engines-card.png"
+            alt="Wärtsilä RT-flex96C large two-stroke marine diesel engine"
+            class="hero-engine-image"
+          >
+          <div class="image-overlay"></div>
+          <div class="hero-image-caption">
+            <span>REFERENCE ENGINE</span>
+            <strong>Wärtsilä RT-flex96C</strong>
+            <small>Low-speed two-stroke marine diesel engine</small>
+          </div>
+        </div>
+
+        <div class="floating-label label-top">
+          <span class="label-indicator"></span>
+          ENGINEERING SYSTEMS
+        </div>
+
+        <div class="floating-label label-bottom">
+          MARINE PROPULSION
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINE OVERVIEW -->
+    <section class="overview-section section-shell">
+      <div class="section-heading">
+        <span class="section-kicker">DISCIPLINE OVERVIEW</span>
+        <h2>Understanding the <span>Marine Diesel Engine</span></h2>
+        <p>
+          Study the engine as an integrated thermodynamic, mechanical,
+          fluid, combustion and control system.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card">
+          <span class="overview-icon">⚙</span>
+          <h3>Engineering Principles</h3>
+          <p>
+            Understand compression ignition, thermodynamic cycles,
+            mechanical energy conversion, heat transfer and fluid flow.
+          </p>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">◈</span>
+          <h3>Engine Construction</h3>
+          <p>
+            Examine cylinder units, pistons, liners, connecting rods,
+            crossheads, crankshafts, bearings and structural arrangements.
+          </p>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">⌁</span>
+          <h3>Operational Systems</h3>
+          <p>
+            Explore fuel injection, lubrication, cooling, starting air,
+            scavenging, turbocharging and engine automation.
+          </p>
+        </article>
+
+        <article class="overview-card">
+          <span class="overview-icon">⌘</span>
+          <h3>Performance & Diagnosis</h3>
+          <p>
+            Interpret engine parameters, calculate performance,
+            investigate abnormal conditions and evaluate failures.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LEARNING WORKSPACE -->
+    <section class="learning-section section-shell" id="learning-workspace">
+
+      <div class="section-heading">
+        <span class="section-kicker">ACADEMIC LEARNING ENVIRONMENT</span>
+        <h2>Marine Diesel Engine <span>Learning Center</span></h2>
+        <p>
+          Select a technical module to access its engineering explanations,
+          diagrams, equations, applications and operational case studies.
+        </p>
+      </div>
+
+      <div class="learning-layout">
+
+        <aside class="learning-sidebar" id="learning-sidebar">
+          <div class="sidebar-heading">
+            <div>
+              <span class="section-kicker">COURSE STRUCTURE</span>
+              <h3>Learning Modules</h3>
+            </div>
+            <span class="module-counter" id="module-counter">00</span>
+          </div>
+
+          <div class="sidebar-search">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="module-search"
+              placeholder="Search modules..."
+              aria-label="Search learning modules"
+            >
+          </div>
+
+          <div class="overall-progress">
+            <div class="progress-label">
+              <span>Learning progress</span>
+              <strong id="progress-percentage">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="overall-progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="module-list" id="module-list">
+            <!-- Generated by JavaScript -->
+          </div>
+        </aside>
+
+        <div class="lesson-workspace">
+
+          <div class="lesson-topbar">
+            <div class="breadcrumb">
+              <a href="academics.html">Academic Hub</a>
+              <span>/</span>
+              <span>Marine Diesel Engines</span>
+            </div>
+
+            <div class="lesson-tools">
+              <button id="bookmark-button" class="tool-button" type="button">
+                ☆ <span>Bookmark</span>
+              </button>
+              <button id="complete-button" class="tool-button" type="button">
+                ✓ <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <article id="lesson-content" class="lesson-content">
+            <div class="lesson-welcome">
+              <span class="section-kicker">START YOUR STUDY</span>
+              <h2>Marine Diesel Engine Engineering</h2>
+              <p>
+                Choose a module from the learning structure to begin.
+                Each module contains technical explanations, engineering
+                illustrations, equations and practical applications.
+              </p>
+              <div class="welcome-decoration">MDE / 07</div>
+            </div>
+          </article>
+
+          <div class="lesson-navigation">
+            <button type="button" id="previous-lesson" disabled>
+              ← Previous Module
+            </button>
+            <button type="button" id="next-lesson" disabled>
+              Next Module →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING CALCULATOR -->
+    <section class="calculator-section section-shell" id="engineering-tools">
+      <div class="section-heading">
+        <span class="section-kicker">ENGINEERING APPLICATION</span>
+        <h2>Engine <span>Power Calculator</span></h2>
+        <p>
+          Calculate indicated power using cylinder pressure, piston area,
+          stroke, engine speed and cylinder count.
+        </p>
+      </div>
+
+      <div class="calculator-panel">
+        <div class="calculator-inputs">
+
+          <label>
+            Mean effective pressure (bar)
+            <input type="number" id="calc-mep" value="18" min="0" step="0.1">
+          </label>
+
+          <label>
+            Cylinder bore (mm)
+            <input type="number" id="calc-bore" value="500" min="1">
+          </label>
+
+          <label>
+            Stroke (mm)
+            <input type="number" id="calc-stroke" value="2000" min="1">
+          </label>
+
+          <label>
+            Engine speed (rpm)
+            <input type="number" id="calc-rpm" value="100" min="1">
+          </label>
+
+          <label>
+            Number of cylinders
+            <input type="number" id="calc-cylinders" value="6" min="1" step="1">
+          </label>
+
+          <label>
+            Engine cycle
+            <select id="calc-cycle">
+              <option value="2">Two-stroke</option>
+              <option value="4">Four-stroke</option>
+            </select>
+          </label>
+
+          <button type="button" id="calculate-power" class="primary-action">
+            Calculate Indicated Power
+          </button>
+        </div>
+
+        <div class="calculator-result" aria-live="polite">
+          <span class="result-label">CALCULATED INDICATED POWER</span>
+          <strong id="power-result">—</strong>
+          <span class="result-unit">kW</span>
+          <p id="power-explanation">
+            Enter the engine parameters and calculate the theoretical
+            indicated power.
+          </p>
+        </div>
+
+        <div class="calculator-note">
+          <strong>Engineering note:</strong>
+          This calculator assumes that the entered mean effective pressure
+          represents the appropriate indicated mean effective pressure.
+          It does not calculate brake power or account for mechanical losses.
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="assessment-section section-shell" id="assessment">
+      <div class="section-heading">
+        <span class="section-kicker">KNOWLEDGE ASSESSMENT</span>
+        <h2>Engineering <span>Assessment</span></h2>
+        <p>
+          Test your understanding of marine diesel engine engineering.
+          Every question includes feedback explaining the correct answer.
+        </p>
+      </div>
+
+      <div class="quiz-panel" id="quiz-panel">
+        <div class="quiz-header">
+          <div>
+            <span class="section-kicker">MARINE DIESEL ENGINES</span>
+            <h3>Technical Knowledge Test</h3>
+          </div>
+          <span class="quiz-progress-text" id="quiz-progress-text">
+            Question 1 / 20
+          </span>
+        </div>
+
+        <div class="quiz-progress-track">
+          <span id="quiz-progress-bar"></span>
+        </div>
+
+        <div id="quiz-question-container">
+          <p class="quiz-loading">Loading assessment...</p>
+        </div>
+
+        <div class="quiz-controls">
+          <button type="button" id="quiz-previous" disabled>
+            Previous
+          </button>
+          <button type="button" id="quiz-next" class="primary-action">
+            Next Question
+          </button>
+          <button type="button" id="quiz-submit" class="primary-action" hidden>
+            Submit Assessment
+          </button>
+        </div>
+
+        <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section section-shell" id="references">
+      <div class="section-heading">
+        <span class="section-kicker">TECHNICAL KNOWLEDGE SOURCES</span>
+        <h2>Academic <span>References</span></h2>
+        <p>
+          Use recognized technical publications and official organizations
+          to support further study and verification.
+        </p>
+      </div>
+
+      <div class="references-grid">
+        <a href="https://www.wartsila.com/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">01</span>
+          <strong>Wärtsilä</strong>
+          <small>Marine engine technology and technical resources</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+
+        <a href="https://www.man-es.com/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">02</span>
+          <strong>Everllence (formerly MAN Energy Solutions)</strong>
+          <small>Marine propulsion and engine technology</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+
+        <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">03</span>
+          <strong>International Maritime Organization</strong>
+          <small>Marine environmental and safety regulations</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+
+        <a href="https://www.classnk.or.jp/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">04</span>
+          <strong>ClassNK</strong>
+          <small>Classification, technical rules and maritime guidance</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+
+        <a href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">05</span>
+          <strong>DNV</strong>
+          <small>Maritime technical standards and publications</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+
+        <a href="https://www.cimac.com/" target="_blank" rel="noopener noreferrer">
+          <span class="reference-number">06</span>
+          <strong>CIMAC</strong>
+          <small>Large engine technology and technical recommendations</small>
+          <span class="reference-arrow">↗</span>
+        </a>
+      </div>
+
+      <p class="reference-disclaimer">
+        MARITERRA is an independent academic learning platform.
+        Manufacturer documentation, engine-specific manuals, classification
+        requirements and applicable regulations must be consulted before
+        operational or maintenance decisions.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="mde-footer">
+    <div class="footer-brand">
+      <strong>MARITERRA</strong>
+      <span>THE FUTURE OF MARITIME KNOWLEDGE</span>
+    </div>
+
+    <p>
+      Marine Diesel Engines · Academic Discipline 07
+    </p>
+
+    <p>
+      Founded by Engineer Zeinab Mohamed
+    </p>
+
+    <span class="footer-copy">
+      © <span id="current-year"></span> MARITERRA. Academic Knowledge Platform.
+    </span>
+  </footer>
+
+  <button type="button" id="back-to-top" aria-label="Back to top">
+    ↑
+  </button>
+
+</body>
+</html>

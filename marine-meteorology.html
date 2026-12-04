@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <title>Marine Meteorology | MARITERRA</title>
+
+  <meta
+    name="description"
+    content="MARITERRA Marine Meteorology — an advanced academic reference covering atmospheric physics, marine weather systems, forecasting, tropical cyclones, sea state and weather routing."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="marine-meteorology.css">
+  <script src="marine-meteorology.js" defer></script>
+</head>
+
+<body class="marine-meteorology-page">
+
+  <a class="skip-link" href="#mm-main">Skip to main content</a>
+
+  <!-- =====================================================
+       BACKGROUND EFFECTS
+  ====================================================== -->
+
+  <div class="mm-background" aria-hidden="true">
+    <div class="mm-grid"></div>
+    <div class="mm-glow mm-glow-one"></div>
+    <div class="mm-glow mm-glow-two"></div>
+    <div class="mm-particles"></div>
+  </div>
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="mm-header">
+
+    <div class="mm-header-inner">
+
+      <a class="mm-brand" href="index.html" aria-label="MARITERRA Home">
+        <span class="mm-brand-mark">
+          <span class="mm-brand-mark-inner">M</span>
+        </span>
+
+        <span class="mm-brand-text">
+          <strong>MARITERRA</strong>
+          <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+        </span>
+      </a>
+
+      <nav class="mm-main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="academics.html" class="active">Academics</a>
+        <a href="technology.html">Technology</a>
+        <a href="maritime-world.html">Maritime World</a>
+        <a href="environment.html">Environment</a>
+      </nav>
+
+      <div class="mm-header-actions">
+        <a href="academics.html" class="mm-back-link">
+          <span aria-hidden="true">←</span>
+          Academic Hub
+        </a>
+
+        <button
+          class="mm-mobile-menu"
+          id="mm-mobile-menu"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main id="mm-main">
+
+    <!-- ===================================================
+         HERO
+    ==================================================== -->
+
+    <section class="mm-hero">
+
+      <div class="mm-hero-content">
+
+        <div class="mm-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="academics.html">Academic Hub</a>
+          <span>/</span>
+          <span>Marine Meteorology</span>
+        </div>
+
+        <div class="mm-hero-label">
+          <span class="mm-status-dot"></span>
+          MARITERRA ACADEMIC REFERENCE
+        </div>
+
+        <h1>
+          MARINE
+          <span>METEOROLOGY</span>
+        </h1>
+
+        <p class="mm-hero-subtitle">
+          Understanding the Atmosphere.
+          Predicting the Sea.
+          Protecting Maritime Operations.
+        </p>
+
+        <p class="mm-hero-description">
+          Explore the physical processes governing the atmosphere and
+          the ocean–atmosphere system, from pressure fields and wind
+          circulation to severe weather, wave development, forecasting
+          and operational weather routing.
+        </p>
+
+        <div class="mm-hero-tags">
+          <span>Atmospheric Physics</span>
+          <span>Marine Forecasting</span>
+          <span>Weather Routing</span>
+          <span>Severe Weather</span>
+        </div>
+
+        <div class="mm-hero-actions">
+          <a href="#mm-learning-area" class="mm-primary-button">
+            Explore Learning Modules
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a href="#mm-assessment" class="mm-secondary-button">
+            Assessment
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mm-hero-visual" aria-hidden="true">
+
+        <div class="mm-orbit mm-orbit-one"></div>
+        <div class="mm-orbit mm-orbit-two"></div>
+
+        <div class="mm-weather-core">
+          <div class="mm-weather-core-inner">
+            <span class="mm-weather-symbol">◉</span>
+            <span class="mm-weather-core-text">ATMOSPHERE</span>
+          </div>
+        </div>
+
+        <div class="mm-weather-node mm-node-pressure">
+          <span>01</span>
+          PRESSURE
+        </div>
+
+        <div class="mm-weather-node mm-node-wind">
+          <span>02</span>
+          WIND
+        </div>
+
+        <div class="mm-weather-node mm-node-cloud">
+          <span>03</span>
+          CLOUDS
+        </div>
+
+        <div class="mm-weather-node mm-node-ocean">
+          <span>04</span>
+          OCEAN
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         ACADEMIC OVERVIEW
+    ==================================================== -->
+
+    <section class="mm-overview-section">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">DISCIPLINE OVERVIEW</span>
+        <h2>The Science Behind Marine Weather</h2>
+
+        <p>
+          Marine Meteorology examines atmospheric conditions and their
+          interaction with the marine environment. It connects physical
+          meteorology with ocean processes, navigation, ship operations
+          and maritime risk management.
+        </p>
+      </div>
+
+      <div class="mm-overview-grid">
+
+        <article class="mm-overview-card">
+          <div class="mm-card-icon">◈</div>
+          <h3>Atmospheric Science</h3>
+          <p>
+            Study atmospheric structure, thermodynamics, pressure,
+            stability, moisture and energy transfer.
+          </p>
+        </article>
+
+        <article class="mm-overview-card">
+          <div class="mm-card-icon">〰</div>
+          <h3>Marine Weather Systems</h3>
+          <p>
+            Understand wind fields, fronts, cyclones, monsoons,
+            visibility conditions and severe weather.
+          </p>
+        </article>
+
+        <article class="mm-overview-card">
+          <div class="mm-card-icon">⌁</div>
+          <h3>Ocean–Atmosphere Interaction</h3>
+          <p>
+            Investigate heat exchange, evaporation, waves, sea state
+            and the transfer of momentum between air and sea.
+          </p>
+        </article>
+
+        <article class="mm-overview-card">
+          <div class="mm-card-icon">⌖</div>
+          <h3>Operational Meteorology</h3>
+          <p>
+            Apply forecasts and observations to passage planning,
+            weather routing and maritime decision-making.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         LEARNING DASHBOARD
+    ==================================================== -->
+
+    <section class="mm-dashboard-section">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">YOUR ACADEMIC JOURNEY</span>
+        <h2>Learning Dashboard</h2>
+        <p>
+          Track your progress through the discipline's scientific
+          and operational learning modules.
+        </p>
+      </div>
+
+      <div class="mm-dashboard-grid">
+
+        <article class="mm-dashboard-card">
+          <span class="mm-dashboard-icon">▤</span>
+          <div>
+            <small>AVAILABLE MODULES</small>
+            <strong id="mm-total-modules">15</strong>
+          </div>
+        </article>
+
+        <article class="mm-dashboard-card">
+          <span class="mm-dashboard-icon">◉</span>
+          <div>
+            <small>COMPLETED MODULES</small>
+            <strong id="mm-completed-modules">0</strong>
+          </div>
+        </article>
+
+        <article class="mm-dashboard-card">
+          <span class="mm-dashboard-icon">↗</span>
+          <div>
+            <small>OVERALL PROGRESS</small>
+            <strong id="mm-progress-number">0%</strong>
+          </div>
+        </article>
+
+        <article class="mm-dashboard-card">
+          <span class="mm-dashboard-icon">★</span>
+          <div>
+            <small>ASSESSMENT STATUS</small>
+            <strong id="mm-assessment-status">Not started</strong>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mm-progress-track">
+        <div
+          class="mm-progress-fill"
+          id="mm-progress-fill"
+          style="width: 0%"
+        ></div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         MAIN LEARNING AREA
+    ==================================================== -->
+
+    <section class="mm-learning-section" id="mm-learning-area">
+
+      <div class="mm-section-heading mm-learning-heading">
+        <span class="mm-eyebrow">ACADEMIC KNOWLEDGE SYSTEM</span>
+        <h2>Marine Meteorology Modules</h2>
+
+        <p>
+          A structured progression from atmospheric fundamentals
+          to advanced marine forecasting and operational applications.
+        </p>
+      </div>
+
+      <div class="mm-learning-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="mm-sidebar" id="mm-sidebar">
+
+          <div class="mm-sidebar-top">
+            <div>
+              <span class="mm-sidebar-kicker">COURSE CONTENT</span>
+              <h3>Study Modules</h3>
+            </div>
+
+            <button
+              type="button"
+              class="mm-sidebar-toggle"
+              id="mm-sidebar-toggle"
+              aria-label="Toggle module navigation"
+            >
+              ☰
+            </button>
+          </div>
+
+          <div class="mm-module-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="mm-module-search"
+              placeholder="Search modules..."
+              aria-label="Search modules"
+            >
+          </div>
+
+          <div class="mm-module-groups">
+
+            <div class="mm-module-group">
+              <button class="mm-group-title" type="button" aria-expanded="true">
+                <span>01 — ATMOSPHERIC FOUNDATIONS</span>
+                <span class="mm-group-arrow">⌄</span>
+              </button>
+
+              <div class="mm-group-items">
+                <button class="mm-module-link active" data-module="0" type="button">
+                  <span class="mm-module-number">01</span>
+                  <span>Atmospheric Structure & Composition</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="1" type="button">
+                  <span class="mm-module-number">02</span>
+                  <span>Atmospheric Thermodynamics</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="2" type="button">
+                  <span class="mm-module-number">03</span>
+                  <span>Humidity, Clouds & Precipitation</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="3" type="button">
+                  <span class="mm-module-number">04</span>
+                  <span>Atmospheric Stability & Fog</span>
+                  <span class="mm-module-state"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mm-module-group">
+              <button class="mm-group-title" type="button" aria-expanded="true">
+                <span>02 — DYNAMICS & CIRCULATION</span>
+                <span class="mm-group-arrow">⌄</span>
+              </button>
+
+              <div class="mm-group-items">
+                <button class="mm-module-link" data-module="4" type="button">
+                  <span class="mm-module-number">05</span>
+                  <span>Pressure Systems & Global Circulation</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="5" type="button">
+                  <span class="mm-module-number">06</span>
+                  <span>Wind Systems & Atmospheric Dynamics</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="6" type="button">
+                  <span class="mm-module-number">07</span>
+                  <span>Air Masses, Fronts & Weather Systems</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="7" type="button">
+                  <span class="mm-module-number">08</span>
+                  <span>Monsoons, Trade Winds & Oceanic Climate</span>
+                  <span class="mm-module-state"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mm-module-group">
+              <button class="mm-group-title" type="button" aria-expanded="true">
+                <span>03 — MARINE WEATHER PHENOMENA</span>
+                <span class="mm-group-arrow">⌄</span>
+              </button>
+
+              <div class="mm-group-items">
+                <button class="mm-module-link" data-module="8" type="button">
+                  <span class="mm-module-number">09</span>
+                  <span>Marine Visibility & Sea Fog</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="9" type="button">
+                  <span class="mm-module-number">10</span>
+                  <span>Tropical Cyclones & Severe Weather</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="10" type="button">
+                  <span class="mm-module-number">11</span>
+                  <span>Waves, Sea State & Ocean Interaction</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="11" type="button">
+                  <span class="mm-module-number">12</span>
+                  <span>Thunderstorms, Squalls & Extreme Events</span>
+                  <span class="mm-module-state"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mm-module-group">
+              <button class="mm-group-title" type="button" aria-expanded="true">
+                <span>04 — FORECASTING & APPLICATIONS</span>
+                <span class="mm-group-arrow">⌄</span>
+              </button>
+
+              <div class="mm-group-items">
+                <button class="mm-module-link" data-module="12" type="button">
+                  <span class="mm-module-number">13</span>
+                  <span>Weather Charts & Forecasting</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="13" type="button">
+                  <span class="mm-module-number">14</span>
+                  <span>Marine Weather Services & Warnings</span>
+                  <span class="mm-module-state"></span>
+                </button>
+
+                <button class="mm-module-link" data-module="14" type="button">
+                  <span class="mm-module-number">15</span>
+                  <span>Weather Routing & Maritime Decisions</span>
+                  <span class="mm-module-state"></span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="mm-sidebar-footer">
+            <span class="mm-sidebar-footer-icon">✧</span>
+            <p>Learn the science. Understand the system. Make safer decisions.</p>
+          </div>
+
+        </aside>
+
+        <!-- LESSON CONTENT -->
+
+        <div class="mm-lesson-area">
+
+          <div class="mm-lesson-toolbar">
+
+            <div class="mm-lesson-breadcrumb">
+              <span>Marine Meteorology</span>
+              <span>/</span>
+              <strong id="mm-current-module-label">Module 01</strong>
+            </div>
+
+            <div class="mm-lesson-toolbar-actions">
+
+              <button
+                type="button"
+                id="mm-bookmark-button"
+                class="mm-tool-button"
+                aria-label="Bookmark this module"
+                title="Bookmark module"
+              >
+                ☆
+              </button>
+
+              <button
+                type="button"
+                id="mm-font-decrease"
+                class="mm-tool-button"
+                aria-label="Decrease text size"
+                title="Decrease text size"
+              >
+                A−
+              </button>
+
+              <button
+                type="button"
+                id="mm-font-increase"
+                class="mm-tool-button"
+                aria-label="Increase text size"
+                title="Increase text size"
+              >
+                A+
+              </button>
+
+            </div>
+
+          </div>
+
+          <article class="mm-lesson-content" id="mm-lesson-content">
+
+            <div class="mm-lesson-loading" id="mm-lesson-loading">
+              <div class="mm-loading-spinner"></div>
+              <p>Preparing academic module...</p>
+            </div>
+
+            <div id="mm-lesson-render"></div>
+
+          </article>
+
+          <div class="mm-lesson-navigation">
+
+            <button
+              type="button"
+              class="mm-lesson-nav-button"
+              id="mm-previous-module"
+              disabled
+            >
+              <span>←</span>
+              <span>
+                <small>PREVIOUS MODULE</small>
+                <strong>Previous</strong>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="mm-complete-button"
+              id="mm-complete-module"
+            >
+              <span>✓</span>
+              Mark as Completed
+            </button>
+
+            <button
+              type="button"
+              class="mm-lesson-nav-button mm-next-button"
+              id="mm-next-module"
+            >
+              <span>
+                <small>NEXT MODULE</small>
+                <strong>Continue Learning</strong>
+              </span>
+              <span>→</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         SCIENTIFIC TOOLS
+    ==================================================== -->
+
+    <section class="mm-tools-section" id="mm-scientific-tools">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">APPLIED METEOROLOGY</span>
+        <h2>Scientific Tools & Calculations</h2>
+        <p>
+          Interactive tools for exploring selected atmospheric and
+          marine-weather relationships.
+        </p>
+      </div>
+
+      <div class="mm-tools-grid">
+
+        <!-- PRESSURE CONVERSION -->
+
+        <article class="mm-tool-card">
+
+          <div class="mm-tool-card-heading">
+            <span class="mm-tool-icon">⌁</span>
+            <div>
+              <span class="mm-tool-category">ATMOSPHERIC PRESSURE</span>
+              <h3>Pressure Converter</h3>
+            </div>
+          </div>
+
+          <p>
+            Convert atmospheric pressure between hectopascals,
+            millibars, pascals and standard atmospheres.
+          </p>
+
+          <label for="mm-pressure-value">Pressure value</label>
+          <input
+            type="number"
+            id="mm-pressure-value"
+            value="1013.25"
+            step="any"
+          >
+
+          <label for="mm-pressure-unit">Input unit</label>
+          <select id="mm-pressure-unit">
+            <option value="hpa">hPa</option>
+            <option value="mbar">mbar</option>
+            <option value="pa">Pa</option>
+            <option value="atm">atm</option>
+          </select>
+
+          <button type="button" id="mm-pressure-calculate" class="mm-tool-action">
+            Convert Pressure
+          </button>
+
+          <div class="mm-tool-result" id="mm-pressure-result" aria-live="polite">
+            Results will appear here.
+          </div>
+
+        </article>
+
+        <!-- WIND CONVERSION -->
+
+        <article class="mm-tool-card">
+
+          <div class="mm-tool-card-heading">
+            <span class="mm-tool-icon">〰</span>
+            <div>
+              <span class="mm-tool-category">WIND MEASUREMENT</span>
+              <h3>Wind Speed Converter</h3>
+            </div>
+          </div>
+
+          <p>
+            Convert wind speed between knots, metres per second
+            and kilometres per hour.
+          </p>
+
+          <label for="mm-wind-value">Wind speed</label>
+          <input
+            type="number"
+            id="mm-wind-value"
+            value="20"
+            min="0"
+            step="any"
+          >
+
+          <label for="mm-wind-unit">Input unit</label>
+          <select id="mm-wind-unit">
+            <option value="knots">Knots</option>
+            <option value="ms">m/s</option>
+            <option value="kmh">km/h</option>
+          </select>
+
+          <button type="button" id="mm-wind-calculate" class="mm-tool-action">
+            Convert Wind Speed
+          </button>
+
+          <div class="mm-tool-result" id="mm-wind-result" aria-live="polite">
+            Results will appear here.
+          </div>
+
+        </article>
+
+        <!-- TEMPERATURE -->
+
+        <article class="mm-tool-card">
+
+          <div class="mm-tool-card-heading">
+            <span class="mm-tool-icon">◉</span>
+            <div>
+              <span class="mm-tool-category">THERMODYNAMICS</span>
+              <h3>Temperature Converter</h3>
+            </div>
+          </div>
+
+          <p>
+            Convert temperature between Celsius, Kelvin
+            and Fahrenheit.
+          </p>
+
+          <label for="mm-temperature-value">Temperature</label>
+          <input
+            type="number"
+            id="mm-temperature-value"
+            value="25"
+            step="any"
+          >
+
+          <label for="mm-temperature-unit">Input unit</label>
+          <select id="mm-temperature-unit">
+            <option value="c">Celsius</option>
+            <option value="k">Kelvin</option>
+            <option value="f">Fahrenheit</option>
+          </select>
+
+          <button type="button" id="mm-temperature-calculate" class="mm-tool-action">
+            Convert Temperature
+          </button>
+
+          <div class="mm-tool-result" id="mm-temperature-result" aria-live="polite">
+            Results will appear here.
+          </div>
+
+        </article>
+
+        <!-- DEW POINT -->
+
+        <article class="mm-tool-card">
+
+          <div class="mm-tool-card-heading">
+            <span class="mm-tool-icon">❋</span>
+            <div>
+              <span class="mm-tool-category">ATMOSPHERIC MOISTURE</span>
+              <h3>Dew Point Estimator</h3>
+            </div>
+          </div>
+
+          <p>
+            Estimate dew-point temperature from air temperature
+            and relative humidity using an approximate Magnus relation.
+          </p>
+
+          <label for="mm-dew-temperature">Air temperature (°C)</label>
+          <input
+            type="number"
+            id="mm-dew-temperature"
+            value="25"
+            step="any"
+          >
+
+          <label for="mm-dew-humidity">Relative humidity (%)</label>
+          <input
+            type="number"
+            id="mm-dew-humidity"
+            value="70"
+            min="1"
+            max="100"
+            step="any"
+          >
+
+          <button type="button" id="mm-dew-calculate" class="mm-tool-action">
+            Estimate Dew Point
+          </button>
+
+          <div class="mm-tool-result" id="mm-dew-result" aria-live="polite">
+            Results will appear here.
+          </div>
+
+        </article>
+
+      </div>
+
+      <p class="mm-tools-disclaimer">
+        <strong>Technical note:</strong>
+        These tools are educational approximations. They do not replace
+        official meteorological observations, certified forecasts,
+        navigational publications or professional operational judgement.
+      </p>
+
+    </section>
+
+    <!-- ===================================================
+         WEATHER ANALYSIS LAB
+    ==================================================== -->
+
+    <section class="mm-lab-section" id="mm-weather-lab">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">VISUAL SCIENCE LAB</span>
+        <h2>Weather Analysis Laboratory</h2>
+        <p>
+          Explore the physical relationships behind pressure,
+          wind circulation and marine weather development.
+        </p>
+      </div>
+
+      <div class="mm-lab-grid">
+
+        <article class="mm-lab-card">
+
+          <div class="mm-lab-card-visual mm-pressure-visual">
+            <div class="mm-isobar mm-isobar-outer">1016</div>
+            <div class="mm-isobar mm-isobar-middle">1008</div>
+            <div class="mm-isobar mm-isobar-inner">1000</div>
+            <div class="mm-pressure-center">L</div>
+          </div>
+
+          <div class="mm-lab-card-content">
+            <span class="mm-lab-label">PRESSURE FIELD</span>
+            <h3>Isobars & Pressure Gradients</h3>
+            <p>
+              Investigate how horizontal pressure differences
+              contribute to atmospheric motion and wind formation.
+            </p>
+            <button
+              type="button"
+              class="mm-lab-open"
+              data-lab="pressure"
+            >
+              Explore Concept →
+            </button>
+          </div>
+
+        </article>
+
+        <article class="mm-lab-card">
+
+          <div class="mm-lab-card-visual mm-wind-visual">
+            <div class="mm-wind-ring ring-one"></div>
+            <div class="mm-wind-ring ring-two"></div>
+            <div class="mm-wind-ring ring-three"></div>
+            <div class="mm-wind-center">L</div>
+            <span class="mm-wind-arrow wind-arrow-one">↗</span>
+            <span class="mm-wind-arrow wind-arrow-two">↘</span>
+            <span class="mm-wind-arrow wind-arrow-three">↙</span>
+          </div>
+
+          <div class="mm-lab-card-content">
+            <span class="mm-lab-label">ATMOSPHERIC DYNAMICS</span>
+            <h3>Wind Circulation</h3>
+            <p>
+              Examine the combined effects of pressure-gradient force,
+              Coriolis acceleration and friction.
+            </p>
+            <button
+              type="button"
+              class="mm-lab-open"
+              data-lab="wind"
+            >
+              Explore Concept →
+            </button>
+          </div>
+
+        </article>
+
+        <article class="mm-lab-card">
+
+          <div class="mm-lab-card-visual mm-front-visual">
+            <div class="mm-front-cold"></div>
+            <div class="mm-front-warm"></div>
+            <span class="mm-front-symbol">F</span>
+          </div>
+
+          <div class="mm-lab-card-content">
+            <span class="mm-lab-label">SYNOPTIC METEOROLOGY</span>
+            <h3>Atmospheric Fronts</h3>
+            <p>
+              Understand the boundaries between air masses
+              and their associated weather patterns.
+            </p>
+            <button
+              type="button"
+              class="mm-lab-open"
+              data-lab="fronts"
+            >
+              Explore Concept →
+            </button>
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="mm-lab-detail" id="mm-lab-detail" hidden>
+        <button
+          type="button"
+          class="mm-lab-close"
+          id="mm-lab-close"
+          aria-label="Close laboratory explanation"
+        >
+          ×
+        </button>
+
+        <div id="mm-lab-detail-content"></div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         MARINE WEATHER CASE STUDIES
+    ==================================================== -->
+
+    <section class="mm-case-section" id="mm-case-studies">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">OPERATIONAL KNOWLEDGE</span>
+        <h2>Marine Weather Case Studies</h2>
+        <p>
+          Apply meteorological principles to realistic maritime
+          situations and operational decision-making.
+        </p>
+      </div>
+
+      <div class="mm-case-grid">
+
+        <article class="mm-case-card">
+          <div class="mm-case-number">CASE 01</div>
+          <div class="mm-case-icon">⛈</div>
+          <h3>Approaching Severe Weather</h3>
+          <p>
+            A vessel receives updated forecasts indicating a developing
+            low-pressure system near its intended passage.
+          </p>
+          <div class="mm-case-tags">
+            <span>Pressure Analysis</span>
+            <span>Forecast Interpretation</span>
+          </div>
+          <button type="button" class="mm-case-button" data-case="0">
+            Analyze Scenario →
+          </button>
+        </article>
+
+        <article class="mm-case-card">
+          <div class="mm-case-number">CASE 02</div>
+          <div class="mm-case-icon">🌫</div>
+          <h3>Restricted Visibility</h3>
+          <p>
+            A vessel encounters rapidly deteriorating visibility
+            in a region affected by moist air and sea-surface cooling.
+          </p>
+          <div class="mm-case-tags">
+            <span>Fog Formation</span>
+            <span>Bridge Procedures</span>
+          </div>
+          <button type="button" class="mm-case-button" data-case="1">
+            Analyze Scenario →
+          </button>
+        </article>
+
+        <article class="mm-case-card">
+          <div class="mm-case-number">CASE 03</div>
+          <div class="mm-case-icon">🌊</div>
+          <h3>Dangerous Sea State</h3>
+          <p>
+            Forecast wind and wave conditions raise concerns about
+            vessel motion, cargo securing and route selection.
+          </p>
+          <div class="mm-case-tags">
+            <span>Wave Dynamics</span>
+            <span>Ship Operations</span>
+          </div>
+          <button type="button" class="mm-case-button" data-case="2">
+            Analyze Scenario →
+          </button>
+        </article>
+
+      </div>
+
+      <div class="mm-case-detail" id="mm-case-detail" hidden>
+        <button
+          type="button"
+          id="mm-case-close"
+          class="mm-case-close"
+          aria-label="Close case study"
+        >
+          ×
+        </button>
+
+        <div id="mm-case-detail-content"></div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         CYCLONE FEATURE IMAGE SECTION
+    ==================================================== -->
+
+    <section class="mm-cyclone-feature" id="mm-cyclone-feature">
+
+      <div class="mm-cyclone-heading">
+        <span class="mm-eyebrow">SEVERE MARINE WEATHER</span>
+        <h2>Tropical Cyclones & Their Impact on Ships</h2>
+        <p>
+          A visual study of severe marine weather, tropical cyclone
+          structure and the operational hazards faced by vessels at sea.
+        </p>
+      </div>
+
+      <div class="mm-cyclone-layout">
+
+        <div class="mm-cyclone-image-wrap">
+
+          <!--
+            Place the approved storm image at:
+            images/marine-meteorology/tropical-cyclone-ship.png
+
+            This image belongs inside the academic content,
+            not in the hero section.
+          -->
+
+          <img
+            src="images/tropical-cyclone-ship.png"
+            alt="A ship navigating a severe ocean storm with a powerful tropical cyclone, lightning and towering storm clouds"
+            class="mm-cyclone-image"
+            loading="lazy"
+          >
+
+          <div class="mm-image-caption">
+            <span class="mm-caption-indicator"></span>
+            TROPICAL CYCLONE — MARINE WEATHER ENVIRONMENT
+          </div>
+
+        </div>
+
+        <div class="mm-cyclone-content">
+
+          <div class="mm-cyclone-alert">
+            <span class="mm-alert-symbol">!</span>
+            SEVERE WEATHER HAZARD
+          </div>
+
+          <h3>When the Atmosphere Becomes a Maritime Threat</h3>
+
+          <p>
+            Tropical cyclones are intense rotating low-pressure systems
+            that develop over sufficiently warm tropical and subtropical
+            waters under favourable atmospheric and oceanic conditions.
+          </p>
+
+          <p>
+            Their hazards extend beyond strong winds. A vessel may face
+            rapidly changing pressure, extreme gusts, heavy precipitation,
+            reduced visibility, confused seas, dangerous wave heights
+            and storm surge in coastal areas.
+          </p>
+
+          <div class="mm-cyclone-factors">
+
+            <div class="mm-cyclone-factor">
+              <span>01</span>
+              <div>
+                <strong>Extreme Wind</strong>
+                <small>High sustained winds, gusts and wind loading.</small>
+              </div>
+            </div>
+
+            <div class="mm-cyclone-factor">
+              <span>02</span>
+              <div>
+                <strong>Dangerous Waves</strong>
+                <small>Large waves, swell propagation and confused seas.</small>
+              </div>
+            </div>
+
+            <div class="mm-cyclone-factor">
+              <span>03</span>
+              <div>
+                <strong>Rapid Pressure Changes</strong>
+                <small>Pressure tendencies can indicate cyclone approach and intensity changes.</small>
+              </div>
+            </div>
+
+            <div class="mm-cyclone-factor">
+              <span>04</span>
+              <div>
+                <strong>Operational Risk</strong>
+                <small>Route deviation, speed adjustment and heavy-weather procedures.</small>
+              </div>
+            </div>
+
+          </div>
+
+          <a
+            href="#mm-learning-area"
+            class="mm-cyclone-link"
+            data-open-module="9"
+          >
+            Study Tropical Cyclones Module
+            <span>→</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="mm-cyclone-note">
+        <strong>Operational principle:</strong>
+        A ship should not rely on a single image, forecast symbol or
+        simplified cyclone diagram when making a route decision.
+        The assessment must consider official warnings, forecast
+        uncertainty, cyclone movement, vessel characteristics,
+        sea-room and the vessel's approved safety procedures.
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         WEATHER ROUTING WORKFLOW
+    ==================================================== -->
+
+    <section class="mm-routing-section" id="mm-weather-routing">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">MARITIME DECISION SYSTEMS</span>
+        <h2>Marine Weather Routing</h2>
+        <p>
+          Weather routing combines meteorological information,
+          ocean conditions, vessel performance and navigational
+          constraints to support safer and more efficient passages.
+        </p>
+      </div>
+
+      <div class="mm-routing-flow">
+
+        <article class="mm-routing-step">
+          <span class="mm-routing-step-number">01</span>
+          <div class="mm-routing-step-icon">⌖</div>
+          <h3>Collect Data</h3>
+          <p>
+            Forecasts, observations, warnings, sea-state information
+            and vessel data.
+          </p>
+        </article>
+
+        <div class="mm-routing-connector">→</div>
+
+        <article class="mm-routing-step">
+          <span class="mm-routing-step-number">02</span>
+          <div class="mm-routing-step-icon">◈</div>
+          <h3>Analyze Conditions</h3>
+          <p>
+            Evaluate pressure systems, wind fields, waves,
+            currents and forecast uncertainty.
+          </p>
+        </article>
+
+        <div class="mm-routing-connector">→</div>
+
+        <article class="mm-routing-step">
+          <span class="mm-routing-step-number">03</span>
+          <div class="mm-routing-step-icon">⌁</div>
+          <h3>Evaluate Routes</h3>
+          <p>
+            Compare passage alternatives against vessel limitations,
+            hazards and operational requirements.
+          </p>
+        </article>
+
+        <div class="mm-routing-connector">→</div>
+
+        <article class="mm-routing-step">
+          <span class="mm-routing-step-number">04</span>
+          <div class="mm-routing-step-icon">✓</div>
+          <h3>Monitor & Adapt</h3>
+          <p>
+            Monitor updated conditions and reassess decisions
+            as the voyage develops.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="mm-routing-principle">
+        <span class="mm-principle-icon">✧</span>
+        <p>
+          <strong>Important:</strong>
+          The shortest route is not necessarily the safest or most
+          efficient route. Weather routing is a multi-variable
+          decision process, not simply a distance calculation.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         ASSESSMENT
+    ==================================================== -->
+
+    <section class="mm-assessment-section" id="mm-assessment">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">KNOWLEDGE EVALUATION</span>
+        <h2>Marine Meteorology Assessment</h2>
+        <p>
+          Evaluate your understanding of atmospheric physics,
+          marine weather systems, forecasting and operational
+          meteorology.
+        </p>
+      </div>
+
+      <div class="mm-assessment-overview">
+
+        <div class="mm-assessment-info">
+          <span class="mm-assessment-icon">✧</span>
+
+          <div>
+            <h3>Comprehensive Discipline Examination</h3>
+            <p>
+              The assessment is designed to test conceptual knowledge,
+              scientific reasoning and maritime applications.
+            </p>
+          </div>
+        </div>
+
+        <div class="mm-assessment-stat">
+          <small>QUESTIONS</small>
+          <strong id="mm-quiz-total">20</strong>
+        </div>
+
+        <div class="mm-assessment-stat">
+          <small>PASS MARK</small>
+          <strong>70%</strong>
+        </div>
+
+      </div>
+
+      <div class="mm-quiz-container" id="mm-quiz-container">
+
+        <div class="mm-quiz-start" id="mm-quiz-start">
+
+          <div class="mm-quiz-start-icon">◎</div>
+
+          <h3>Test Your Meteorological Knowledge</h3>
+
+          <p>
+            Answer all questions. Your result will include your score,
+            correct answers and explanations.
+          </p>
+
+          <button type="button" id="mm-quiz-start-button" class="mm-primary-button">
+            Start Assessment
+            <span>→</span>
+          </button>
+
+        </div>
+
+        <div class="mm-quiz-main" id="mm-quiz-main" hidden>
+
+          <div class="mm-quiz-progress-header">
+            <span id="mm-quiz-question-count">Question 1 of 20</span>
+            <span id="mm-quiz-progress-percent">0%</span>
+          </div>
+
+          <div class="mm-quiz-progress-track">
+            <div class="mm-quiz-progress-fill" id="mm-quiz-progress-fill"></div>
+          </div>
+
+          <div class="mm-quiz-question" id="mm-quiz-question"></div>
+
+          <div class="mm-quiz-options" id="mm-quiz-options"></div>
+
+          <div class="mm-quiz-feedback" id="mm-quiz-feedback" hidden></div>
+
+          <div class="mm-quiz-controls">
+
+            <button
+              type="button"
+              id="mm-quiz-previous"
+              class="mm-secondary-button"
+              disabled
+            >
+              Previous
+            </button>
+
+            <button
+              type="button"
+              id="mm-quiz-next"
+              class="mm-primary-button"
+              disabled
+            >
+              Next Question →
+            </button>
+
+            <button
+              type="button"
+              id="mm-quiz-submit"
+              class="mm-primary-button"
+              hidden
+            >
+              Submit Assessment
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="mm-quiz-result" id="mm-quiz-result" hidden>
+
+          <div class="mm-result-symbol" id="mm-result-symbol">◎</div>
+
+          <span class="mm-eyebrow">ASSESSMENT RESULT</span>
+
+          <h3 id="mm-result-heading">Assessment Completed</h3>
+
+          <div class="mm-result-score" id="mm-result-score">0%</div>
+
+          <p id="mm-result-description"></p>
+
+          <div class="mm-result-breakdown" id="mm-result-breakdown"></div>
+
+          <div class="mm-result-review" id="mm-result-review"></div>
+
+          <button
+            type="button"
+            id="mm-quiz-restart"
+            class="mm-primary-button"
+          >
+            Retake Assessment
+            <span>↻</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         REFERENCES
+    ==================================================== -->
+
+    <section class="mm-references-section" id="mm-references">
+
+      <div class="mm-section-heading">
+        <span class="mm-eyebrow">ACADEMIC SOURCES</span>
+        <h2>References & Further Reading</h2>
+        <p>
+          Foundational scientific and professional references
+          for deeper study of marine meteorology.
+        </p>
+      </div>
+
+      <div class="mm-reference-list">
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">01</span>
+          <div>
+            <h3>World Meteorological Organization (WMO)</h3>
+            <p>
+              International meteorological standards, observing systems,
+              forecasting guidance and marine meteorological services.
+            </p>
+            <a href="https://wmo.int/" target="_blank" rel="noopener noreferrer">
+              Visit WMO →
+            </a>
+          </div>
+        </article>
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">02</span>
+          <div>
+            <h3>NOAA — National Oceanic and Atmospheric Administration</h3>
+            <p>
+              Atmospheric science, ocean observations, tropical cyclones,
+              severe weather and environmental data.
+            </p>
+            <a href="https://www.noaa.gov/" target="_blank" rel="noopener noreferrer">
+              Visit NOAA →
+            </a>
+          </div>
+        </article>
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">03</span>
+          <div>
+            <h3>National Hurricane Center (NHC)</h3>
+            <p>
+              Tropical cyclone analysis, forecasts, advisories
+              and official tropical weather information.
+            </p>
+            <a href="https://www.nhc.noaa.gov/" target="_blank" rel="noopener noreferrer">
+              Visit NHC →
+            </a>
+          </div>
+        </article>
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">04</span>
+          <div>
+            <h3>International Maritime Organization (IMO)</h3>
+            <p>
+              International maritime safety framework and relevant
+              guidance for ship operations and safety at sea.
+            </p>
+            <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+              Visit IMO →
+            </a>
+          </div>
+        </article>
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">05</span>
+          <div>
+            <h3>Met Office — Marine & Weather Services</h3>
+            <p>
+              Meteorological forecasting, marine weather information
+              and professional weather guidance.
+            </p>
+            <a href="https://www.metoffice.gov.uk/" target="_blank" rel="noopener noreferrer">
+              Visit Met Office →
+            </a>
+          </div>
+        </article>
+
+        <article class="mm-reference-item">
+          <span class="mm-reference-number">06</span>
+          <div>
+            <h3>NOAA Ocean Prediction Center</h3>
+            <p>
+              Marine forecasts, surface analyses and high-seas
+              weather information.
+            </p>
+            <a href="https://ocean.weather.gov/" target="_blank" rel="noopener noreferrer">
+              Visit Ocean Prediction Center →
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mm-reference-note">
+        <strong>Academic note:</strong>
+        MARITERRA provides an educational knowledge resource.
+        Official forecasts, navigational warnings, applicable
+        regulations and vessel-specific procedures remain the
+        controlling sources for real maritime operations.
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+         DISCIPLINE FOOTER
+    ==================================================== -->
+
+    <section class="mm-final-banner">
+
+      <div class="mm-final-banner-content">
+        <span class="mm-eyebrow">MARITERRA — MARITIME KNOWLEDGE</span>
+
+        <h2>
+          Read the Atmosphere.
+          <span>Understand the Sea.</span>
+        </h2>
+
+        <p>
+          Scientific understanding is the foundation of informed
+          maritime decisions.
+        </p>
+
+        <a href="academics.html" class="mm-primary-button">
+          Return to Academic Hub
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="mm-final-decoration" aria-hidden="true">
+        <div class="mm-final-orbit"></div>
+        <div class="mm-final-orbit mm-final-orbit-two"></div>
+        <div class="mm-final-center">M</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="mm-footer">
+
+    <div class="mm-footer-inner">
+
+      <div class="mm-footer-brand">
+        <strong>MARITERRA</strong>
+        <span>THE FUTURE OF MARITIME KNOWLEDGE</span>
+      </div>
+
+      <p>
+        An academic maritime knowledge platform founded by
+        Engineer Zeinab Mohamed.
+      </p>
+
+      <div class="mm-footer-links">
+        <a href="index.html">Home</a>
+        <a href="academics.html">Academic Hub</a>
+        <a href="technology.html">Technology</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="mm-footer-bottom">
+        <span>© MARITERRA. All rights reserved.</span>
+        <span>Marine Meteorology — Academic Reference</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================================
+       BACK TO TOP
+  ====================================================== -->
+
+  <button
+    type="button"
+    id="mm-back-to-top"
+    class="mm-back-to-top"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+
+<script src="marina.js" defer></script>
+</body>
+</html>

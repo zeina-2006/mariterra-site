@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <meta
+    name="description"
+    content="Explore Electronic Navigation and ECDIS through MARITERRA's comprehensive academic reference, covering electronic chart systems, navigation sensors, positioning, bridge integration, safety, technical analysis and maritime applications."
+  >
+
+  <meta name="author" content="Engineer Zeinab Mohamed">
+
+  <title>Electronic Navigation & ECDIS | MARITERRA</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <!-- Page Styles -->
+  <link rel="stylesheet" href="electronic-navigation.css">
+
+  <!-- Page Script -->
+  <script src="electronic-navigation.js" defer></script>
+</head>
+
+<body class="en-page">
+
+  <a class="en-skip-link" href="#enMainContent">
+    Skip to main content
+  </a>
+
+  <!-- =====================================================
+       BACKGROUND ATMOSPHERE
+  ====================================================== -->
+
+  <div class="en-background" aria-hidden="true">
+    <div class="en-background-grid"></div>
+    <div class="en-glow en-glow-one"></div>
+    <div class="en-glow en-glow-two"></div>
+    <div class="en-glow en-glow-three"></div>
+    <div class="en-background-noise"></div>
+  </div>
+
+  <!-- =====================================================
+       PAGE LOADER
+  ====================================================== -->
+
+  <div class="en-loader" id="enPageLoader" aria-live="polite">
+    <div class="en-loader-content">
+      <div class="en-loader-symbol">
+        <span class="en-loader-ring"></span>
+        <span class="en-loader-ring en-loader-ring-two"></span>
+        <i data-lucide="compass"></i>
+      </div>
+
+      <div class="en-loader-brand">MARITERRA</div>
+
+      <p class="en-loader-message">
+        Preparing Electronic Navigation Knowledge...
+      </p>
+
+      <div class="en-loader-track">
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="en-header" id="enHeader">
+
+    <div class="en-header-inner">
+
+      <a class="en-brand" href="index.html" aria-label="MARITERRA Home">
+
+        <span class="en-brand-symbol">
+          <i data-lucide="compass"></i>
+        </span>
+
+        <span class="en-brand-text">
+          <strong>MARITERRA</strong>
+          <small>MARITIME KNOWLEDGE</small>
+        </span>
+
+      </a>
+
+      <nav class="en-main-nav" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="academics.html" class="active">
+          Academic Hub
+        </a>
+
+        <a href="technology.html">
+          Technology
+        </a>
+
+        <a href="maritime-world.html">
+          Maritime World
+        </a>
+
+        <a href="environment.html">
+          Environment
+        </a>
+
+      </nav>
+
+      <div class="en-header-actions">
+
+        <a class="en-header-login" href="login.html">
+          <i data-lucide="user-round"></i>
+          <span>Log In</span>
+        </a>
+
+        <button
+          class="en-mobile-menu-button"
+          id="enMobileMenuButton"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="enMobileMenu"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="en-mobile-menu" id="enMobileMenu">
+
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+      <a href="maritime-world.html">Maritime World</a>
+      <a href="environment.html">Environment</a>
+      <a href="login.html">Log In</a>
+
+    </div>
+
+  </header>
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <main id="enMainContent">
+
+    <!-- =================================================
+         HERO SECTION
+    ================================================== -->
+
+    <section class="en-hero" id="enHero">
+
+      <div class="en-hero-background" aria-hidden="true">
+        <div class="en-hero-orbit en-orbit-one"></div>
+        <div class="en-hero-orbit en-orbit-two"></div>
+        <div class="en-hero-orbit en-orbit-three"></div>
+        <div class="en-hero-radar">
+          <span class="en-radar-sweep"></span>
+          <span class="en-radar-point en-radar-point-one"></span>
+          <span class="en-radar-point en-radar-point-two"></span>
+          <span class="en-radar-point en-radar-point-three"></span>
+        </div>
+      </div>
+
+      <div class="en-container">
+
+        <div class="en-hero-layout">
+
+          <div class="en-hero-content">
+
+            <div class="en-breadcrumb">
+              <a href="index.html">MARITERRA</a>
+              <i data-lucide="chevron-right"></i>
+              <a href="academics.html">Academic Hub</a>
+              <i data-lucide="chevron-right"></i>
+              <span>Electronic Navigation</span>
+            </div>
+
+            <div class="en-eyebrow">
+              <span class="en-eyebrow-line"></span>
+              MARITIME ACADEMIC REFERENCE
+            </div>
+
+            <h1 class="en-hero-title">
+              ELECTRONIC
+              <span>NAVIGATION</span>
+              <small>& ECDIS</small>
+            </h1>
+
+            <p class="en-hero-description">
+              Explore the scientific foundations, technical architecture,
+              operational principles and integrated systems that shape
+              modern electronic maritime navigation.
+            </p>
+
+            <div class="en-hero-tags">
+              <span>
+                <i data-lucide="book-open"></i>
+                Academic Knowledge
+              </span>
+
+              <span>
+                <i data-lucide="radar"></i>
+                Navigation Systems
+              </span>
+
+              <span>
+                <i data-lucide="ship"></i>
+                Maritime Applications
+              </span>
+            </div>
+
+            <div class="en-hero-actions">
+
+              <a href="#enLearningCenter" class="en-button en-button-primary">
+                <span>Explore the Knowledge Base</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+
+              <a href="#enCourseOverview" class="en-button en-button-outline">
+                <i data-lucide="book-open"></i>
+                <span>Explore Overview</span>
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="en-hero-visual">
+
+            <div class="en-hero-visual-frame">
+
+              <div class="en-visual-topbar">
+                <span>
+                  <span class="en-status-dot"></span>
+                  NAVIGATION SYSTEM ONLINE
+                </span>
+
+                <span class="en-visual-coordinate">
+                  MARITIME / E-NAV
+                </span>
+              </div>
+
+              <div class="en-visual-screen">
+
+                <div class="en-visual-chart-grid"></div>
+
+                <div class="en-visual-chart-lines">
+                  <svg
+                    viewBox="0 0 600 430"
+                    role="img"
+                    aria-label="Abstract electronic navigation chart illustration"
+                  >
+                    <defs>
+                      <linearGradient id="enRouteGradient" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#9333EA"/>
+                        <stop offset="100%" stop-color="#38BDF8"/>
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      d="M30 320 C120 260 140 350 230 260 S380 190 560 80"
+                      fill="none"
+                      stroke="url(#enRouteGradient)"
+                      stroke-width="3"
+                      stroke-dasharray="9 8"
+                    />
+
+                    <path
+                      d="M60 80 L170 130 L230 70 L340 140 L450 95 L550 170"
+                      fill="none"
+                      stroke="#8B5CF6"
+                      stroke-opacity=".55"
+                      stroke-width="1.5"
+                    />
+
+                    <path
+                      d="M20 220 L120 180 L220 230 L320 190 L420 245 L580 200"
+                      fill="none"
+                      stroke="#38BDF8"
+                      stroke-opacity=".4"
+                      stroke-width="1.5"
+                    />
+
+                    <circle cx="230" cy="260" r="7" fill="#C4B5FD"/>
+                    <circle cx="230" cy="260" r="17" fill="none" stroke="#C4B5FD" stroke-opacity=".5"/>
+                    <circle cx="560" cy="80" r="7" fill="#38BDF8"/>
+                    <circle cx="560" cy="80" r="18" fill="none" stroke="#38BDF8" stroke-opacity=".5"/>
+
+                    <path
+                      d="M230 260 L270 220 L285 250 Z"
+                      fill="#C4B5FD"
+                      fill-opacity=".8"
+                    />
+                  </svg>
+                </div>
+
+                <div class="en-visual-overlay en-overlay-top">
+                  <span class="en-overlay-label">ECDIS</span>
+                  <strong>CHART DISPLAY</strong>
+                </div>
+
+                <div class="en-visual-overlay en-overlay-bottom">
+                  <div>
+                    <small>POSITION STATUS</small>
+                    <strong>GNSS DATA</strong>
+                  </div>
+
+                  <div>
+                    <small>ROUTE STATUS</small>
+                    <strong>MONITORING</strong>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="en-visual-footer">
+                <span>
+                  <i data-lucide="satellite"></i>
+                  SENSOR INTEGRATION
+                </span>
+
+                <span>
+                  <i data-lucide="activity"></i>
+                  SYSTEM DATA
+                </span>
+              </div>
+
+            </div>
+
+            <div class="en-floating-chip en-chip-one">
+              <i data-lucide="navigation"></i>
+              <span>Positioning</span>
+            </div>
+
+            <div class="en-floating-chip en-chip-two">
+              <i data-lucide="radar"></i>
+              <span>Radar Integration</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="en-hero-statistics">
+
+          <div class="en-stat-item">
+            <span class="en-stat-icon">
+              <i data-lucide="layers"></i>
+            </span>
+            <div>
+              <strong>05</strong>
+              <small>Academic Parts</small>
+            </div>
+          </div>
+
+          <div class="en-stat-item">
+            <span class="en-stat-icon">
+              <i data-lucide="book-marked"></i>
+            </span>
+            <div>
+              <strong>18</strong>
+              <small>Academic Chapters</small>
+            </div>
+          </div>
+
+          <div class="en-stat-item">
+            <span class="en-stat-icon">
+              <i data-lucide="network"></i>
+            </span>
+            <div>
+              <strong>Integrated</strong>
+              <small>Technical Knowledge</small>
+            </div>
+          </div>
+
+          <div class="en-stat-item">
+            <span class="en-stat-icon">
+              <i data-lucide="globe"></i>
+            </span>
+            <div>
+              <strong>Global</strong>
+              <small>Maritime Perspective</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         COURSE OVERVIEW
+    ================================================== -->
+
+    <section class="en-section en-overview-section" id="enCourseOverview">
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            DISCOVER THE DISCIPLINE
+          </div>
+
+          <h2>
+            Understanding
+            <span>Electronic Navigation</span>
+          </h2>
+
+          <p>
+            A comprehensive academic exploration of the technologies,
+            scientific principles and operational systems used in
+            contemporary maritime navigation.
+          </p>
+
+        </div>
+
+        <div class="en-overview-grid">
+
+          <article class="en-overview-card">
+            <div class="en-card-icon">
+              <i data-lucide="book-open"></i>
+            </div>
+            <h3>Scientific Foundations</h3>
+            <p>
+              Understand the scientific principles behind electronic
+              positioning, navigation references, measurement and
+              uncertainty.
+            </p>
+          </article>
+
+          <article class="en-overview-card">
+            <div class="en-card-icon">
+              <i data-lucide="cpu"></i>
+            </div>
+            <h3>Technical Systems</h3>
+            <p>
+              Explore ECDIS, GNSS, radar, ARPA, AIS, heading sensors
+              and integrated bridge technologies.
+            </p>
+          </article>
+
+          <article class="en-overview-card">
+            <div class="en-card-icon">
+              <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+            <h3>Engineering Analysis</h3>
+            <p>
+              Examine system accuracy, data quality, measurement errors,
+              technical limitations and reliability.
+            </p>
+          </article>
+
+          <article class="en-overview-card">
+            <div class="en-card-icon">
+              <i data-lucide="ship"></i>
+            </div>
+            <h3>Maritime Applications</h3>
+            <p>
+              Connect scientific knowledge with bridge operations,
+              passage planning, route monitoring and navigational safety.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ACADEMIC OBJECTIVES
+    ================================================== -->
+
+    <section class="en-section en-objectives-section" id="enObjectives">
+
+      <div class="en-container">
+
+        <div class="en-section-heading en-section-heading-left">
+
+          <div class="en-section-kicker">
+            <span></span>
+            ACADEMIC FRAMEWORK
+          </div>
+
+          <h2>
+            Knowledge
+            <span>& Learning Outcomes</span>
+          </h2>
+
+          <p>
+            The intellectual and technical capabilities developed
+            through the study of electronic navigation.
+          </p>
+
+        </div>
+
+        <div class="en-objectives-layout">
+
+          <div class="en-objectives-main">
+
+            <article class="en-objective-item">
+              <span class="en-objective-number">01</span>
+              <div>
+                <h3>Understand Navigation Principles</h3>
+                <p>
+                  Explain the scientific foundations of electronic
+                  navigation and the relationships between position,
+                  course, heading and motion.
+                </p>
+              </div>
+            </article>
+
+            <article class="en-objective-item">
+              <span class="en-objective-number">02</span>
+              <div>
+                <h3>Analyze Navigation Technologies</h3>
+                <p>
+                  Examine the architecture, operation, data inputs
+                  and limitations of electronic navigation systems.
+                </p>
+              </div>
+            </article>
+
+            <article class="en-objective-item">
+              <span class="en-objective-number">03</span>
+              <div>
+                <h3>Interpret Navigation Data</h3>
+                <p>
+                  Understand accuracy, precision, uncertainty,
+                  sensor errors and the reliability of navigational data.
+                </p>
+              </div>
+            </article>
+
+            <article class="en-objective-item">
+              <span class="en-objective-number">04</span>
+              <div>
+                <h3>Evaluate Integrated Systems</h3>
+                <p>
+                  Analyze the exchange of information between bridge
+                  sensors, displays and integrated navigation systems.
+                </p>
+              </div>
+            </article>
+
+            <article class="en-objective-item">
+              <span class="en-objective-number">05</span>
+              <div>
+                <h3>Assess Operational Limitations</h3>
+                <p>
+                  Recognize technical risks, system failures,
+                  human factors and the need for independent verification.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <aside class="en-objectives-side">
+
+            <div class="en-objectives-side-visual">
+              <div class="en-objectives-compass">
+                <i data-lucide="compass"></i>
+              </div>
+
+              <span class="en-compass-label en-compass-n">N</span>
+              <span class="en-compass-label en-compass-e">E</span>
+              <span class="en-compass-label en-compass-s">S</span>
+              <span class="en-compass-label en-compass-w">W</span>
+            </div>
+
+            <h3>Knowledge in Context</h3>
+
+            <p>
+              Electronic navigation is not simply the use of digital
+              equipment. It is the interpretation, verification and
+              responsible application of information from multiple
+              technical sources.
+            </p>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ACADEMIC STRUCTURE
+    ================================================== -->
+
+    <section class="en-section en-structure-section" id="enAcademicStructure">
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            KNOWLEDGE ARCHITECTURE
+          </div>
+
+          <h2>
+            Academic
+            <span>Structure</span>
+          </h2>
+
+          <p>
+            The discipline is organized into five interconnected
+            academic parts containing eighteen main chapters.
+          </p>
+
+        </div>
+
+        <div class="en-parts-grid" id="enPartsGrid">
+
+          <!-- Generated by JavaScript from the academic data -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         LEARNING CENTER
+    ================================================== -->
+
+    <section class="en-section en-learning-section" id="enLearningCenter">
+
+      <div class="en-container">
+
+        <div class="en-section-heading en-section-heading-left">
+
+          <div class="en-section-kicker">
+            <span></span>
+            EXPLORE THE KNOWLEDGE BASE
+          </div>
+
+          <h2>
+            Academic
+            <span>Knowledge Center</span>
+          </h2>
+
+          <p>
+            Navigate through the academic chapters and explore
+            the scientific, technical and operational dimensions
+            of electronic navigation.
+          </p>
+
+        </div>
+
+        <div class="en-learning-progress-card">
+
+          <div class="en-progress-information">
+
+            <div>
+              <span class="en-progress-label">
+                KNOWLEDGE EXPLORATION PROGRESS
+              </span>
+
+              <strong id="enProgressPercentage">0%</strong>
+            </div>
+
+            <p id="enProgressDescription">
+              Begin exploring the academic chapters.
+            </p>
+
+          </div>
+
+          <div
+            class="en-progress-track"
+            role="progressbar"
+            aria-label="Academic chapter progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="enProgressTrack"
+          >
+            <span id="enProgressBar"></span>
+          </div>
+
+          <div class="en-progress-meta">
+
+            <span>
+              <i data-lucide="book-open"></i>
+              <strong id="enCompletedCount">0</strong>
+              of 18 chapters explored
+            </span>
+
+            <button
+              type="button"
+              class="en-progress-reset"
+              id="enProgressReset"
+            >
+              <i data-lucide="refresh-ccw"></i>
+              Reset progress
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="en-learning-layout">
+
+          <!-- SIDEBAR -->
+
+          <aside
+            class="en-sidebar"
+            id="enSidebar"
+            aria-label="Academic chapter navigation"
+          >
+
+            <div class="en-sidebar-header">
+
+              <div class="en-sidebar-heading">
+                <span class="en-sidebar-icon">
+                  <i data-lucide="library"></i>
+                </span>
+
+                <div>
+                  <strong>KNOWLEDGE INDEX</strong>
+                  <small>ACADEMIC CHAPTERS</small>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="en-sidebar-close"
+                id="enSidebarClose"
+                aria-label="Close chapter navigation"
+              >
+                <i data-lucide="x"></i>
+              </button>
+
+            </div>
+
+            <div class="en-sidebar-summary">
+              <span>18 CHAPTERS</span>
+              <span>05 PARTS</span>
+            </div>
+
+            <div
+              class="en-module-list"
+              id="enModuleList"
+              aria-label="Chapter list"
+            >
+              <!-- Generated by JavaScript -->
+
+            </div>
+
+            <div class="en-sidebar-footer">
+
+              <div class="en-sidebar-footer-icon">
+                <i data-lucide="graduation-cap"></i>
+              </div>
+
+              <p>
+                Explore knowledge at your own pace.
+              </p>
+
+            </div>
+
+          </aside>
+
+          <!-- SIDEBAR MOBILE BACKDROP -->
+
+          <button
+            class="en-sidebar-backdrop"
+            id="enSidebarBackdrop"
+            type="button"
+            aria-label="Close chapter navigation"
+          ></button>
+
+          <!-- MAIN LESSON AREA -->
+
+          <div class="en-learning-main">
+
+            <div class="en-learning-toolbar">
+
+              <button
+                type="button"
+                class="en-sidebar-toggle"
+                id="enSidebarToggle"
+                aria-expanded="false"
+                aria-controls="enSidebar"
+              >
+                <i data-lucide="panel-left"></i>
+                <span>Chapters</span>
+              </button>
+
+              <div class="en-current-location">
+                <span>ACADEMIC REFERENCE</span>
+                <i data-lucide="chevron-right"></i>
+                <strong id="enCurrentPart">PART I</strong>
+              </div>
+
+              <div class="en-reading-tools">
+
+                <button
+                  type="button"
+                  id="enFontDecrease"
+                  aria-label="Decrease text size"
+                  title="Decrease text size"
+                >
+                  A-
+                </button>
+
+                <button
+                  type="button"
+                  id="enFontIncrease"
+                  aria-label="Increase text size"
+                  title="Increase text size"
+                >
+                  A+
+                </button>
+
+              </div>
+
+            </div>
+
+            <!-- EMPTY STATE -->
+
+            <div class="en-lesson-placeholder" id="enLessonPlaceholder">
+
+              <div class="en-placeholder-visual">
+                <div class="en-placeholder-orbit"></div>
+                <div class="en-placeholder-orbit en-placeholder-orbit-two"></div>
+                <i data-lucide="compass"></i>
+              </div>
+
+              <span class="en-placeholder-kicker">
+                MARITERRA KNOWLEDGE CENTER
+              </span>
+
+              <h3>Explore the Academic Chapters</h3>
+
+              <p>
+                Select a chapter from the knowledge index to begin
+                exploring its scientific foundations, technical
+                systems and maritime applications.
+              </p>
+
+              <button
+                type="button"
+                class="en-button en-button-primary"
+                id="enStartExploring"
+              >
+                <span>Explore Chapter One</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+
+            </div>
+
+            <!-- DYNAMIC LESSON CONTENT -->
+
+            <article
+              class="en-lesson-content"
+              id="enLessonContent"
+              aria-live="polite"
+              hidden
+            >
+
+              <div class="en-lesson-header">
+
+                <div class="en-lesson-breadcrumb" id="enLessonBreadcrumb">
+                  PART I / CHAPTER 01
+                </div>
+
+                <div class="en-lesson-title-row">
+
+                  <div>
+                    <span
+                      class="en-lesson-number"
+                      id="enLessonNumber"
+                    >
+                      CHAPTER 01
+                    </span>
+
+                    <h2 id="enLessonTitle"></h2>
+
+                    <p id="enLessonDescription"></p>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="en-bookmark-button"
+                    id="enBookmarkButton"
+                    aria-label="Bookmark this chapter"
+                    aria-pressed="false"
+                  >
+                    <i data-lucide="bookmark"></i>
+                  </button>
+
+                </div>
+
+                <div class="en-lesson-metadata">
+
+                  <span>
+                    <i data-lucide="layers"></i>
+                    <span id="enLessonPartLabel">PART I</span>
+                  </span>
+
+                  <span>
+                    <i data-lucide="book-open"></i>
+                    <span id="enLessonTopicCount">12 Topics</span>
+                  </span>
+
+                  <span>
+                    <i data-lucide="clock"></i>
+                    <span id="enLessonReadingTime">Academic Reference</span>
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- CHAPTER CONTENTS NAVIGATION -->
+
+              <div class="en-chapter-contents" id="enChapterContents">
+
+                <div class="en-chapter-contents-header">
+                  <i data-lucide="list-tree"></i>
+                  <strong>CHAPTER CONTENTS</strong>
+                </div>
+
+                <div
+                  class="en-chapter-topic-list"
+                  id="enChapterTopicList"
+                >
+                  <!-- Generated by JavaScript -->
+
+                </div>
+
+              </div>
+
+              <!-- MAIN ACADEMIC BODY -->
+
+              <div
+                class="en-lesson-body"
+                id="enLessonBody"
+              >
+                <!-- Full academic content generated by JavaScript -->
+
+              </div>
+
+              <!-- CHAPTER REFERENCES -->
+
+              <section class="en-chapter-references">
+
+                <div class="en-subsection-heading">
+                  <span class="en-subsection-icon">
+                    <i data-lucide="library"></i>
+                  </span>
+
+                  <div>
+                    <span>ACADEMIC SOURCES</span>
+                    <h3>Chapter References</h3>
+                  </div>
+                </div>
+
+                <div
+                  class="en-chapter-reference-list"
+                  id="enChapterReferenceList"
+                >
+                  <!-- Generated by JavaScript -->
+
+                </div>
+
+              </section>
+
+              <!-- CHAPTER NAVIGATION -->
+
+              <div class="en-lesson-navigation">
+
+                <button
+                  type="button"
+                  class="en-lesson-nav-button en-previous-button"
+                  id="enPreviousChapter"
+                  disabled
+                >
+                  <i data-lucide="arrow-left"></i>
+                  <span>
+                    <small>PREVIOUS CHAPTER</small>
+                    <strong>Previous</strong>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="en-lesson-complete-button"
+                  id="enMarkComplete"
+                >
+                  <i data-lucide="check-circle"></i>
+                  <span>Mark as Explored</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="en-lesson-nav-button en-next-button"
+                  id="enNextChapter"
+                >
+                  <span>
+                    <small>NEXT CHAPTER</small>
+                    <strong>Continue</strong>
+                  </span>
+                  <i data-lucide="arrow-right"></i>
+                </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         TECHNICAL KNOWLEDGE LIBRARY
+    ================================================== -->
+
+    <section
+      class="en-section en-technical-library"
+      id="enTechnicalLibrary"
+    >
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            TECHNICAL KNOWLEDGE
+          </div>
+
+          <h2>
+            Navigation Systems
+            <span>& Technical Library</span>
+          </h2>
+
+          <p>
+            Explore the instruments, sensors and integrated technologies
+            that contribute to modern maritime navigation.
+          </p>
+
+        </div>
+
+        <div class="en-system-grid" id="enSystemsGrid">
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         DIAGRAMS AND MAPS
+    ================================================== -->
+
+    <section class="en-section en-diagrams-section" id="enDiagrams">
+
+      <div class="en-container">
+
+        <div class="en-section-heading en-section-heading-left">
+
+          <div class="en-section-kicker">
+            <span></span>
+            VISUAL KNOWLEDGE
+          </div>
+
+          <h2>
+            Navigation Diagrams
+            <span>& Technical Maps</span>
+          </h2>
+
+          <p>
+            Visual explanations of navigation principles,
+            electronic systems and information relationships.
+          </p>
+
+        </div>
+
+        <div
+          class="en-diagram-grid"
+          id="enDiagramContainer"
+        >
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ENGINEERING CALCULATORS
+    ================================================== -->
+
+    <section
+      class="en-section en-calculators-section"
+      id="enCalculators"
+    >
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            ENGINEERING APPLICATIONS
+          </div>
+
+          <h2>
+            Navigation
+            <span>Calculations & Analysis</span>
+          </h2>
+
+          <p>
+            Explore selected mathematical principles used in
+            navigation measurements and technical analysis.
+          </p>
+
+        </div>
+
+        <div
+          class="en-calculator-grid"
+          id="enCalculatorGrid"
+        >
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+        <div class="en-calculator-disclaimer">
+          <i data-lucide="info"></i>
+          <p>
+            Calculator outputs are educational aids. They do not replace
+            approved bridge procedures, navigational publications,
+            official chart information or professional judgment.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ADVANCED MARITIME SIMULATION LAB
+    ================================================== -->
+
+    <section
+      class="en-section en-simulation-section"
+      id="enSimulationLab"
+    >
+
+      <div class="en-container">
+
+        <div class="en-section-heading en-section-heading-left">
+
+          <div class="en-section-kicker">
+            <span></span>
+            ADVANCED MARITIME ANALYSIS
+          </div>
+
+          <h2>
+            Maritime
+            <span>Simulation & Case Studies</span>
+          </h2>
+
+          <p>
+            Examine complex navigational situations, system limitations
+            and decision-making through structured maritime scenarios.
+          </p>
+
+        </div>
+
+        <div class="en-case-grid" id="enCaseGrid">
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ASSESSMENT CENTER
+    ================================================== -->
+
+    <section
+      class="en-section en-assessment-section"
+      id="enAssessment"
+    >
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            KNOWLEDGE ASSESSMENT
+          </div>
+
+          <h2>
+            Academic
+            <span>Assessment Center</span>
+          </h2>
+
+          <p>
+            Evaluate your understanding of electronic navigation
+            principles, technical systems and operational applications.
+          </p>
+
+        </div>
+
+        <!-- ASSESSMENT INTRO -->
+
+        <div class="en-quiz-intro" id="enQuizIntro">
+
+          <div class="en-quiz-intro-visual">
+            <div class="en-quiz-orbit">
+              <i data-lucide="clipboard-check"></i>
+            </div>
+          </div>
+
+          <div class="en-quiz-intro-content">
+
+            <span class="en-quiz-label">
+              ELECTRONIC NAVIGATION KNOWLEDGE TEST
+            </span>
+
+            <h3>Test Your Academic Understanding</h3>
+
+            <p>
+              This assessment evaluates selected concepts from the
+              electronic navigation knowledge base through twenty
+              multiple-choice questions.
+            </p>
+
+            <div class="en-quiz-information">
+
+              <div>
+                <i data-lucide="list-checks"></i>
+                <span>
+                  <strong>20</strong>
+                  Questions
+                </span>
+              </div>
+
+              <div>
+                <i data-lucide="target"></i>
+                <span>
+                  <strong>MCQ</strong>
+                  Format
+                </span>
+              </div>
+
+              <div>
+                <i data-lucide="check-circle"></i>
+                <span>
+                  <strong>Detailed</strong>
+                  Explanations
+                </span>
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="en-button en-button-primary"
+              id="enStartQuiz"
+            >
+              <span>Start Assessment</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- ASSESSMENT CONTENT -->
+
+        <div
+          class="en-quiz-content"
+          id="enQuizContent"
+          hidden
+        >
+
+          <div class="en-quiz-topbar">
+
+            <div>
+              <span class="en-quiz-label">KNOWLEDGE ASSESSMENT</span>
+              <strong id="enQuizQuestionCounter">
+                QUESTION 01 / 20
+              </strong>
+            </div>
+
+            <div class="en-quiz-progress-text">
+              <span id="enQuizProgressPercentage">5%</span>
+              <small>COMPLETION</small>
+            </div>
+
+          </div>
+
+          <div
+            class="en-quiz-progress-track"
+            id="enQuizProgressTrack"
+            role="progressbar"
+            aria-label="Assessment progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="5"
+          >
+            <span id="enQuizProgressBar"></span>
+          </div>
+
+          <div class="en-quiz-question-card">
+
+            <div class="en-quiz-question-meta">
+
+              <span id="enQuizQuestionCategory">
+                NAVIGATION FUNDAMENTALS
+              </span>
+
+              <span id="enQuizQuestionDifficulty">
+                ACADEMIC
+              </span>
+
+            </div>
+
+            <h3
+              class="en-quiz-question"
+              id="enQuizQuestion"
+            >
+              Question text will appear here.
+            </h3>
+
+            <div
+              class="en-quiz-options"
+              id="enQuizOptions"
+              role="group"
+              aria-label="Answer choices"
+            >
+              <!-- Generated by JavaScript -->
+
+            </div>
+
+            <div
+              class="en-quiz-feedback"
+              id="enQuizFeedback"
+              aria-live="polite"
+              hidden
+            ></div>
+
+          </div>
+
+          <div class="en-quiz-controls">
+
+            <button
+              type="button"
+              class="en-button en-button-outline"
+              id="enQuizPrevious"
+              disabled
+            >
+              <i data-lucide="arrow-left"></i>
+              <span>Previous</span>
+            </button>
+
+            <button
+              type="button"
+              class="en-button en-button-primary"
+              id="enQuizNext"
+              disabled
+            >
+              <span>Next Question</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <button
+              type="button"
+              class="en-button en-button-submit"
+              id="enQuizSubmit"
+              hidden
+            >
+              <span>Submit Assessment</span>
+              <i data-lucide="check-check"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- ASSESSMENT RESULT -->
+
+        <div
+          class="en-quiz-result"
+          id="enQuizResult"
+          hidden
+        >
+
+          <div class="en-result-icon">
+            <i data-lucide="award"></i>
+          </div>
+
+          <span class="en-quiz-label">ASSESSMENT COMPLETED</span>
+
+          <h3 id="enQuizResultTitle">
+            Assessment Results
+          </h3>
+
+          <div class="en-result-score">
+            <strong id="enQuizScore">0%</strong>
+            <span id="enQuizScoreDetails">0 / 20 Correct Answers</span>
+          </div>
+
+          <div class="en-result-summary" id="enQuizResultSummary">
+            <!-- Generated by JavaScript -->
+          </div>
+
+          <div class="en-result-review">
+
+            <h4>
+              <i data-lucide="clipboard-list"></i>
+              Answer Review
+            </h4>
+
+            <div id="enQuizReviewList">
+              <!-- Generated by JavaScript -->
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="en-button en-button-primary"
+            id="enQuizRestart"
+          >
+            <i data-lucide="refresh-ccw"></i>
+            <span>Retake Assessment</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         EXTERNAL LEARNING PLATFORMS
+    ================================================== -->
+
+    <section
+      class="en-section en-platforms-section"
+      id="enExternalPlatforms"
+    >
+
+      <div class="en-container">
+
+        <div class="en-section-heading en-section-heading-left">
+
+          <div class="en-section-kicker">
+            <span></span>
+            EXTERNAL EDUCATION DIRECTORY
+          </div>
+
+          <h2>
+            Learning Platforms
+            <span>& Professional Education</span>
+          </h2>
+
+          <p>
+            Discover external institutions and educational providers
+            that may offer relevant maritime courses, technical training
+            or professional learning opportunities.
+          </p>
+
+        </div>
+
+        <div
+          class="en-platform-grid"
+          id="enPlatformGrid"
+        >
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+        <div class="en-platform-disclaimer">
+
+          <i data-lucide="info"></i>
+
+          <p>
+            External courses, certificates and professional qualifications
+            are provided and governed by their respective institutions.
+            Their admission requirements, recognition and certification
+            conditions must be verified directly with each provider.
+            MARITERRA is an independent academic knowledge platform and
+            does not issue or guarantee external qualifications.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         GENERAL REFERENCES
+    ================================================== -->
+
+    <section class="en-section en-references-section" id="enReferences">
+
+      <div class="en-container">
+
+        <div class="en-section-heading">
+
+          <div class="en-section-kicker">
+            <span></span>
+            SCIENTIFIC SOURCES
+          </div>
+
+          <h2>
+            Academic
+            <span>References & Standards</span>
+          </h2>
+
+          <p>
+            Explore selected international organizations, technical
+            standards and authoritative sources relevant to electronic
+            maritime navigation.
+          </p>
+
+        </div>
+
+        <div
+          class="en-reference-grid"
+          id="enReferenceGrid"
+        >
+
+          <!-- Generated by JavaScript -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ACADEMIC DISCLAIMER
+    ================================================== -->
+
+    <section class="en-disclaimer-section" id="enDisclaimer">
+
+      <div class="en-container">
+
+        <div class="en-disclaimer-card">
+
+          <div class="en-disclaimer-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+
+          <div class="en-disclaimer-content">
+
+            <span>ACADEMIC INTEGRITY & PROFESSIONAL RESPONSIBILITY</span>
+
+            <h2>Educational Reference Disclaimer</h2>
+
+            <p>
+              MARITERRA provides educational and academic information
+              for knowledge development and independent study. Its
+              materials are not a substitute for official nautical
+              publications, approved equipment documentation, applicable
+              regulations, onboard procedures or professional judgment.
+            </p>
+
+            <p>
+              This knowledge resource does not itself confer a professional
+              license, STCW certificate, statutory qualification or
+              regulatory approval. Formal training and certification
+              requirements must be confirmed with the competent authorities
+              and approved training providers.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="en-footer">
+
+    <div class="en-container">
+
+      <div class="en-footer-main">
+
+        <div class="en-footer-brand">
+
+          <a href="index.html" class="en-brand">
+
+            <span class="en-brand-symbol">
+              <i data-lucide="compass"></i>
+            </span>
+
+            <span class="en-brand-text">
+              <strong>MARITERRA</strong>
+              <small>MARITIME KNOWLEDGE</small>
+            </span>
+
+          </a>
+
+          <p>
+            A comprehensive digital platform for maritime knowledge,
+            academic exploration and technological understanding.
+          </p>
+
+        </div>
+
+        <div class="en-footer-links">
+
+          <div>
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="academics.html">Academic Hub</a>
+            <a href="technology.html">Technology</a>
+          </div>
+
+          <div>
+            <h3>Knowledge</h3>
+            <a href="#enLearningCenter">Academic Chapters</a>
+            <a href="#enTechnicalLibrary">Navigation Systems</a>
+            <a href="#enReferences">References</a>
+          </div>
+
+          <div>
+            <h3>Academic</h3>
+            <a href="#enAssessment">Assessment</a>
+            <a href="#enExternalPlatforms">External Platforms</a>
+            <a href="#enDisclaimer">Disclaimer</a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="en-footer-bottom">
+
+        <p>
+          © <span id="enCurrentYear"></span>
+          MARITERRA. All Rights Reserved.
+        </p>
+
+        <p>
+          Founded by <strong>Engineer Zeinab Mohamed</strong>
+        </p>
+
+        <a href="#enHeader" class="en-back-to-top" id="enBackToTop">
+          <span>Back to Top</span>
+          <i data-lucide="arrow-up"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

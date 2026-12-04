@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Foundations | MARITERRA</title><link rel="stylesheet" href="light.css"></head><body>
+<nav class="top"><b>MARITERRA</b><a href="index.html">Home</a><a href="academics.html">Academics</a><a href="learning-foundations.html" class="on">Foundations</a><a href="maritime-disciplines.html">Disciplines</a><a href="learning-pathways.html" NP>Pathways</a></nav>
+<header class="hero"><small>LEARNING FOUNDATIONS</small><h1>Start here, from zero</h1><p>The basic words, ship parts and ideas you meet in every card. Search, tap a category, then jump to the card that goes deeper.</p></header>
+<main><input id="q" class="search" placeholder="Search a term, e.g. draft, bow, knot...">
+<div class="chips" id="chips"></div><div class="grid" id="g"></div><p class="empty">Nothing found. Try another word.</p>
+<h2 style="margin:50px 0 6px">How to use MARITERRA</h2>
+<div class="grid"><div class="tile"><span class="ic">1</span><h3>Pick a discipline</h3><p>Use Maritime Disciplines to see what each job does.</p><a class="btn ghost" href="maritime-disciplines.html">Open</a></div>
+<div class="tile"><span class="ic">2</span><h3>Follow a pathway</h3><p>Go card by card, beginner to advanced, and tick your progress.</p><a class="btn ghost" href="learning-pathways.html">Open</a></div>
+<div class="tile"><span class="ic">3</span><h3>Dive into a card</h3><p>Each card has units, a deep dive, Marina and an exam.</p><a class="btn ghost" href="academics.html">Open</a></div></div></main>
+<footer>MARITERRA · The Future of Maritime Knowledge</footer>
+<script src="light.js"></script><script>
+const T=[
+['Ship parts','🚢','Bow','Front of the ship.','nav'],['Ship parts','🚢','Stern','Back of the ship.','design'],['Ship parts','🚢','Port / Starboard','Left side / right side when facing the bow.','nav'],['Ship parts','🚢','Hull','The watertight body of the ship.','design'],['Ship parts','🚢','Bridge','Where the ship is steered and navigated.','nav'],['Ship parts','🚢','Keel','The backbone along the bottom of the hull.','naval'],['Ship parts','🚢','Rudder','Plate at the stern used to steer.','prop'],['Ship parts','🚢','Propeller','Turns engine power into thrust.','prop'],['Ship parts','🚢','Hold','Space inside the ship where cargo is stored.','cargo'],
+['Measures','📏','Draft','How deep the ship sits in the water.','stab'],['Measures','📏','Displacement','The weight of water the ship pushes aside.','naval'],['Measures','📏','Deadweight (DWT)','How much cargo, fuel and stores a ship can carry.','transport'],['Measures','📏','Knot','One nautical mile per hour.','nav'],['Measures','📏','Nautical mile','1,852 metres, used at sea.','nav'],['Measures','📏','TEU','Twenty-foot equivalent unit, the standard container size.','port'],
+['Ship types','⚓','Bulk carrier','Carries loose cargo such as grain or ore.','transport'],['Ship types','⚓','Tanker','Carries liquids such as oil or chemicals.','transport'],['Ship types','⚓','Container ship','Carries standard boxes stacked on deck and in holds.','port'],['Ship types','⚓','Ro-Ro','Roll-on roll-off: vehicles drive on and off.','cargo'],
+['Physics','🧪','Buoyancy','Upward force from water that keeps a ship afloat.','stab'],['Physics','🧪','Centre of gravity','The point where the ship weight acts.','stab'],['Physics','🧪','Metacentric height (GM)','A measure of initial stability.','stab'],['Physics','🧪','Resistance','The force water puts against a moving hull.','naval'],
+['Maritime English','💬','Mayday','Distress call: life in danger.','safety'],['Maritime English','💬','Aye aye','"I understand and will do it."','safety'],['Maritime English','💬','Abeam','At right angles to the ship centreline.','nav'],['Maritime English','💬','Bunker','Ship fuel.','diesel'],['Maritime English','💬','Charter party','The contract to hire a ship.','law']];
+const cats=['all',...new Set(T.map(x=>x[0]))];window.cat='all';
+g.innerHTML=T.map(x=>'<div class="tile" data-cat="'+x[0]+'"><span class="ic">'+x[1]+'</span><h3>'+x[2]+'</h3><p>'+x[3]+'</p><span class="lvl">'+x[0]+'</span><br>'+link(x[4])+'</div>').join('');
+chips.innerHTML=cats.map(c=>'<span class="chip'+(c=='all'?' on':'')+'" data-c="'+c+'">'+(c=='all'?'All':c)+'</span>').join('');
+filter('q','#g .tile');
+chips.onclick=e=>{const c=e.target.dataset.c;if(!c)return;window.cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x.dataset.c==c));runFilter()};
+</script></body></html>

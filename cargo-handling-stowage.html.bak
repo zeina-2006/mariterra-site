@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 18 | Cargo Handling &amp; Stowage | MARITERRA</title>
+<link rel="stylesheet" href="cargo-handling-stowage.css">
+</head>
+<body>
+
+<!-- ===== INTRO BLOCK (swappable): replace everything between the markers, keep id="intro" ===== -->
+<div id="intro">
+  <svg id="introSvg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="bp grid">
+      <path d="M0 50H800M0 130H800M0 210H800M0 290H800M0 370H800M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450"/>
+    </g>
+    <!-- hull, bow on the left, accommodation block at the stern -->
+    <g class="bp draw d1">
+      <path d="M30 258L62 335Q68 350 90 350H462V258Z"/>
+      <path d="M30 258H462M44 290H462M56 318H462"/>
+      <path d="M380 258V196H462V258M392 196V170H452V196M404 170V152H440V170"/>
+      <path d="M380 214H462M380 232H462M396 182H448"/>
+      <path d="M452 152V128H436M418 152V120M410 120H426"/>
+      <path d="M85 258V242H175V258M195 258V242H285V258M305 258V242H355V258"/>
+      <path d="M30 258L18 236M18 236H40"/>
+    </g>
+    <!-- portal quay crane -->
+    <g class="bp draw d2">
+      <path d="M500 350H800M500 366H800M520 350V366"/>
+      <path d="M560 350V110M576 350V110M700 350V110M716 350V110"/>
+      <path d="M560 110H716M560 150H716M560 300H716"/>
+      <path d="M560 110L716 150M716 110L560 150M576 150L700 300M700 150L576 300"/>
+      <path d="M545 350h45M545 350v-8h45v8M686 350h45M686 350v-8h45v8"/>
+      <path d="M590 70H730V110H590Z M610 70V50H690V70"/>
+      <path d="M660 50L650 20H690L700 50"/>
+      <path d="M190 95H770"/>
+      <path d="M190 95L670 22M770 95L670 22"/>
+      <path d="M200 95L215 82L670 82"/>
+      <path d="M770 95H790V120H770Z"/>
+    </g>
+    <!-- trolley, spreader and hanging container -->
+    <g class="bp draw d3">
+      <path d="M240 95V84H280V95M240 95V104H280V95"/>
+      <path d="M250 104V170M270 104V170"/>
+      <path d="M232 170H288V178H232Z"/>
+      <path d="M236 178V186M284 178V186"/>
+      <path d="M234 186H286V214H234Z"/>
+      <path d="M246 186V214M258 186V214M270 186V214"/>
+    </g>
+    <!-- containers on the hatches and lashing -->
+    <g class="bp draw d3">
+      <path d="M90 242h28v-14h-28zM118 242h28v-14h-28zM146 242h28v-14h-28zM90 228h28v-14h-28zM118 228h28v-14h-28zM146 228h28v-14h-28zM104 214h28v-14h-28zM132 214h28v-14h-28z"/>
+      <path d="M200 242h28v-14h-28zM228 242h28v-14h-28zM256 242h28v-14h-28zM200 228h28v-14h-28zM228 228h28v-14h-28zM256 228h28v-14h-28z"/>
+      <path d="M310 242h22v-14h-22zM332 242h22v-14h-22zM310 228h22v-14h-22zM332 228h22v-14h-22z"/>
+      <path d="M90 242L174 214M174 242L90 214M200 242L284 214M284 242L200 214"/>
+    </g>
+    <!-- water and detail marks -->
+    <g class="bp draw d4">
+      <path d="M0 350H500M20 362H480M40 374H460"/>
+      <path d="M300 40H500M300 36V44M500 36V44"/>
+    </g>
+  </svg>
+  <div class="introText">
+    <div class="field">FIELD 18</div>
+    <h1>CARGO HANDLING &amp; STOWAGE</h1>
+    <div class="sub">CARGO OPERATIONS</div>
+  </div>
+  <div class="bayLoader" aria-hidden="true"><span class="bayCap">STOWING</span><div class="bay"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
+<!-- ===== END INTRO BLOCK ===== -->
+
+<header class="top">
+  <nav id="cardNav"></nav>
+</header>
+
+<main id="app" hidden>
+  <section class="hero" id="heroBg">
+    <div class="heroIn">
+      <div class="badge">FIELD 18 / CARGO OPERATIONS</div>
+      <h2 class="gsplit">Cargo Handling &amp; Stowage</h2>
+      <p>How cargo is planned, loaded, secured, carried and discharged safely: from the stowage plan to the lashing, the gear and the paperwork.</p>
+      <div class="prog"><div class="progBar"><div id="progFill"></div></div><span id="progText"></span></div>
+    </div>
+    <svg class="skyline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="sk" d="M0 60V40h60V28h50V40h70V20h60V34h80V24h50V40h90V16h70V30h60V40h80V22h60V36h90V26h50V40h90V18h60V32h70V40h60V60Z"/>
+      <path class="rope" d="M0 40H1200"/>
+    </svg>
+  </section>
+
+  <div id="catalogue">
+    <h2 class="sec gsplit">The 15 units</h2>
+    <section id="units" class="units"></section>
+    <section class="exam">
+      <h2 class="sec gsplit">Final exam</h2>
+      <p class="note">40 questions on all 15 units. Pass mark 70%. Each question is corrected and explained after you submit.</p>
+      <button class="btn" id="startQuiz" type="button">Start the exam</button>
+      <div id="quizBox" hidden></div>
+    </section>
+  </div>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<div id="figurePanel" class="figurePanel" hidden></div>
+
+<button id="marinaBtn" class="marinaBtn" type="button" aria-label="Ask Marina"><span>Marina</span></button>
+<div id="marinaPanel" class="marinaPanel" hidden>
+  <div class="mHead"><strong>Marina</strong><span>Card 18 assistant</span><button type="button" id="marinaClose" aria-label="Close">×</button></div>
+  <div id="marinaLog" class="mLog"></div>
+  <form id="marinaForm" class="mForm"><input id="marinaInput" type="text" autocomplete="off" placeholder="Ask in Arabic, Franco or English"><button type="submit">Send</button></form>
+</div>
+
+<script src="cargo-handling-stowage.js"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA Academic Reference — Automation & Control Systems">
+  <title>Automation & Control Systems | MARITERRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="automation-control-systems.css">
+  <script src="automation-control-systems.js" defer></script>
+</head>
+
+<body class="acs-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="page-grid"></div>
+
+  <header class="acs-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-mark">M</span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="marine-electrical-engineering.html">Previous Discipline</a>
+    </nav>
+
+    <a class="header-back" href="academics.html">
+      <span>←</span> Academic Hub
+    </a>
+  </header>
+
+  <main id="main-content">
+    <section class="acs-hero">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          DISCIPLINE 12 / ENGINEERING & TECHNOLOGY
+        </div>
+
+        <h1>
+          AUTOMATION
+          <span>& CONTROL</span>
+          SYSTEMS
+        </h1>
+
+        <p class="hero-description">
+          The science of sensing, decision-making and controlling complex
+          engineering processes — from shipboard automation and engine-room
+          monitoring to industrial control, instrumentation and intelligent systems.
+        </p>
+
+        <div class="hero-tags">
+          <span>CONTROL THEORY</span>
+          <span>PLC & SCADA</span>
+          <span>MARINE AUTOMATION</span>
+          <span>INSTRUMENTATION</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-btn" id="start-learning-btn">
+            Explore Learning Units <span>↗</span>
+          </button>
+          <button class="secondary-btn" id="open-visual-lab-btn">
+            Open Control Lab <span>⌁</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong id="unit-count">16</strong><span>Learning Units</span></div>
+          <div><strong>20</strong><span>Exam Questions</span></div>
+          <div><strong>70%</strong><span>Pass Mark</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Control system visualization">
+        <div class="orbital orbital-one"></div>
+        <div class="orbital orbital-two"></div>
+        <div class="control-core">
+          <div class="core-ring"></div>
+          <div class="core-symbol">⌘</div>
+          <span>CONTROL</span>
+          <small>SYSTEMS</small>
+        </div>
+        <div class="orbit-node node-sensor">SENSOR</div>
+        <div class="orbit-node node-controller">PLC</div>
+        <div class="orbit-node node-actuator">ACTUATOR</div>
+        <div class="orbit-node node-feedback">FEEDBACK</div>
+        <div class="signal-line signal-a"></div>
+        <div class="signal-line signal-b"></div>
+      </div>
+    </section>
+
+    <section class="discipline-overview section-shell">
+      <div class="section-heading">
+        <span class="section-index">01 / DISCIPLINE OVERVIEW</span>
+        <h2>From Physical Signals to <span>Intelligent Control</span></h2>
+        <p>
+          Understand how engineering systems measure real-world conditions,
+          process information, make control decisions and influence physical
+          processes safely and reliably.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card">
+          <span class="overview-icon">⌁</span>
+          <h3>Measurement</h3>
+          <p>Sensors, transmitters, signal conditioning, calibration and measurement uncertainty.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">◈</span>
+          <h3>Decision & Logic</h3>
+          <p>Controllers, PLCs, logic sequences, interlocks, alarms and process supervision.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">⟲</span>
+          <h3>Control Action</h3>
+          <p>Actuators, control valves, motors, drives and final control elements.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">⌬</span>
+          <h3>System Reliability</h3>
+          <p>Feedback, diagnostics, redundancy, fail-safe design and fault investigation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="visual-lab section-shell" id="visual-lab">
+      <div class="section-heading">
+        <span class="section-index">02 / ENGINEERING VISUAL LAB</span>
+        <h2>Inside the <span>Control System</span></h2>
+        <p>
+          Select any component in the control loop to inspect its function,
+          engineering role and relationship with the rest of the system.
+        </p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="control-diagram-panel">
+          <div class="panel-topline">
+            <span>INTERACTIVE PROCESS CONTROL LOOP</span>
+            <span class="live-indicator">● SYSTEM MODEL</span>
+          </div>
+
+          <svg class="control-loop-svg" viewBox="0 0 900 430" role="img" aria-label="Interactive closed-loop control system diagram">
+            <defs>
+              <linearGradient id="acsGradient" x1="0" x2="1">
+                <stop offset="0%" stop-color="#9333ea"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <filter id="acsGlow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <path class="diagram-wire" d="M190 120 H330"/>
+            <path class="diagram-wire" d="M490 120 H630"/>
+            <path class="diagram-wire" d="M710 170 V290 H190 V170"/>
+            <path class="diagram-wire feedback-wire" d="M710 290 H410 V170"/>
+
+            <path class="diagram-arrow" d="M320 113 l10 7 -10 7"/>
+            <path class="diagram-arrow" d="M620 113 l10 7 -10 7"/>
+            <path class="diagram-arrow" d="M420 283 l-10 7 10 7"/>
+
+            <g class="diagram-node selected" data-component="controller" tabindex="0" role="button" aria-label="Controller">
+              <rect x="330" y="65" width="160" height="110" rx="16"/>
+              <text x="410" y="111" text-anchor="middle">CONTROLLER</text>
+              <text class="node-sub" x="410" y="139" text-anchor="middle">PLC / PID</text>
+            </g>
+
+            <g class="diagram-node" data-component="sensor" tabindex="0" role="button" aria-label="Sensor">
+              <rect x="30" y="65" width="160" height="110" rx="16"/>
+              <text x="110" y="111" text-anchor="middle">SENSOR</text>
+              <text class="node-sub" x="110" y="139" text-anchor="middle">PV / SIGNAL</text>
+            </g>
+
+            <g class="diagram-node" data-component="actuator" tabindex="0" role="button" aria-label="Actuator">
+              <rect x="630" y="65" width="160" height="110" rx="16"/>
+              <text x="710" y="111" text-anchor="middle">ACTUATOR</text>
+              <text class="node-sub" x="710" y="139" text-anchor="middle">FINAL ELEMENT</text>
+            </g>
+
+            <g class="diagram-node" data-component="process" tabindex="0" role="button" aria-label="Controlled process">
+              <rect x="630" y="290" width="160" height="90" rx="16"/>
+              <text x="710" y="329" text-anchor="middle">PROCESS</text>
+              <text class="node-sub" x="710" y="352" text-anchor="middle">PLANT</text>
+            </g>
+
+            <g class="diagram-node" data-component="feedback" tabindex="0" role="button" aria-label="Feedback signal">
+              <rect x="330" y="245" width="160" height="90" rx="16"/>
+              <text x="410" y="283" text-anchor="middle">FEEDBACK</text>
+              <text class="node-sub" x="410" y="306" text-anchor="middle">MEASURED PV</text>
+            </g>
+
+            <text class="wire-label" x="260" y="98">MEASURED SIGNAL</text>
+            <text class="wire-label" x="550" y="98">CONTROL OUTPUT</text>
+            <text class="wire-label" x="535" y="275">PROCESS RESPONSE</text>
+          </svg>
+
+          <div class="diagram-hint">↗ Select a component to inspect its engineering function</div>
+        </div>
+
+        <aside class="component-inspector" aria-live="polite">
+          <span class="inspector-label">COMPONENT INSPECTOR</span>
+          <div class="inspector-icon" id="component-icon">⌘</div>
+          <h3 id="component-title">Controller</h3>
+          <p id="component-description">
+            The controller compares the measured process variable with the
+            setpoint and calculates the control action.
+          </p>
+          <div class="inspector-details">
+            <div><span>ROLE</span><strong id="component-role">Decision unit</strong></div>
+            <div><span>INPUT</span><strong id="component-input">Setpoint + PV</strong></div>
+            <div><span>OUTPUT</span><strong id="component-output">Control signal</strong></div>
+          </div>
+          <div class="inspector-note" id="component-note">
+            A controller does not directly create the physical process response.
+            It commands a final control element.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="learning-section section-shell" id="learning-units">
+      <div class="section-heading">
+        <span class="section-index">03 / ACADEMIC LEARNING PATH</span>
+        <h2>Explore the <span>Learning Units</span></h2>
+        <p>
+          Progress from foundational control principles to advanced automation,
+          marine applications, fault diagnosis and system integration.
+        </p>
+      </div>
+
+      <div class="learning-toolbar">
+        <label class="unit-search">
+          <span>⌕</span>
+          <input id="unit-search" type="search" placeholder="Search units, concepts or systems...">
+        </label>
+        <div class="progress-summary">
+          <span id="progress-label">0 of 16 units completed</span>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+        </div>
+      </div>
+
+      <div class="learning-layout">
+        <aside class="unit-sidebar">
+          <div class="sidebar-heading">LEARNING MAP</div>
+          <div id="unit-navigation" class="unit-navigation"></div>
+          <div class="sidebar-progress">
+            <span>YOUR PROGRESS</span>
+            <strong id="sidebar-progress-value">0%</strong>
+          </div>
+        </aside>
+
+        <div class="unit-main">
+          <div id="unit-list" class="unit-list"></div>
+
+          <article id="lesson-view" class="lesson-view" hidden>
+            <div class="lesson-topbar">
+              <button id="back-to-units" class="text-btn">← All Units</button>
+              <span id="lesson-number">UNIT 01</span>
+            </div>
+            <div class="lesson-heading">
+              <span id="lesson-category" class="lesson-category">FOUNDATIONS</span>
+              <h2 id="lesson-title"></h2>
+              <p id="lesson-intro"></p>
+            </div>
+            <div id="lesson-content" class="lesson-content"></div>
+            <div class="lesson-navigation">
+              <button id="previous-unit" class="secondary-btn">← Previous</button>
+              <button id="complete-unit" class="primary-btn">Mark as Completed ✓</button>
+              <button id="next-unit" class="secondary-btn">Next Unit →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engineering-calculator section-shell" id="engineering-calculator">
+      <div class="section-heading">
+        <span class="section-index">04 / ENGINEERING APPLICATION</span>
+        <h2>Control Engineering <span>Calculator</span></h2>
+        <p>Calculate basic control error and proportional controller output.</p>
+      </div>
+
+      <div class="calculator-card">
+        <div class="calculator-intro">
+          <span class="calculator-symbol">ƒ(x)</span>
+          <h3>Proportional Control — P Controller</h3>
+          <p>
+            A proportional controller produces an output proportional to
+            the difference between setpoint and measured process value.
+          </p>
+          <div class="equation-display">e(t) = SP − PV</div>
+          <div class="equation-display">u(t) = Kp × e(t)</div>
+          <small>For this calculator, controller bias is assumed to be zero.</small>
+        </div>
+
+        <div class="calculator-inputs">
+          <label>Setpoint (SP)
+            <input type="number" id="calc-setpoint" value="80" step="any">
+          </label>
+          <label>Measured value (PV)
+            <input type="number" id="calc-process-value" value="72" step="any">
+          </label>
+          <label>Proportional gain (Kp)
+            <input type="number" id="calc-gain" value="2.5" step="any" min="0">
+          </label>
+          <button id="calculate-control" class="primary-btn">Calculate Control Output</button>
+          <div id="calculator-result" class="calculator-result" aria-live="polite">
+            <span>CONTROL ERROR</span>
+            <strong id="calc-error-result">8</strong>
+            <span>PROPORTIONAL OUTPUT</span>
+            <strong id="calc-output-result">20</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-studies section-shell">
+      <div class="section-heading">
+        <span class="section-index">05 / MARINE & INDUSTRIAL APPLICATIONS</span>
+        <h2>Engineering <span>Case Studies</span></h2>
+        <p>Apply control-system reasoning to real engineering operating conditions.</p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <span class="case-number">CASE 01</span>
+          <div class="case-icon">♨</div>
+          <h3>Main Engine Cooling Temperature Control</h3>
+          <p>
+            Investigate a jacket-water temperature loop using a temperature
+            transmitter, controller and three-way control valve.
+          </p>
+          <div class="case-tags"><span>PID</span><span>Temperature</span><span>Marine</span></div>
+          <button class="case-open" data-case="cooling">Study Case ↗</button>
+        </article>
+
+        <article class="case-card">
+          <span class="case-number">CASE 02</span>
+          <div class="case-icon">◉</div>
+          <h3>Boiler Drum Level Regulation</h3>
+          <p>
+            Examine single-element and three-element drum-level control,
+            feedwater demand and swell/shrink effects.
+          </p>
+          <div class="case-tags"><span>Level</span><span>Feedwater</span><span>Process</span></div>
+          <button class="case-open" data-case="boiler">Study Case ↗</button>
+        </article>
+
+        <article class="case-card">
+          <span class="case-number">CASE 03</span>
+          <div class="case-icon">⚙</div>
+          <h3>Automatic Generator Load Management</h3>
+          <p>
+            Explore load sharing, demand monitoring, start/stop logic,
+            load shedding and protective interlocks.
+          </p>
+          <div class="case-tags"><span>PMS</span><span>Power</span><span>Protection</span></div>
+          <button class="case-open" data-case="generator">Study Case ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-detail section-shell" id="case-detail" hidden>
+      <div class="case-detail-card">
+        <button id="close-case" class="text-btn">← Close case study</button>
+        <span class="section-index">ENGINEERING INVESTIGATION</span>
+        <h2 id="case-detail-title"></h2>
+        <div id="case-detail-content"></div>
+      </div>
+    </section>
+
+    <section class="assessment-section section-shell" id="assessment">
+      <div class="section-heading">
+        <span class="section-index">06 / KNOWLEDGE ASSESSMENT</span>
+        <h2>Final Engineering <span>Assessment</span></h2>
+        <p>
+          Test your understanding of instrumentation, control theory,
+          PLC systems, marine automation and system reliability.
+        </p>
+      </div>
+
+      <div class="exam-overview" id="exam-overview">
+        <div><strong>20</strong><span>Questions</span></div>
+        <div><strong>70%</strong><span>Pass Mark</span></div>
+        <div><strong>MCQ</strong><span>Question Format</span></div>
+        <button id="start-exam" class="primary-btn">Start Assessment →</button>
+      </div>
+
+      <div id="exam-container" class="exam-container" hidden>
+        <div class="exam-progress-header">
+          <span id="exam-question-count">QUESTION 01 / 20</span>
+          <span id="exam-score-live">Answered: 0</span>
+        </div>
+        <div class="exam-progress-track"><span id="exam-progress-fill"></span></div>
+        <div id="exam-question-area"></div>
+        <div class="exam-actions">
+          <button id="exam-previous" class="secondary-btn">Previous</button>
+          <button id="exam-next" class="primary-btn">Next Question</button>
+          <button id="submit-exam" class="primary-btn" hidden>Submit Assessment</button>
+        </div>
+      </div>
+
+      <div id="exam-results" class="exam-results" hidden></div>
+    </section>
+
+    <section class="references-section section-shell">
+      <div class="section-heading">
+        <span class="section-index">07 / TECHNICAL REFERENCES</span>
+        <h2>Engineering <span>Knowledge Sources</span></h2>
+        <p>Use recognized technical standards and specialist documentation to deepen your study.</p>
+      </div>
+
+      <div class="references-grid">
+        <a href="https://www.iec.ch/" target="_blank" rel="noopener">
+          <span>IEC</span>
+          <strong>International Electrotechnical Commission</strong>
+          <small>Instrumentation, control and electrical standards.</small>
+        </a>
+        <a href="https://www.iso.org/" target="_blank" rel="noopener">
+          <span>ISO</span>
+          <strong>International Organization for Standardization</strong>
+          <small>Industrial automation and process-control standards.</small>
+        </a>
+        <a href="https://www.imo.org/" target="_blank" rel="noopener">
+          <span>IMO</span>
+          <strong>International Maritime Organization</strong>
+          <small>Maritime safety and regulatory framework.</small>
+        </a>
+        <a href="https://www.isa.org/" target="_blank" rel="noopener">
+          <span>ISA</span>
+          <strong>International Society of Automation</strong>
+          <small>Automation, instrumentation and control engineering.</small>
+        </a>
+        <a href="https://www.nist.gov/" target="_blank" rel="noopener">
+          <span>NIST</span>
+          <strong>National Institute of Standards and Technology</strong>
+          <small>Measurement science, industrial systems and cybersecurity guidance.</small>
+        </a>
+        <a href="https://www.siemens.com/" target="_blank" rel="noopener">
+          <span>INDUSTRY</span>
+          <strong>Manufacturer Technical Documentation</strong>
+          <small>PLC, drives, instrumentation and automation manuals.</small>
+        </a>
+      </div>
+
+      <p class="reference-disclaimer">
+        Standards and manufacturer documents may be revised. Always consult
+        the applicable edition, vessel flag requirements, classification rules,
+        approved drawings and equipment manuals before engineering decisions.
+      </p>
+    </section>
+  </main>
+
+  <footer class="acs-footer">
+    <div class="footer-brand">MARITERRA</div>
+    <p>Maritime Knowledge & Technology</p>
+    <small>Academic Discipline 12 · Automation & Control Systems</small>
+    <small class="founder-credit">Founded by Engineer Zeinab Mohamed</small>
+    <a href="academics.html">← Return to Academic Hub</a>
+  </footer>
+
+  <div class="toast" id="acs-toast" role="status" aria-live="polite"></div>
+<script src="marina.js" defer></script>
+</body>
+</html>

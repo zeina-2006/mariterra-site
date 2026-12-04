@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maritime Disciplines | MARITERRA</title><link rel="stylesheet" href="light.css"></head><body>
+<nav class="top"><b>MARITERRA</b><a href="index.html">Home</a><a href="academics.html">Academics</a><a href="learning-foundations.html">Foundations</a><a href="maritime-disciplines.html" class="on">Disciplines</a><a href="learning-pathways.html" NP>Pathways</a></nav>
+<header class="hero"><small>MARITIME DISCIPLINES</small><h1>Who does what at sea and ashore</h1><p>The main careers and fields of the maritime world. Each one shows the work in two lines and the cards that teach it.</p></header>
+<main><input id="q" class="search" placeholder="Search a discipline or skill...">
+<div class="grid" id="g"></div><p class="empty">Nothing found. Try another word.</p></main>
+<footer>MARITERRA · The Future of Maritime Knowledge</footer>
+<script src="light.js"></script><script>
+const D=[
+['🧭','Deck Officer','Navigates and commands the ship watch by watch, and keeps cargo and safety under control.',['nav','enav','celnav','radar','met','hydro','stab','safety','law']],
+['⚙️','Marine Engineer','Runs and repairs engines, power and machinery so the ship keeps moving.',['thermo','diesel','prop','aux','elec','auto']],
+['📐','Naval Architect','Designs hulls and ship systems for strength, stability and efficiency.',['naval','struct','thermo','stab','design']],
+['🏗️','Shipbuilding','Turns designs into real ships in the yard: steel, welding, outfitting, trials.',['design','struct','naval']],
+['🏭','Port & Terminal Management','Runs berths, cranes and yards so ships turn around fast.',['port','cargo']],
+['📦','Logistics & Shipping','Plans how goods move by sea: routes, freight, schedules, supply chains.',['transport','cargo','port']],
+['🦺','Safety & Emergency','Prevents accidents, drills crews and leads response when something goes wrong.',['safety']],
+['⚖️','Maritime Law','Handles rules, contracts, liability and international conventions.',['law']],
+['🌊','Environment & Oceanography','Studies the sea, climate, pollution and protection of marine life.',['env','met']]];
+g.innerHTML=D.map(d=>'<div class="tile"><span class="ic">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p>'+d[3].map(link).join('')+'<br><a class="btn" href="'+CARDS[d[3][0]].f+'">Start with '+CARDS[d[3][0]].t+'</a></div>').join('');
+filter('q','#g .tile');
+</script></body></html>

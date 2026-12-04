@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="Explore MARITERRA Academic Hub: maritime disciplines, global maritime education, learning pathways, professional courses and academic resources.">
+
+  <title>MARITERRA | Academic Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="academics.css">
+  <script src="academics.js" defer></script>
+  <script>document.documentElement.classList.add("js-on");</script>
+
+  <!-- MARITERRA Academic Hub upgrade: entrance, logo, background, icons, Marina content -->
+  <style>
+/* ==========================================================
+   MARITERRA — ACADEMIC HUB UPGRADE LAYER
+   Loaded AFTER academics.css. It never changes the layout,
+   the colours or the links of the original page. It adds:
+     1. the M monogram behaviour
+     2. the new entrance (loader + hero reveal)
+     3. the animated, mouse-reactive Academics background
+     4. sizing for the inline SVG icon set
+     5. a themed fallback for a missing discipline picture
+   ========================================================== */
+
+/* ---------------------------------------------------------
+   1. M MONOGRAM
+   The mark itself is inline SVG with its own colours, so it
+   renders even if this file is missing.
+--------------------------------------------------------- */
+
+.academic-hub .brand-mark svg path,
+.academic-hub .brand-mark svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.academic-hub .brand {
+  transition: filter .35s ease;
+}
+
+.academic-hub .brand:hover {
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, .55));
+}
+
+.academic-hub .brand-mark {
+  transition: box-shadow .35s ease, background .35s ease, transform .45s ease;
+}
+
+.academic-hub .brand:hover .brand-mark {
+  background: rgba(147, 51, 234, .2);
+  box-shadow: 0 0 26px rgba(168, 85, 247, .45);
+  transform: rotate(-4deg);
+}
+
+/* ---------------------------------------------------------
+   2. ENTRANCE — LOADER
+--------------------------------------------------------- */
+
+.academic-hub .page-loader {
+  background:
+    radial-gradient(circle at 50% 42%, #14112f 0%, #08091b 55%, #04050f 100%);
+  transition:
+    transform .8s cubic-bezier(.76, 0, .24, 1) .3s,
+    opacity .5s ease .45s,
+    visibility .5s ease .45s;
+  overflow: hidden;
+}
+
+.academic-hub .page-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(147, 51, 234, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 51, 234, .09) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 70%);
+  animation: ldrGrid 14s linear infinite;
+}
+
+@keyframes ldrGrid {
+  to { background-position: 58px 58px, 58px 58px; }
+}
+
+.academic-hub .page-loader.loaded {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.academic-hub .ldr {
+  position: relative;
+  z-index: 2;
+  width: min(320px, 82vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.academic-hub .ldr-mark {
+  width: 104px;
+  height: 104px;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(168, 85, 247, .55));
+}
+
+.academic-hub .ldr-mark path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.academic-hub .ldr-m1 {
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-dasharray: 46;
+  stroke-dashoffset: 0;
+  animation: ldrDraw .8s .05s cubic-bezier(.5, 0, .3, 1) backwards;
+}
+
+.academic-hub .ldr-m2 {
+  stroke: #c4b5fd;
+  stroke-width: 3;
+  stroke-dasharray: 46;
+  stroke-dashoffset: 0;
+  animation: ldrDraw .8s .22s cubic-bezier(.5, 0, .3, 1) backwards;
+}
+
+.academic-hub .ldr-line {
+  stroke: #a855f7;
+  stroke-width: 1.7;
+  stroke-dasharray: 26;
+  stroke-dashoffset: 0;
+  animation: ldrDraw .55s .72s ease backwards;
+}
+
+@keyframes ldrDraw {
+  from { stroke-dashoffset: 46; }
+  to { stroke-dashoffset: 0; }
+}
+
+.academic-hub .ldr-word {
+  margin-top: 18px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  color: #fff;
+  text-indent: 7px;
+  text-shadow: 0 0 26px rgba(168, 85, 247, .7);
+  animation: ldrWord .9s .35s backwards;
+}
+
+@keyframes ldrWord {
+  from { opacity: 0; letter-spacing: 16px; }
+  to { opacity: 1; letter-spacing: 7px; }
+}
+
+.academic-hub .ldr-sub {
+  margin-top: 7px;
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #b9a7f5;
+  text-indent: 4px;
+  animation: ldrFade .7s .55s backwards;
+}
+
+@keyframes ldrFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.academic-hub .ldr-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  margin-top: 26px;
+  border-radius: 2px;
+  background: rgba(196, 181, 253, .16);
+  overflow: hidden;
+}
+
+.academic-hub .ldr-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #7c3aed, #c4b5fd);
+  box-shadow: 0 0 14px rgba(168, 85, 247, .8);
+  animation: ldrFill 1.15s .2s cubic-bezier(.4, 0, .2, 1) backwards;
+}
+
+@keyframes ldrFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.academic-hub .ldr-meta {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #7f7ea3;
+  animation: ldrFade .7s .6s backwards;
+}
+
+.academic-hub .ldr-meta #ldrPct {
+  color: #c4b5fd;
+}
+
+/* ---------------------------------------------------------
+   3. ENTRANCE — HERO
+--------------------------------------------------------- */
+
+.academic-hub .academic-hero .hero-content {
+  transition:
+    opacity 1s ease,
+    transform 1.15s cubic-bezier(.22, 1, .36, 1),
+    filter 1s ease;
+}
+
+.academic-hub .academic-hero .hero-content.reveal:not(.visible) {
+  filter: blur(9px);
+}
+
+.academic-hub .academic-hero .hero-content.visible {
+  filter: blur(0);
+}
+
+.academic-hub .academic-hero .eyebrow-line {
+  width: 0;
+  transition: width .9s .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.academic-hub .academic-hero .hero-content.visible .eyebrow-line {
+  width: 35px;
+}
+
+.academic-hub .academic-hero .hero-content h1 span {
+  display: inline;
+  animation: heroGlow 6s ease-in-out infinite;
+}
+
+@keyframes heroGlow {
+  0%, 100% { text-shadow: 0 0 18px rgba(147, 51, 234, .38); }
+  50% { text-shadow: 0 0 30px rgba(196, 181, 253, .62); }
+}
+
+/* the hero picture lets the moving background glow through */
+.academic-hub .academic-hero .hero-image {
+  opacity: .8;
+}
+
+/* ---------------------------------------------------------
+   4. BACKGROUND — AURORA + CANVAS
+--------------------------------------------------------- */
+
+body.academic-hub::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 44% at 16% 20%, rgba(147, 51, 234, .22), transparent 70%),
+    radial-gradient(32% 38% at 84% 10%, rgba(56, 189, 248, .12), transparent 72%),
+    radial-gradient(46% 50% at 62% 88%, rgba(124, 58, 237, .18), transparent 70%);
+  filter: blur(18px);
+  animation: auroraDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -2.5%, 0) scale(1.07); }
+  100% { transform: translate3d(-2.5%, 1.5%, 0) scale(1.03); }
+}
+
+.academic-hub #academyCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .95;
+}
+
+.academic-hub .page-grid {
+  animation: gridDrift 60s linear infinite;
+}
+
+@keyframes gridDrift {
+  to { background-position: 65px 65px, 65px 65px; }
+}
+
+.academic-hub .ambient {
+  animation: ambientFloat 22s ease-in-out infinite alternate;
+}
+
+.academic-hub .ambient-two {
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes ambientFloat {
+  to { transform: translate3d(0, -60px, 0) scale(1.12); }
+}
+
+/* ---------------------------------------------------------
+   5. INLINE SVG ICONS
+   The design already sizes the svg inside each icon box, so
+   here we only fill the gaps: the default box, and the few
+   places that set a width without a height.
+--------------------------------------------------------- */
+
+.academic-hub .mi-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.academic-hub svg.mi {
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+}
+
+
+.academic-hub .discipline-search > svg.mi { height: 18px; } .pathway-top svg.mi { height: 28px; } .panel-heading > svg.mi { height: 27px; } .reference-icon svg.mi { height: 20px; } .reference-item > svg.mi { height: 17px; } .training-note svg.mi { height: 19px; } .academic-disclaimer svg.mi { height: 18px; } .course-icon svg.mi { height: 23px; } .intro-icon svg.mi { height: 23px; } .group-icon svg.mi { height: 24px; } .discipline-image-icon svg.mi { height: 25px; } .discipline-footer > svg.mi {
+  width: 29px;
+  height: 29px;
+  padding: 7px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(147, 51, 234, .19);
+  transition: .3s ease;
+}
+
+.academic-hub .discipline-card:hover .discipline-footer > svg.mi {
+  transform: rotate(45deg);
+  background: var(--purple);
+  box-shadow: 0 0 15px var(--purple);
+}
+
+.academic-hub .reference-item > svg.mi {
+  opacity: .8;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.academic-hub .reference-item:hover > svg.mi {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.academic-hub .global-feature-art > svg.mi {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.academic-hub .hero-highlights > i {
+  animation: heroDot 3.4s ease-in-out infinite;
+}
+
+@keyframes heroDot {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; box-shadow: 0 0 12px var(--purple-light); }
+}
+
+/* ---------------------------------------------------------
+   6. MISSING DISCIPLINE PICTURE — themed fallback
+--------------------------------------------------------- */
+
+.academic-hub .discipline-image.is-empty {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(147, 51, 234, .3), transparent 62%),
+    linear-gradient(135deg, #1a1236, #080a1a);
+}
+
+.academic-hub .discipline-image.is-empty::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(196, 181, 253, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 181, 253, .08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 5%, transparent 72%);
+}
+
+.academic-hub .discipline-image.is-empty .ghost {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  color: #c4b5fd;
+  opacity: .6;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, .7));
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   7. SMALL SCREENS
+--------------------------------------------------------- */
+
+@media (max-width: 640px) {
+.academic-hub .ldr-mark {
+    width: 84px;
+    height: 84px;
+  }
+
+.academic-hub .ldr-word {
+    font-size: 17px;
+    letter-spacing: 5px;
+  }
+
+.academic-hub .discipline-footer > svg.mi {
+    width: 27px;
+    height: 27px;
+    padding: 6px;
+  }
+}
+
+/* ---------------------------------------------------------
+   8. REDUCED MOTION
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+.academic-hub .page-loader::before,
+.academic-hub .page-grid,
+.academic-hub .ambient,
+body.academic-hub::before,
+.academic-hub .academic-hero .hero-content h1 span,
+.academic-hub .global-feature-art > svg.mi,
+.academic-hub .hero-highlights > i,
+.academic-hub .discipline-image.is-empty .ghost {
+    animation: none !important;
+  }
+
+.academic-hub .page-loader {
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+.academic-hub .academic-hero .hero-content {
+    filter: none !important;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   9. SAFETY NET
+   The entrance can never stay on screen, even if a script
+   fails to load. This is invisible when everything works.
+--------------------------------------------------------- */
+
+.academic-hub .page-loader {
+  animation: ldrSafety .01s linear 2.6s forwards;
+}
+
+@keyframes ldrSafety {
+  to { opacity: 0; visibility: hidden; transform: translateY(-100%); }
+}
+
+
+/* ---------------------------------------------------------
+   10. IF A SCRIPT NEVER RUNS
+   Without scripts the page must still show its content, so
+   the reveal effect only hides things when scripts work.
+--------------------------------------------------------- */
+
+html:not(.js-on) .academic-hub .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+  </style>
+</head>
+
+<body class="academic-page academic-hub">
+
+  <svg class="mi-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></symbol><symbol id="i-globe-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-search-x" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/></symbol><symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/><path d="M3 21h18"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 8c1.7-1.6 3.3-1.6 5 0s3.3 1.6 5 0 3.3-1.6 5 0 3.3 1.6 5 0"/><path d="M2 13c1.7-1.6 3.3-1.6 5 0s3.3 1.6 5 0 3.3-1.6 5 0 3.3 1.6 5 0"/><path d="M2 18c1.7-1.6 3.3-1.6 5 0s3.3 1.6 5 0 3.3-1.6 5 0 3.3 1.6 5 0"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></symbol><symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/><path d="M2 12h2"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol><symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12 18.4 5.6"/><circle cx="15" cy="9" r=".7"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="m4.2 4.2 1.6 1.6"/><path d="m18.2 18.2 1.6 1.6"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="m4.2 19.8 1.6-1.6"/><path d="m18.2 5.8 1.6-1.6"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 12.18-9.17 4.16a2 2 0 0 1-1.66 0L2 12.18"/><path d="m22 17.18-9.17 4.16a2 2 0 0 1-1.66 0L2 17.18"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol><symbol id="i-container" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M7 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol></svg>
+
+
+  <div class="page-loader" id="pageLoader">
+    <div class="ldr">
+      <svg class="ldr-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="ldr-m1" d="M11 37V13l13 12"></path>
+        <path class="ldr-m2" d="M24 25l13-12v24"></path>
+        <path class="ldr-line" d="M11 41h26"></path>
+      </svg>
+      <div class="ldr-word">MARITERRA</div>
+      <div class="ldr-sub">ACADEMIC HUB</div>
+      <div class="ldr-track"><span class="ldr-fill"></span></div>
+      <div class="ldr-meta"><span>MARITIME KNOWLEDGE</span><span id="ldrPct">100%</span></div>
+    </div>
+  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="page-grid"></div>
+
+  <!-- HEADER -->
+  <header class="academic-header" id="top">
+    <a href="index.html" class="brand" aria-label="MARITERRA Home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" role="img" aria-label="MARITERRA M monogram"><path d="M11 37V13l13 12" style="fill:none;stroke:#ffffff;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 25l13-12v24" style="fill:none;stroke:#c4b5fd;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round"/><path d="M11 41h26" style="fill:none;stroke:#a855f7;stroke-width:1.8;stroke-linecap:round;opacity:.9"/></svg>
+      </span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE</small>
+      </span>
+    </a>
+
+    <button class="mobile-menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html">Home</a>
+      <a href="academics.html" class="active">Academics</a>
+      <a href="technology.html">Technology</a>
+      <a href="maritime-world.html">Maritime World</a>
+      <a href="environment.html">Environment</a>
+      <a href="index.html#why">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="signup.html" class="header-signin">Sign In</a>
+      <a href="login.html" class="header-login">Login <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="academic-hero" id="overview">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          MARITERRA EDUCATION & KNOWLEDGE
+        </div>
+
+        <p class="hero-kicker">THE MARITIME ACADEMIC HUB</p>
+
+        <h1>
+          Explore the
+          <span>World of Maritime</span>
+          Knowledge
+        </h1>
+
+        <p class="hero-description">
+          Discover maritime disciplines, understand complex systems,
+          explore global education opportunities and build your
+          professional knowledge across the maritime world.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#disciplines" class="btn-primary">
+            Explore Disciplines <span>↗</span>
+          </a>
+          <a href="#learning-paths" class="btn-outline">
+            Learning Pathways
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div><strong>22</strong><span>Academic Disciplines</span></div>
+          <i></i>
+          <div><strong>Global</strong><span>Education Resources</span></div>
+          <i></i>
+          <div><strong>Explore</strong><span>Professional Learning</span></div>
+        </div>
+      </div>
+
+      <div class="hero-side-label">01 / ACADEMIC HUB</div>
+      <div class="hero-bottom-glow"></div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section intro-section reveal">
+      <div class="section-heading">
+        <span class="section-tag">01 — ABOUT THE HUB</span>
+        <h2>A Gateway to <span>Maritime Knowledge</span></h2>
+        <p>
+          A multidisciplinary learning environment connecting maritime
+          science, engineering, navigation, technology, operations and
+          the wider maritime industry.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="intro-card intro-main">
+          <div class="intro-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-compass"/></svg></div>
+          <span class="card-index">01 / DISCOVER</span>
+          <h3>Understand the Maritime World</h3>
+          <p>
+            Explore the knowledge behind ships, oceans, ports,
+            navigation, marine engineering and maritime systems.
+          </p>
+          <a href="#disciplines">Discover disciplines <span>↗</span></a>
+          <div class="card-watermark">M</div>
+        </article>
+
+        <article class="intro-card">
+          <div class="intro-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div>
+          <span class="card-index">02 / LEARN</span>
+          <h3>Build Academic Foundations</h3>
+          <p>
+            Follow structured learning paths and explore educational
+            resources for different maritime fields.
+          </p>
+          <a href="#learning-paths">Explore learning <span>↗</span></a>
+        </article>
+
+        <article class="intro-card">
+          <div class="intro-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe-2"/></svg></div>
+          <span class="card-index">03 / CONNECT</span>
+          <h3>Explore Global Education</h3>
+          <p>
+            Discover maritime universities, institutions, training
+            organizations and professional learning providers.
+          </p>
+          <a href="#global-education">Explore institutions <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- DISCIPLINES -->
+    <section class="section disciplines-section" id="disciplines">
+      <div class="section-heading reveal">
+        <span class="section-tag">02 — ACADEMIC DISCIPLINES</span>
+        <h2>Explore Maritime <span>Disciplines</span></h2>
+        <p>
+          Twenty-two interconnected disciplines covering the scientific,
+          technical and professional dimensions of the maritime sector.
+        </p>
+      </div>
+
+      <div class="discipline-toolbar reveal">
+        <div class="discipline-search">
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="disciplineSearch"
+                 placeholder="Search maritime disciplines..."
+                 aria-label="Search disciplines">
+          <kbd>SEARCH</kbd>
+        </div>
+
+        <div class="discipline-count">
+          <span id="visibleCount">22</span>
+          <small>DISCIPLINES</small>
+        </div>
+      </div>
+
+      <div class="discipline-filters reveal" id="disciplineFilters">
+        <button class="filter-btn active" data-filter="all">All Disciplines</button>
+        <button class="filter-btn" data-filter="navigation">Navigation</button>
+        <button class="filter-btn" data-filter="engineering">Engineering</button>
+        <button class="filter-btn" data-filter="architecture">Ship Design</button>
+        <button class="filter-btn" data-filter="operations">Operations</button>
+        <button class="filter-btn" data-filter="safety">Safety & Environment</button>
+      </div>
+
+      <div class="discipline-group" data-group="navigation">
+        <div class="group-heading reveal">
+          <div class="group-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-navigation"/></svg></div>
+          <div>
+            <span>GROUP 01</span>
+            <h3>Navigation & Nautical Sciences</h3>
+            <p>Positioning, voyage planning and shipboard navigation systems.</p>
+          </div>
+          <span class="group-number">06 DISCIPLINES</span>
+        </div>
+        <div class="discipline-grid" id="navigationGrid"></div>
+      </div>
+
+      <div class="discipline-group" data-group="engineering">
+        <div class="group-heading reveal">
+          <div class="group-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-settings"/></svg></div>
+          <div>
+            <span>GROUP 02</span>
+            <h3>Marine Engineering</h3>
+            <p>Propulsion, machinery, energy and onboard engineering systems.</p>
+          </div>
+          <span class="group-number">05 DISCIPLINES</span>
+        </div>
+        <div class="discipline-grid" id="engineeringGrid"></div>
+      </div>
+
+      <div class="discipline-group" data-group="architecture">
+        <div class="group-heading reveal">
+          <div class="group-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ship"/></svg></div>
+          <div>
+            <span>GROUP 03</span>
+            <h3>Naval Architecture & Ship Design</h3>
+            <p>Ship geometry, stability, structures and hydrodynamic behavior.</p>
+          </div>
+          <span class="group-number">04 DISCIPLINES</span>
+        </div>
+        <div class="discipline-grid" id="architectureGrid"></div>
+      </div>
+
+      <div class="discipline-group" data-group="operations">
+        <div class="group-heading reveal">
+          <div class="group-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-anchor"/></svg></div>
+          <div>
+            <span>GROUP 04</span>
+            <h3>Maritime Transport & Operations</h3>
+            <p>Cargo systems, logistics, shipping and port operations.</p>
+          </div>
+          <span class="group-number">03 DISCIPLINES</span>
+        </div>
+        <div class="discipline-grid" id="operationsGrid"></div>
+      </div>
+
+      <div class="discipline-group" data-group="safety">
+        <div class="group-heading reveal">
+          <div class="group-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield-check"/></svg></div>
+          <div>
+            <span>GROUP 05</span>
+            <h3>Safety, Law & Marine Environment</h3>
+            <p>Safety management, maritime regulations and ocean science.</p>
+          </div>
+          <span class="group-number">04 DISCIPLINES</span>
+        </div>
+        <div class="discipline-grid" id="safetyGrid"></div>
+      </div>
+
+      <div class="no-results" id="noResults" hidden>
+        <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search-x"/></svg>
+        <h3>No matching disciplines</h3>
+        <p>Try another search term or select a different category.</p>
+      </div>
+    </section>
+
+    <!-- GLOBAL EDUCATION -->
+    <section class="section global-section" id="global-education">
+      <div class="section-heading reveal">
+        <span class="section-tag">03 — GLOBAL EDUCATION</span>
+        <h2>Maritime Education <span>Around the World</span></h2>
+        <p>
+          Explore universities and educational institutions connected
+          with maritime studies, marine science and engineering.
+        </p>
+      </div>
+
+      <div class="global-layout">
+        <div class="global-feature reveal">
+          <div class="global-feature-art">
+            <div class="globe-ring ring-one"></div>
+            <div class="globe-ring ring-two"></div>
+            <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe-2"/></svg>
+            <span>GLOBAL<br>EDUCATION</span>
+          </div>
+          <div class="global-feature-copy">
+            <span class="section-tag">A WORLD OF OPPORTUNITIES</span>
+            <h3>Discover Maritime Institutions</h3>
+            <p>
+              Explore academic institutions and education systems
+              across different maritime regions.
+            </p>
+            <a href="#institutionDirectory" class="text-link">
+              Browse directory <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="country-panel reveal">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">COUNTRY DIRECTORY</span>
+              <h3>Explore by Country</h3>
+            </div>
+            <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-map-pinned"/></svg>
+          </div>
+          <div class="country-list" id="countryList">
+            <button class="country-btn active" data-country="all">All Countries <span>→</span></button>
+            <button class="country-btn" data-country="Egypt">Egypt <span>→</span></button>
+            <button class="country-btn" data-country="United Kingdom">United Kingdom <span>→</span></button>
+            <button class="country-btn" data-country="Singapore">Singapore <span>→</span></button>
+            <button class="country-btn" data-country="Türkiye">Türkiye <span>→</span></button>
+            <button class="country-btn" data-country="Australia">Australia <span>→</span></button>
+            <button class="country-btn" data-country="China">China <span>→</span></button>
+            <button class="country-btn" data-country="India">India <span>→</span></button>
+            <button class="country-btn" data-country="Japan">Japan <span>→</span></button>
+            <button class="country-btn" data-country="South Korea">South Korea <span>→</span></button>
+            <button class="country-btn" data-country="Poland">Poland <span>→</span></button>
+            <button class="country-btn" data-country="United States">United States <span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="directory-heading reveal" id="institutionDirectory">
+        <div>
+          <span class="section-tag">INSTITUTION DIRECTORY</span>
+          <h3>Selected Maritime Institutions</h3>
+        </div>
+        <span class="directory-result" id="institutionCount">11 COUNTRIES</span>
+      </div>
+
+      <div class="institution-grid" id="institutionGrid"></div>
+
+      <p class="academic-disclaimer">
+        <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info"/></svg>
+        This directory is an introductory selection, not a complete global
+        ranking or accreditation list. Always verify admission requirements,
+        program availability and recognition through each institution's
+        official website.
+      </p>
+    </section>
+
+    <!-- LEARNING PATHS -->
+    <section class="section pathways-section" id="learning-paths">
+      <div class="section-heading reveal">
+        <span class="section-tag">04 — LEARNING PATHWAYS</span>
+        <h2>Build Your <span>Learning Journey</span></h2>
+        <p>
+          Structured routes to help learners move from foundational
+          knowledge toward specialized maritime subjects.
+        </p>
+      </div>
+
+      <div class="pathway-grid">
+        <article class="pathway-card reveal">
+          <div class="pathway-top">
+            <span class="pathway-level">LEVEL 01</span>
+            <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book-open"/></svg>
+          </div>
+          <h3>Learning Foundations</h3>
+          <p>
+            Begin with core maritime concepts, terminology,
+            basic systems and an introduction to the maritime industry.
+          </p>
+          <div class="pathway-meta"><span>FOUNDATION</span><span>START HERE</span></div>
+          <a href="learning-foundations.html">Explore Foundations <span>↗</span></a>
+        </article>
+
+        <article class="pathway-card featured-path reveal">
+          <div class="pathway-top">
+            <span class="pathway-level">LEVEL 02</span>
+            <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-route"/></svg>
+          </div>
+          <h3>Learning Pathways</h3>
+          <p>
+            Explore guided learning routes across navigation,
+            engineering, ship design and maritime operations.
+          </p>
+          <div class="pathway-meta"><span>STRUCTURED LEARNING</span><span>PROGRESSIVE</span></div>
+          <a href="learning-pathways.html">Explore Pathways <span>↗</span></a>
+        </article>
+
+        <article class="pathway-card reveal">
+          <div class="pathway-top">
+            <span class="pathway-level">SPECIALIZATION</span>
+            <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+          </div>
+          <h3>Discipline-Based Study</h3>
+          <p>
+            Select a maritime discipline and deepen your understanding
+            through specialized academic topics.
+          </p>
+          <div class="pathway-meta"><span>ADVANCED TOPICS</span><span>22 FIELDS</span></div>
+          <a href="#disciplines">Choose a Discipline <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section courses-section" id="courses">
+      <div class="section-heading reveal">
+        <span class="section-tag">05 — COURSES & TRAINING</span>
+        <h2>Learning Resources <span>& Professional Courses</span></h2>
+        <p>
+          Discover external learning providers, professional training
+          resources and open educational materials.
+        </p>
+      </div>
+
+      <div class="course-grid">
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ship"/></svg></div>
+          <span class="course-type">MARITIME TRAINING</span>
+          <h3>IMO e-Learning</h3>
+          <p>International maritime learning and capacity-building resources.</p>
+          <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div>
+          <span class="course-type">MARITIME EDUCATION</span>
+          <h3>World Maritime University</h3>
+          <p>Postgraduate maritime education, research and professional development.</p>
+          <a href="https://www.wmu.se/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-settings"/></svg></div>
+          <span class="course-type">TECHNICAL TRAINING</span>
+          <h3>DNV</h3>
+          <p>Maritime assurance, technical knowledge and training services.</p>
+          <a href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-anchor"/></svg></div>
+          <span class="course-type">MARITIME TRAINING</span>
+          <h3>Mintra</h3>
+          <p>Digital learning and workforce competence solutions for maritime industries.</p>
+          <a href="https://www.mintra.com/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-book-open"/></svg></div>
+          <span class="course-type">OPEN EDUCATION</span>
+          <h3>MIT OpenCourseWare</h3>
+          <p>Open academic materials in engineering, mathematics and science.</p>
+          <a href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">Explore Courses ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></div>
+          <span class="course-type">TECHNICAL EDUCATION</span>
+          <h3>NPTEL</h3>
+          <p>Engineering, science and technology courses from Indian institutions.</p>
+          <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">Explore Courses ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-waves"/></svg></div>
+          <span class="course-type">SUSTAINABILITY</span>
+          <h3>GreenVoyage2050</h3>
+          <p>Resources supporting maritime decarbonization and sustainable shipping.</p>
+          <a href="https://greenvoyage2050.imo.org/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-building-2"/></svg></div>
+          <span class="course-type">EGYPT · MARITIME EDUCATION</span>
+          <h3>AASTMT</h3>
+          <p>Maritime transport, engineering, technology and related academic programs.</p>
+          <a href="https://aast.edu/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        </article>
+      </div>
+
+      <div class="training-note">
+        <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield-check"/></svg>
+        <p>
+          Course availability, fees, certificates and eligibility are
+          controlled by the original providers. MARITERRA introduces
+          learning resources; it does not issue or guarantee external
+          professional certificates.
+        </p>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="section references-section" id="references">
+      <div class="section-heading reveal">
+        <span class="section-tag">06 — ACADEMIC REFERENCES</span>
+        <h2>Learn from <span>Reliable Sources</span></h2>
+        <p>
+          Use recognized maritime organizations and technical institutions
+          as starting points for further study and verification.
+        </p>
+      </div>
+
+      <div class="reference-list">
+        <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer" class="reference-item reveal">
+          <span class="reference-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-landmark"/></svg></span>
+          <span><strong>International Maritime Organization</strong><small>International maritime conventions, standards and publications.</small></span>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external-link"/></svg>
+        </a>
+
+        <a href="https://www.iho.int/" target="_blank" rel="noopener noreferrer" class="reference-item reveal">
+          <span class="reference-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-map"/></svg></span>
+          <span><strong>International Hydrographic Organization</strong><small>Hydrography, nautical charting and standards.</small></span>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external-link"/></svg>
+        </a>
+
+        <a href="https://www.iala.int/" target="_blank" rel="noopener noreferrer" class="reference-item reveal">
+          <span class="reference-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-radio-tower"/></svg></span>
+          <span><strong>IALA</strong><small>Marine aids to navigation and vessel traffic services.</small></span>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external-link"/></svg>
+        </a>
+
+        <a href="https://www.wmo.int/" target="_blank" rel="noopener noreferrer" class="reference-item reveal">
+          <span class="reference-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cloud-sun"/></svg></span>
+          <span><strong>World Meteorological Organization</strong><small>Meteorology, climate and ocean-related information.</small></span>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external-link"/></svg>
+        </a>
+
+        <a href="https://www.unctad.org/" target="_blank" rel="noopener noreferrer" class="reference-item reveal">
+          <span class="reference-icon"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ship"/></svg></span>
+          <span><strong>UN Trade and Development</strong><small>Maritime transport, shipping and global trade research.</small></span>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external-link"/></svg>
+        </a>
+      </div>
+
+      <div class="academic-disclaimer final-disclaimer">
+        <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>
+          MARITERRA Academic Hub is a multidisciplinary educational guide.
+          Its content combines learning resources and introductory academic
+          material; it is not a substitute for an accredited university
+          curriculum, official regulations, approved training or professional
+          certification.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="academic-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" role="img" aria-label="MARITERRA M monogram"><path d="M11 37V13l13 12" style="fill:none;stroke:#ffffff;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round"/><path d="M24 25l13-12v24" style="fill:none;stroke:#c4b5fd;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round"/><path d="M11 41h26" style="fill:none;stroke:#a855f7;stroke-width:1.8;stroke-linecap:round;opacity:.9"/></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>MARITERRA</strong>
+            <small>THE FUTURE OF MARITIME KNOWLEDGE</small>
+          </span>
+        </a>
+        <p>
+          Connecting maritime knowledge, education, science
+          and technology.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Academic Hub</h4>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#global-education">Global Education</a>
+        <a href="#learning-paths">Learning Pathways</a>
+        <a href="#courses">Courses</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>MARITERRA</h4>
+        <a href="index.html">Home</a>
+        <a href="technology.html">Technology</a>
+        <a href="maritime-world.html">Maritime World</a>
+        <a href="index.html#why">About</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#references">References</a>
+        <a href="#overview">About the Hub</a>
+        <a href="learning-foundations.html">Start Learning</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> MARITERRA. All rights reserved.</span>
+      <span>Founded by <strong>Engineer Zeinab Mohamed</strong></span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script>
+window.MARINA_CTX = { page: "Academic Hub", topics: "the 22 maritime disciplines, universities and maritime academies, learning pathways, professional course providers, STCW training and the official maritime references" };
+window.MARINA_FAQ = [
+{ k: "academic hub disciplines groups overview page", a: "The MARITERRA Academic Hub is a study map of 22 maritime disciplines in five groups: Navigation & Nautical Sciences (6), Marine Engineering (5), Naval Architecture & Ship Design (4), Maritime Transport & Operations (3) and Safety, Law & Marine Environment (4). It adds a directory of maritime institutions in 11 countries, three learning pathways, professional course providers and the official references. It is a guide, not an accredited curriculum." },
+{ k: "stcw training certification watchkeeping seafarer competency", a: "STCW is the IMO convention on Standards of Training, Certification and Watchkeeping for Seafarers, adopted in 1978 and amended since. It sets the minimum standards of competence, training and watchkeeping that flag States apply. A certificate of competency is issued by the flag State after approved training and sea service." },
+{ k: "imo model courses elearning training institutes", a: "The IMO publishes Model Courses: training packages on a specific subject that administrations and training institutes can use to build their own courses. They are guidance, not a certificate. A certificate comes from the maritime administration or the approved institute." },
+{ k: "ecdis electronic chart display information system solas charts", a: "ECDIS is an Electronic Chart Display and Information System: a shipboard system that shows the ship's position on an official electronic chart and checks the planned route. SOLAS chapter V sets the carriage requirements, and the data and presentation follow IHO standards such as S-57 and S-52." },
+{ k: "hydrography definition iho survey seabed charting", a: "The IHO describes hydrography as the branch of applied sciences that measures and describes the physical features of oceans, seas, coastal areas, lakes and rivers. In practice it produces the depth data and the charts that navigation and marine construction depend on." },
+{ k: "study maritime academy admission degree cadetship requirements", a: "General overview: the usual routes are a maritime academy degree or a cadetship for deck and engineering officers, or a related engineering degree for shore roles. Admission requirements, sea time and the certificates you can apply for differ by country, so check the academy and the national maritime administration before applying." },
+{ k: "world maritime university wmu postgraduate malmo imo", a: "The World Maritime University (WMU) is a postgraduate maritime university in Malmo, Sweden, established by the IMO in 1983. It offers master's and doctoral programmes in maritime affairs and research for the maritime sector." }
+];
+</script>
+<script src="marina.js" defer></script>
+
+<script>
+"use strict";
+/* ==========================================================
+   MARITERRA — ACADEMIC HUB UPGRADE SCRIPT
+   Pairs with academics-mariterra.css. Adds:
+     1. inline SVG icons for every icon the page builds at runtime
+     2. the entrance counter
+     3. the animated, mouse-reactive Academics background
+     4. a themed fallback for a missing discipline picture
+     5. the content Marina answers from on this page
+   The original academics.js is not modified.
+   ========================================================== */
+(function () {
+
+  /* only on the Academic Hub page */
+  if (!document.body || !document.body.classList.contains("academic-hub")) return;
+
+  /* --------------------------------------------------------
+     1. INLINE SVG ICONS
+     Any <i data-lucide="name"> that is still in the page
+     (the 22 discipline cards are built by academics.js) is
+     swapped for the matching symbol from the sprite.
+  -------------------------------------------------------- */
+  const svgFor = name =>
+    '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+
+  function icons(root) {
+    (root || document).querySelectorAll("i[data-lucide]").forEach(el => {
+      const name = el.getAttribute("data-lucide");
+      if (!document.getElementById("i-" + name)) return;
+      const tpl = document.createElement("template");
+      tpl.innerHTML = svgFor(name);
+      const svg = tpl.content.firstElementChild;
+      if (el.className) svg.className.baseVal += " " + el.className;
+      el.replaceWith(svg);
+    });
+  }
+
+  /* --------------------------------------------------------
+     2. ENTRANCE COUNTER
+  -------------------------------------------------------- */
+  function counter() {
+    const pct = document.getElementById("ldrPct");
+    if (!pct) return;
+    pct.textContent = "0%";
+    const t0 = performance.now();
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / 1050);
+      pct.textContent = Math.round(k * 100) + "%";
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* --------------------------------------------------------
+     3. ANIMATED, MOUSE-REACTIVE BACKGROUND
+     A quiet academic sky: drifting stars, floating study
+     glyphs, and a constellation that only appears around
+     the pointer. Different from the Technology network and
+     the Robotics marine snow.
+  -------------------------------------------------------- */
+  function background() {
+    if (document.getElementById("academyCanvas")) return;
+
+    const cv = document.createElement("canvas");
+    cv.id = "academyCanvas";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cv, document.body.firstChild);
+
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const GLYPHS = ["\u2211", "\u03C0", "\u03C6", "\u0394", "\u03A9", "\u00B0", "\u221A", "\u221E", "N", "E", "S", "W", "\u00A7", "\u03B1", "\u03B2", "\u2202"];
+    let W = 0, H = 0, dpr = 1, stars = [], glyphs = [];
+    let mx = 0, my = 0, hasPointer = false, t = 0, raf = 0;
+
+    function build() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px";
+      cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const small = W < 720;
+      const starCount = small ? 48 : 96;
+      const glyphCount = small ? 8 : 15;
+
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: .5 + Math.random() * 1.3,
+        a: .18 + Math.random() * .5,
+        ph: Math.random() * Math.PI * 2,
+        sp: .08 + Math.random() * .22
+      }));
+
+      glyphs = Array.from({ length: glyphCount }, (_, i) => ({
+        ch: GLYPHS[i % GLYPHS.length],
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 14 + Math.random() * 24,
+        rot: Math.random() * Math.PI * 2,
+        rs: (Math.random() - .5) * .004,
+        vy: -(.06 + Math.random() * .18),
+        a: .05 + Math.random() * .1,
+        depth: .3 + Math.random() * .7
+      }));
+    }
+
+    function pointer() {
+      if (hasPointer) return { x: mx, y: my };
+      return {
+        x: W * .5 + Math.cos(t * .00013) * W * .3,
+        y: H * .5 + Math.sin(t * .00017) * H * .28
+      };
+    }
+
+    function frame() {
+      t += 16;
+      ctx.clearRect(0, 0, W, H);
+      const p = pointer();
+      const offX = (p.x - W / 2) / (W / 2);
+      const offY = (p.y - H / 2) / (H / 2);
+
+      /* soft light around the pointer */
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 300);
+      glow.addColorStop(0, "rgba(168,85,247,.16)");
+      glow.addColorStop(.55, "rgba(124,58,237,.05)");
+      glow.addColorStop(1, "rgba(124,58,237,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(p.x - 300, p.y - 300, 600, 600);
+
+      /* floating study glyphs, parallaxed by depth */
+      glyphs.forEach(g => {
+        if (!reduce) {
+          g.y += g.vy;
+          g.rot += g.rs;
+          if (g.y < -60) { g.y = H + 40; g.x = Math.random() * W; }
+        }
+        const x = g.x + offX * 26 * g.depth;
+        const y = g.y + offY * 20 * g.depth;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(g.rot);
+        ctx.font = g.size + "px Orbitron, Inter, sans-serif";
+        ctx.fillStyle = "rgba(196,181,253," + g.a + ")";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(g.ch, 0, 0);
+        ctx.restore();
+      });
+
+      /* stars */
+      stars.forEach(s => {
+        if (!reduce) s.ph += .01 * s.sp;
+        const x = s.x + offX * 12;
+        const y = s.y + offY * 9;
+        const alpha = s.a * (reduce ? .8 : .55 + .45 * Math.sin(s.ph));
+        ctx.beginPath();
+        ctx.arc(x, y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(232,226,255," + alpha.toFixed(3) + ")";
+        ctx.fill();
+      });
+
+      /* constellation: only near the pointer */
+      const near = stars
+        .map(s => ({ s, x: s.x + offX * 12, y: s.y + offY * 9 }))
+        .filter(o => Math.hypot(o.x - p.x, o.y - p.y) < 190);
+
+      if (near.length > 1) {
+        ctx.lineWidth = .8;
+        near.forEach((o, i) => {
+          const d = Math.hypot(o.x - p.x, o.y - p.y);
+          ctx.strokeStyle = "rgba(196,181,253," + (0.28 * (1 - d / 190)).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(o.x, o.y);
+          ctx.stroke();
+
+          for (let j = i + 1; j < near.length; j++) {
+            const q = near[j];
+            const dd = Math.hypot(o.x - q.x, o.y - q.y);
+            if (dd < 130) {
+              ctx.strokeStyle = "rgba(147,51,234," + (0.22 * (1 - dd / 130)).toFixed(3) + ")";
+              ctx.beginPath();
+              ctx.moveTo(o.x, o.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        });
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,.75)";
+        ctx.fill();
+      }
+
+      if (!reduce) raf = requestAnimationFrame(frame);
+    }
+
+    build();
+    frame();
+
+    let rt = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { build(); if (reduce) frame(); }, 180);
+    });
+
+    window.addEventListener("pointermove", e => {
+      mx = e.clientX;
+      my = e.clientY;
+      hasPointer = true;
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => { hasPointer = false; });
+
+    document.addEventListener("visibilitychange", () => {
+      if (reduce) return;
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
+    });
+  }
+
+  /* --------------------------------------------------------
+     4. MISSING DISCIPLINE PICTURE
+  -------------------------------------------------------- */
+  function pictureFallback(img) {
+    const box = img.closest(".discipline-image");
+    if (!box || box.classList.contains("is-empty")) return;
+    box.classList.add("is-empty");
+    const card = box.closest(".discipline-card");
+    const iconName = card && card.dataset.icon ? card.dataset.icon : "compass";
+    const ghost = document.createElement("template");
+    ghost.innerHTML = svgFor(document.getElementById("i-" + iconName) ? iconName : "compass");
+    const svg = ghost.content.firstElementChild;
+    svg.classList.add("ghost");
+    box.appendChild(svg);
+  }
+
+  const broken = [];
+
+  function noteBroken(img) {
+    if (img && broken.indexOf(img) < 0) broken.push(img);
+  }
+
+  function watchPictures() {
+    document.addEventListener("error", e => {
+      if (e.target && e.target.tagName === "IMG" && e.target.closest(".discipline-image")) {
+        noteBroken(e.target);
+        pictureFallback(e.target);
+      }
+    }, true);
+  }
+
+  /* runs after the cards are described, so each ghost uses its own icon */
+  function flushPictures() {
+    document.querySelectorAll(".discipline-image img").forEach(img => {
+      if (img.complete && img.naturalWidth === 0) noteBroken(img);
+    });
+    broken.forEach(pictureFallback);
+  }
+
+  /* --------------------------------------------------------
+     5. WHAT MARINA KNOWS ABOUT THIS PAGE
+     Set on the cards as data-t / data-x, the same way the
+     Technology pages feed her. Invisible on screen.
+  -------------------------------------------------------- */
+  const GROUP = {
+    navigation: "Navigation & Nautical Sciences",
+    engineering: "Marine Engineering",
+    architecture: "Naval Architecture & Ship Design",
+    operations: "Maritime Transport & Operations",
+    safety: "Safety, Law & Marine Environment"
+  };
+
+  const CONTENT = {
+    ".intro-card.intro-main": {
+      t: "Understand the Maritime World",
+      x: "<p class='lead'>This card opens the Academic Hub: ships, oceans, ports, navigation, marine engineering and the systems that connect them.</p><h4>What the hub covers</h4><ul><li>22 maritime disciplines in five groups.</li><li>A directory of maritime universities and academies in 11 countries.</li><li>Three learning pathways, professional course providers and official references.</li></ul><h4>How to use it</h4><p>Pick a group, open a discipline, then follow a pathway. Each discipline card leads to its own page with the full explanation and its sources.</p>"
+    },
+    ".intro-grid .intro-card:nth-child(2)": {
+      t: "Build Academic Foundations",
+      x: "<p class='lead'>The hub is built as a ladder: foundations first, then guided pathways, then one discipline in depth.</p><h4>The three levels</h4><ul><li>Foundations: concepts, terminology and how the maritime industry fits together.</li><li>Pathways: structured routes across navigation, engineering, ship design and operations.</li><li>Discipline study: one of the 22 fields, taken further.</li></ul><p>Nothing here replaces an accredited programme. It is a map that shows you what to study and in what order, and points to the institutions and the official references.</p>"
+    },
+    ".intro-grid .intro-card:nth-child(3)": {
+      t: "Explore Global Education",
+      x: "<p class='lead'>The education directory lists selected maritime universities, academies and training organisations across 11 countries.</p><h4>How the list is built</h4><ul><li>It is an introductory selection, not a ranking and not an accreditation list.</li><li>Every entry links to the institution's own website.</li><li>Admission requirements, fees and recognition change, so they are checked on the official site, never here.</li></ul><p>Use the country buttons to narrow the list, then open the institution you want.</p>"
+    },
+    ".global-feature": {
+      t: "Maritime Education Around the World",
+      x: "<p class='lead'>Maritime education is national in its rules and international in its standards: the IMO sets the training framework, and each flag State approves its own programmes.</p><h4>What to compare between institutions</h4><ul><li>Whether the programme is approved under STCW, the IMO convention on training and watchkeeping.</li><li>Whether the school has simulators, a training ship or sea-time agreements.</li><li>Which certificates the graduate can apply for, and in which country.</li></ul><p>This hub introduces institutions; it does not rank them or guarantee recognition.</p>"
+    },
+    ".pathway-grid .pathway-card:nth-child(1)": {
+      t: "Learning Foundations",
+      x: "<p class='lead'>Level 01 is the starting point: what the maritime world is made of, and the words used to describe it.</p><ul><li>Ship types, parts of a ship, and the people who run it.</li><li>Basic navigation ideas, ports and cargo flow.</li><li>The organisations behind the rules, starting with the IMO.</li></ul><p>Open the Foundations page from this card when you are new to the subject.</p>"
+    },
+    ".pathway-grid .pathway-card:nth-child(2)": {
+      t: "Learning Pathways",
+      x: "<p class='lead'>Level 02 turns the 22 disciplines into guided routes, so a learner moves through related subjects in a sensible order.</p><ul><li>A navigation route: terrestrial, celestial, electronic and radar navigation.</li><li>An engineering route: engines, propulsion, thermodynamics, machinery and electrical systems.</li><li>A design route: naval architecture, stability, structures and shipbuilding.</li></ul><p>Each route points to the discipline pages, so the order is visible and can be followed.</p>"
+    },
+    ".pathway-grid .pathway-card:nth-child(3)": {
+      t: "Discipline-Based Study",
+      x: "<p class='lead'>The specialization level: choose one of the 22 fields and study it in depth.</p><p>Each discipline page carries its own explanation, its own pictures and its own references, so a single subject can be followed without reading the whole hub.</p><p>Use the search box in the disciplines section, or the group filters, to reach the field you want.</p>"
+    },
+    "#courses .course-card:nth-child(1)": {
+      t: "IMO e-Learning",
+      x: "<p class='lead'>The International Maritime Organization publishes learning material and model courses for maritime training and capacity building.</p><p>Registration, availability and any fees are handled by the IMO itself, not by MARITERRA.</p>"
+    },
+    "#courses .course-card:nth-child(2)": {
+      t: "World Maritime University",
+      x: "<p class='lead'>WMU is a postgraduate maritime university in Malmö, Sweden, established by the IMO in 1983.</p><p>It offers master's and doctoral programmes in maritime affairs and carries out research for the maritime sector.</p>"
+    },
+    "#courses .course-card:nth-child(3)": {
+      t: "DNV",
+      x: "<p class='lead'>DNV is a classification society and assurance company working across shipping, energy and industrial systems.</p><p>Its training covers ship technology, safety, risk and maritime management. Certificates are issued by DNV.</p>"
+    },
+    "#courses .course-card:nth-child(4)": {
+      t: "Mintra",
+      x: "<p class='lead'>Mintra provides digital learning and competence management for maritime and energy workforces.</p><p>Its catalogue focuses on onboard safety, compliance and workforce competence rather than academic degrees.</p>"
+    },
+    "#courses .course-card:nth-child(5)": {
+      t: "MIT OpenCourseWare",
+      x: "<p class='lead'>MIT OpenCourseWare publishes free course material from MIT courses in engineering, mathematics and science.</p><p>The material is open for study, but it is not a maritime certificate and it does not replace an approved training programme.</p>"
+    },
+    "#courses .course-card:nth-child(6)": {
+      t: "NPTEL",
+      x: "<p class='lead'>NPTEL is an Indian programme of online engineering and science courses produced by the IITs and IISc.</p><p>It is a technical education resource, useful for the engineering sciences behind marine machinery and structures.</p>"
+    },
+    "#courses .course-card:nth-child(7)": {
+      t: "GreenVoyage2050",
+      x: "<p class='lead'>GreenVoyage2050 is an IMO project that helps developing countries reduce greenhouse gas emissions from shipping.</p><p>It publishes guides, pilot projects and training material on energy efficiency and cleaner fuels.</p>"
+    },
+    "#courses .course-card:nth-child(8)": {
+      t: "AASTMT",
+      x: "<p class='lead'>The Arab Academy for Science, Technology and Maritime Transport is based in Alexandria, Egypt.</p><p>It teaches maritime transport, marine engineering, technology and related fields, and is the closest maritime institution in this directory to Egypt.</p>"
+    },
+    ".reference-list .reference-item:nth-child(1)": {
+      t: "International Maritime Organization",
+      x: "<p class='lead'>The IMO is the United Nations agency for the safety and security of shipping and the prevention of marine pollution by ships.</p><p>It adopts the conventions that most of this hub refers to, including SOLAS for safety, MARPOL for pollution and STCW for training and watchkeeping.</p>"
+    },
+    ".reference-list .reference-item:nth-child(2)": {
+      t: "International Hydrographic Organization",
+      x: "<p class='lead'>The IHO is the intergovernmental organisation that coordinates hydrography worldwide.</p><p>It sets the standards behind nautical charts and their digital formats, including the S-57 and S-100 families used by electronic chart systems.</p>"
+    },
+    ".reference-list .reference-item:nth-child(3)": {
+      t: "IALA",
+      x: "<p class='lead'>IALA is the international organisation for marine aids to navigation and lighthouse authorities.</p><p>It publishes guidance on buoys, lights, marks and vessel traffic services, which is what a navigator actually sees and uses near a coast.</p>"
+    },
+    ".reference-list .reference-item:nth-child(4)": {
+      t: "World Meteorological Organization",
+      x: "<p class='lead'>The WMO is the United Nations agency for meteorology, climate and water.</p><p>It supports the marine weather services that produce the forecasts and warnings ships receive at sea, and it coordinates the METAREA system with the IMO.</p>"
+    },
+    ".reference-list .reference-item:nth-child(5)": {
+      t: "UN Trade and Development",
+      x: "<p class='lead'>UNCTAD is the United Nations body for trade and development.</p><p>Its annual Review of Maritime Transport is a standard public source on shipping volumes, freight rates, ports and the fleets of the world.</p>"
+    }
+  };
+
+  function feedMarina() {
+    Object.keys(CONTENT).forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        el.dataset.t = CONTENT[sel].t;
+        el.dataset.x = CONTENT[sel].x;
+      });
+    });
+
+    /* the 22 discipline cards, built by academics.js */
+    document.querySelectorAll(".discipline-card").forEach(card => {
+      const title = card.querySelector("h4");
+      const text = card.querySelector(".discipline-body p");
+      const cat = card.querySelector(".discipline-category");
+      if (!title || !text || card.dataset.x) return;
+      const group = GROUP[card.dataset.group] || "the Academic Hub";
+      card.dataset.t = title.textContent;
+      const use = card.querySelector(".discipline-image-icon use");
+      card.dataset.icon = use
+        ? (use.getAttribute("href") || use.getAttribute("xlink:href") || "").replace("#i-", "")
+        : "compass";
+      card.dataset.x =
+        "<p class='lead'>" + text.textContent + "</p>" +
+        "<h4>Where it sits</h4><ul><li>Group: " + group + "</li>" +
+        "<li>Category: " + (cat ? cat.textContent : "Maritime discipline") + "</li></ul>" +
+        "<h4>How to approach it</h4><p>General overview: start from the foundation pathway, then follow the discipline page for this field, which carries the full explanation and its sources. Practical training and certification in this field are controlled by the flag State and the approved training institutes, not by this hub.</p>";
+    });
+
+    /* institution cards, rebuilt whenever a country is picked */
+    const grid = document.getElementById("institutionGrid");
+    if (grid) {
+      const feedInstitutions = () => grid.querySelectorAll(".institution-card").forEach(card => {
+        const name = card.querySelector("h4");
+        const text = card.querySelector("p");
+        if (!name || !text || card.dataset.x) return;
+        card.dataset.t = name.textContent;
+        card.dataset.x =
+          "<p class='lead'>" + name.textContent + ": " + text.textContent + "</p>" +
+          "<p>This entry is part of an introductory selection of maritime institutions, not a ranking or an accreditation list. Admission requirements, programme availability and recognition change, so check them on the institution's own website before applying.</p>";
+      });
+      feedInstitutions();
+      new MutationObserver(feedInstitutions).observe(grid, { childList: true });
+    }
+  }
+
+  /* --------------------------------------------------------
+     START
+  -------------------------------------------------------- */
+  function start() {
+    counter();
+    icons(document);
+    watchPictures();
+    background();
+    feedMarina();
+    flushPictures();
+
+    /* if the reveal observer never fires, show what is on screen */
+    setTimeout(() => {
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight * 1.2) el.classList.add("visible");
+      });
+    }, 2400);
+
+    /* the entrance can never stay on screen */
+    setTimeout(() => {
+      const pl = document.getElementById("pageLoader");
+      if (pl) pl.classList.add("loaded");
+    }, 2300);
+
+    /* icons that appear later (discipline cards, filtered grids) */
+    new MutationObserver(() => {
+      if (document.querySelector("i[data-lucide]")) icons(document);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+
+})();
+
+</script>
+</body>
+</html>

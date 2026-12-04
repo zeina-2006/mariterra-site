@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 22 | Marine Environment and Oceanography | MARITERRA</title>
+<link rel="stylesheet" href="marine-environment-oceanography.css">
+</head>
+<body>
+
+<!-- Page backdrop: moving coral reef (image drift + canvas fish, turtles, rays, jellyfish, bubbles). -->
+<div id="oceanBg" aria-hidden="true"><div class="reefImg"></div></div>
+<canvas id="reefCanvas" aria-hidden="true"></canvas>
+<div id="depthGauge" aria-hidden="true"><span id="depthMark">0 m</span></div>
+
+<!-- ===== INTRO BLOCK (swappable): replace everything between the markers, keep id="intro" ===== -->
+<div id="intro">
+  <svg id="introSvg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5f7a" stop-opacity=".55"/><stop offset="1" stop-color="#021019" stop-opacity=".9"/></linearGradient>
+      <clipPath id="underSea"><rect x="0" y="140" width="800" height="280"/></clipPath>
+      <clipPath id="aboveFrame"><rect x="0" y="24" width="800" height="396"/></clipPath>
+    </defs>
+    <g class="bp grid"><path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/></g>
+    <rect class="seaFill" x="0" y="140" width="800" height="280"/>
+    <!-- A-frame at the surface -->
+    <g class="bp draw d1"><path d="M360 34L400 6L440 34M372 34H428M400 6V34"/><path d="M330 140H470"/></g>
+    <!-- sea surface -->
+    <g class="bp surf"><path d="M0 140q25-9 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></g>
+    <g class="bp splash"><ellipse cx="400" cy="140" rx="60" ry="9"/><ellipse cx="400" cy="140" rx="60" ry="9"/></g>
+    <!-- the ROV, lowered on its tether -->
+    <g id="rov" clip-path="url(#aboveFrame)"><g transform="translate(400 50)">
+      <g class="bp draw d2"><path d="M0 -26V-600"/></g>
+      <g class="bp draw d2">
+        <rect x="-36" y="-14" width="72" height="30" rx="7"/>
+        <path d="M-28 -14V-24H28V-14"/>
+        <circle cx="-46" cy="0" r="9"/><circle cx="46" cy="0" r="9"/>
+        <path d="M-46 -9V9M-55 0H-37M46 -9V9M37 0H55"/>
+        <circle cx="0" cy="3" r="8"/><circle cx="0" cy="3" r="3"/>
+        <path d="M-40 24H40M-30 16V24M30 16V24"/>
+      </g>
+      <g class="bp draw d3"><path d="M34 12L58 26L72 18M72 18L80 12M72 18L80 24"/></g>
+      <g class="beams" clip-path="url(#underSea)"></g>
+      <g class="light bp"><circle cx="-22" cy="20" r="3"/><circle cx="22" cy="20" r="3"/></g>
+      <path class="beam" d="M-22 22L-70 110H20z"/><path class="beam" d="M22 22L-20 110H70z"/>
+      <g class="bub bp"><circle cx="-10" cy="-18" r="3"/><circle cx="8" cy="-22" r="2.4"/><circle cx="-2" cy="-26" r="3.4"/></g>
+    </g></g>
+    <!-- a passing fish -->
+    <g class="bp fishI"><path d="M640 300c16-14 36-14 52 0c-16 14-36 14-52 0zM692 300l14-10v20z"/></g>
+    <g class="bp fishI" style="animation-delay:4.4s"><path d="M600 360c12-10 28-10 40 0c-12 10-28 10-40 0zM640 360l10-8v16z"/></g>
+    <text x="30" y="132" fill="#7ff5ff" font-size="11" letter-spacing="3" opacity=".8">SURFACE</text>
+    <text x="30" y="404" fill="#7ff5ff" font-size="11" letter-spacing="3" opacity=".6">REMOTELY OPERATED VEHICLE</text>
+  </svg>
+  <div class="introText">
+    <div class="field">FIELD 22</div>
+    <h1>MARINE ENVIRONMENT AND OCEANOGRAPHY</h1>
+    <div class="sub">OCEANS. LIFE. CLIMATE. CONSERVATION.</div>
+  </div>
+  <div class="gaugeLoader" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="gb" cx="23" cy="23" r="20"/><circle class="gf" cx="23" cy="23" r="20"/></svg><span class="gaugeCap">DESCENDING</span></div>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
+<!-- ===== END INTRO BLOCK ===== -->
+
+<header class="top">
+  <nav id="cardNav"></nav>
+</header>
+
+<main id="app" hidden>
+  <section class="hero" id="heroBg">
+    <div class="heroIn">
+      <div class="badge">FIELD 22 / MARINE SCIENCE</div>
+      <h2 class="gsplit">Marine Environment &amp; Oceanography</h2>
+      <p>Ocean systems, marine ecosystems, pollution, conservation and environmental science: the world ocean, the seafloor, seawater, currents, waves and tides, El Niño, acidification, food webs, coral reefs and mangroves, fisheries, pollution, climate impacts, protected areas and ocean technology.</p>
+      <div class="prog"><div class="progBar"><div id="progFill"></div></div><span id="progText"></span></div>
+    </div>
+    <div class="heroPic"><img id="heroImg" alt="A healthy coral reef with a sea turtle, a manta ray and schools of fish"></div>
+  </section>
+  <div class="hazbar" aria-hidden="true"></div>
+
+  <div id="catalogue">
+    <h2 class="sec gsplit">The 14 units</h2>
+    <section id="units" class="units"></section>
+    <div class="hazbar" aria-hidden="true"></div>
+    <h2 class="sec gsplit">Deep dive</h2>
+    <p class="note" style="max-width:1100px;margin:0 auto 6px;padding:0 20px">More explanation for every unit, with diagrams drawn in code. It adds to the unit cards and does not repeat them.</p>
+    <section id="deepAll"></section>
+    <section class="exam">
+      <h2 class="sec gsplit">Final exam</h2>
+      <p class="note">20 questions on all 14 units. Pass mark 70% (14 of 20). Each question is corrected and explained after you submit.</p>
+      <button class="btn" id="startQuiz" type="button">Start the exam</button>
+      <div id="quizBox" hidden></div>
+    </section>
+  </div>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<div id="figurePanel" class="figurePanel" hidden></div>
+
+<button id="marinaBtn" class="marinaBtn" type="button" aria-label="Ask Marina"><span>Marina</span></button>
+<div id="marinaPanel" class="marinaPanel" hidden>
+  <div class="mHead"><strong>Marina</strong><span>Card 22 assistant</span><button type="button" id="marinaClose" aria-label="Close">×</button></div>
+  <div id="marinaLog" class="mLog"></div>
+  <form id="marinaForm" class="mForm"><input id="marinaInput" type="text" dir="auto" autocomplete="off" placeholder="Ask in any language"><button type="submit">Send</button></form>
+</div>
+
+<script src="marine-environment-oceanography.js"></script>
+<script src="marina.js" defer></script>
+</body>
+</html>

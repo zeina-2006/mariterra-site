@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <meta
+    name="description"
+    content="Explore Celestial Navigation through an advanced interactive maritime learning experience covering nautical astronomy, sextant observations, celestial calculations, sight reduction and position fixing."
+  >
+
+  <meta name="author" content="Engineer Zeinab Mohamed">
+
+  <title>Celestial Navigation | MARITERRA</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Page Styles -->
+  <link rel="stylesheet" href="celestial-navigation.css">
+
+  <!-- Page Script -->
+  <script src="celestial-navigation.js" defer></script>
+</head>
+
+<body class="cn-page">
+
+  <!-- =====================================
+       COSMIC BACKGROUND
+  ====================================== -->
+
+  <div class="cn-background" aria-hidden="true">
+
+    <div class="cn-background-grid"></div>
+
+    <div class="cn-star-field" id="cnStarField"></div>
+
+    <div class="cn-nebula cn-nebula-one"></div>
+    <div class="cn-nebula cn-nebula-two"></div>
+    <div class="cn-nebula cn-nebula-three"></div>
+
+    <div class="cn-orbit cn-orbit-one"></div>
+    <div class="cn-orbit cn-orbit-two"></div>
+
+    <div class="cn-light-beam"></div>
+
+  </div>
+
+
+  <!-- =====================================
+       PAGE LOADER
+  ====================================== -->
+
+  <div class="cn-loader" id="cnLoader">
+
+    <div class="cn-loader-content">
+
+      <div class="cn-loader-symbol">
+        <i data-lucide="orbit"></i>
+      </div>
+
+      <p class="cn-loader-brand">MARITERRA</p>
+
+      <h1>CELESTIAL NAVIGATION</h1>
+
+      <p class="cn-loader-subtitle">
+        Initializing Astronomical Navigation Systems
+      </p>
+
+      <div class="cn-loader-track">
+        <span></span>
+      </div>
+
+      <p class="cn-loader-status">
+        Mapping the celestial sphere...
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="cn-header">
+
+    <div class="cn-header-inner">
+
+      <a href="academics.html" class="cn-brand">
+
+        <span class="cn-brand-icon">
+          <i data-lucide="navigation"></i>
+        </span>
+
+        <span class="cn-brand-text">
+          <strong>MARITERRA</strong>
+          <small>MARITIME ACADEMY</small>
+        </span>
+
+      </a>
+
+
+      <nav class="cn-header-nav" id="cnHeaderNav">
+
+        <a href="index.html">
+          <i data-lucide="home"></i>
+          Home
+        </a>
+
+        <a href="academics.html">
+          <i data-lucide="graduation-cap"></i>
+          Academic Hub
+        </a>
+
+        <a href="maritime-navigation.html">
+          <i data-lucide="compass"></i>
+          Maritime Navigation
+        </a>
+
+        <a href="#cn-learning">
+          <i data-lucide="book-open"></i>
+          Learning
+        </a>
+
+      </nav>
+
+
+      <button
+        class="cn-menu-toggle"
+        id="cnMenuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================
+       MAIN APPLICATION
+  ====================================== -->
+
+  <main id="cn-app" class="cn-app">
+
+    <!-- Initial state before JavaScript renders -->
+
+    <section class="cn-initial-state">
+
+      <div class="cn-initial-icon">
+        <i data-lucide="orbit"></i>
+      </div>
+
+      <p>MARITERRA ASTRONOMICAL LEARNING SYSTEM</p>
+
+      <h1>Celestial Navigation</h1>
+
+      <span>
+        Preparing your interactive learning environment...
+      </span>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="cn-footer">
+
+    <div class="cn-footer-inner">
+
+      <div class="cn-footer-brand">
+
+        <span class="cn-footer-icon">
+          <i data-lucide="orbit"></i>
+        </span>
+
+        <div>
+          <strong>MARITERRA</strong>
+          <small>The Future of Maritime Knowledge</small>
+        </div>
+
+      </div>
+
+
+      <p class="cn-footer-description">
+        Advancing maritime knowledge through science,
+        technology and interactive education.
+      </p>
+
+
+      <div class="cn-footer-links">
+
+        <a href="academics.html">Academic Hub</a>
+        <a href="maritime-navigation.html">Maritime Navigation</a>
+        <a href="index.html">Main Platform</a>
+
+      </div>
+
+
+      <div class="cn-footer-bottom">
+
+        <span>
+          © <span id="cnCurrentYear">2026</span> MARITERRA
+        </span>
+
+        <span>
+          Founded by Engineer Zeinab Mohamed
+        </span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

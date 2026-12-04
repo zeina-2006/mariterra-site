@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA professional academic reference for hydrography, ocean surveying, bathymetry, sonar systems, positioning, data processing and hydrographic standards.">
+  <title>Hydrography & Ocean Surveying | MARITERRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="hydrography.css">
+  <script src="hydrography.js" defer></script>
+</head>
+
+<body class="hydro-page">
+  <div class="hydro-background" aria-hidden="true">
+    <div class="hydro-grid"></div>
+    <div class="hydro-orb hydro-orb-one"></div>
+    <div class="hydro-orb hydro-orb-two"></div>
+  </div>
+
+  <header class="hydro-header">
+    <a class="hydro-brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MARITERRA</span>
+      <span class="brand-divider"></span>
+      <span class="brand-section">HYDROGRAPHY</span>
+    </a>
+
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="academics.html#disciplines">Disciplines</a>
+    </nav>
+
+    <button class="mobile-menu-button" id="hydro-mobile-menu" type="button"
+      aria-label="Toggle learning navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="hydro-shell">
+    <section class="hydro-hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> MARITERRA ACADEMIC REFERENCE</div>
+        <h1>HYDROGRAPHY <span>&</span><br>OCEAN SURVEYING</h1>
+        <p class="hero-lead">
+          The science and engineering of measuring, describing and understanding
+          the physical characteristics of oceans, seas, coastal waters and seabeds.
+        </p>
+
+        <div class="hero-tags">
+          <span>Bathymetry</span>
+          <span>Acoustic Surveying</span>
+          <span>Geospatial Data</span>
+          <span>Survey Standards</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#learning-workspace" class="primary-action">Explore the Discipline <span>↗</span></a>
+          <a href="#hydro-references" class="secondary-action">Technical References</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="images/hydrographic-survey-vessel.png"
+            alt="Hydrographic survey vessel conducting an ocean survey"
+            onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')">
+          <div class="image-fallback-label">HYDROGRAPHIC SURVEY OPERATIONS</div>
+          <div class="image-scan-line"></div>
+        </div>
+        <div class="hero-coordinate coordinate-top">29°58′N · 32°33′E</div>
+        <div class="hero-coordinate coordinate-bottom">SURVEY SYSTEM / ACTIVE</div>
+        <div class="hero-orbit orbit-a"></div>
+        <div class="hero-orbit orbit-b"></div>
+      </div>
+    </section>
+
+    <section class="discipline-overview">
+      <div class="overview-heading">
+        <span class="section-kicker">DISCIPLINE OVERVIEW</span>
+        <h2>From the Ocean Floor to Reliable Geospatial Information</h2>
+        <p>
+          Hydrography combines ocean science, geodesy, acoustics, instrumentation,
+          data engineering and quality assurance. Its outputs support safe navigation,
+          coastal management, port development, dredging, offshore infrastructure
+          and marine environmental research.
+        </p>
+      </div>
+
+      <div class="overview-stats">
+        <article class="stat-card">
+          <span class="stat-icon">⌁</span>
+          <strong>12</strong>
+          <span>Technical Learning Modules</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">◎</span>
+          <strong>20</strong>
+          <span>Assessment Questions</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">∑</span>
+          <strong>6+</strong>
+          <span>Engineering Calculators</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">⌖</span>
+          <strong>IHO</strong>
+          <span>Standards-Based Learning</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="visual-showcase">
+      <article class="showcase-card">
+        <img src="images/multibeam-bathymetry.png"
+          alt="Multibeam bathymetric mapping of the seabed"
+          onerror="this.style.display='none'">
+        <div class="showcase-overlay">
+          <span>01 / DATA ACQUISITION</span>
+          <h3>Multibeam Bathymetry</h3>
+          <p>Seafloor depth measurement and swath coverage.</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <img src="images/underwater-survey-rov-auv.png"
+          alt="Underwater autonomous survey vehicle"
+          onerror="this.style.display='none'">
+        <div class="showcase-overlay">
+          <span>02 / AUTONOMOUS SYSTEMS</span>
+          <h3>ROV & AUV Surveying</h3>
+          <p>Underwater inspection, mapping and data collection.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="learning-layout" id="learning-workspace">
+      <aside class="hydro-sidebar" id="hydro-sidebar">
+        <div class="sidebar-top">
+          <div>
+            <span class="section-kicker">LEARNING SYSTEM</span>
+            <h2>Study Modules</h2>
+          </div>
+          <button class="sidebar-close" id="hydro-sidebar-close" type="button"
+            aria-label="Close navigation">×</button>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-label">
+            <span>YOUR PROGRESS</span>
+            <strong id="hydro-progress-number">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hydro-progress-fill"></div>
+          </div>
+          <div class="progress-detail">
+            <span><b id="hydro-completed-count">0</b> completed</span>
+            <span><b id="hydro-total-count">12</b> modules</span>
+          </div>
+        </div>
+
+        <label class="module-search">
+          <span>⌕</span>
+          <input type="search" id="hydro-module-search" placeholder="Search modules...">
+        </label>
+
+        <div class="module-list" id="hydro-module-list">
+          <button class="module-link active" data-module="0" type="button">
+            <span class="module-number">01</span><span>Survey Planning & Standards</span><i></i>
+          </button>
+          <button class="module-link" data-module="1" type="button">
+            <span class="module-number">02</span><span>Positioning & Reference Systems</span><i></i>
+          </button>
+          <button class="module-link" data-module="2" type="button">
+            <span class="module-number">03</span><span>Single-Beam Echo Sounding</span><i></i>
+          </button>
+          <button class="module-link" data-module="3" type="button">
+            <span class="module-number">04</span><span>Multibeam Echo Sounding</span><i></i>
+          </button>
+          <button class="module-link" data-module="4" type="button">
+            <span class="module-number">05</span><span>Side-Scan Sonar & Sub-bottom</span><i></i>
+          </button>
+          <button class="module-link" data-module="5" type="button">
+            <span class="module-number">06</span><span>Acoustic Principles & SVP</span><i></i>
+          </button>
+          <button class="module-link" data-module="6" type="button">
+            <span class="module-number">07</span><span>Tides & Vertical Datums</span><i></i>
+          </button>
+          <button class="module-link" data-module="7" type="button">
+            <span class="module-number">08</span><span>Motion Sensors & Corrections</span><i></i>
+          </button>
+          <button class="module-link" data-module="8" type="button">
+            <span class="module-number">09</span><span>Uncertainty & Data Quality</span><i></i>
+          </button>
+          <button class="module-link" data-module="9" type="button">
+            <span class="module-number">10</span><span>Processing & Seabed Classification</span><i></i>
+          </button>
+          <button class="module-link" data-module="10" type="button">
+            <span class="module-number">11</span><span>Applied Marine Survey Operations</span><i></i>
+          </button>
+          <button class="module-link" data-module="11" type="button">
+            <span class="module-number">12</span><span>Autonomous Surveying & Future Systems</span><i></i>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-status-dot"></span>
+          <span>ACADEMIC REFERENCE MODE</span>
+        </div>
+      </aside>
+
+      <section class="lesson-workspace">
+        <div class="workspace-toolbar">
+          <button class="toolbar-menu" id="hydro-sidebar-toggle" type="button"
+            aria-label="Open module navigation">☰ <span>Modules</span></button>
+          <div class="breadcrumb">ACADEMIC HUB <span>/</span> HYDROGRAPHY</div>
+          <div class="toolbar-tools">
+            <button id="hydro-bookmark" type="button" title="Bookmark this module">☆</button>
+            <button id="hydro-font-down" type="button" title="Decrease text size">A−</button>
+            <button id="hydro-font-up" type="button" title="Increase text size">A+</button>
+          </div>
+        </div>
+
+        <div class="lesson-heading">
+          <div>
+            <span class="section-kicker" id="hydro-module-index">MODULE 01 / 12</span>
+            <h2 id="hydro-module-title">Survey Planning & Standards</h2>
+            <p id="hydro-module-intro">The foundations of a defensible hydrographic survey.</p>
+          </div>
+          <span class="lesson-status" id="hydro-module-status">IN PROGRESS</span>
+        </div>
+
+        <div class="lesson-content" id="hydro-lesson-content">
+          <div class="lesson-loading">INITIALIZING HYDROGRAPHIC KNOWLEDGE SYSTEM...</div>
+        </div>
+
+        <div class="lesson-navigation">
+          <button id="hydro-previous" type="button" disabled>← Previous Module</button>
+          <button id="hydro-complete" type="button">Mark as Completed ✓</button>
+          <button id="hydro-next" type="button">Next Module →</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="calculation-center" id="hydro-calculators">
+      <div class="section-heading">
+        <span class="section-kicker">ENGINEERING TOOLKIT</span>
+        <h2>Hydrographic Calculation Center</h2>
+        <p>Explore core survey calculations. Results are educational estimates and must be checked against the survey specification and instrument configuration.</p>
+      </div>
+
+      <div class="calculator-grid">
+        <article class="calculator-card">
+          <div class="calculator-icon">↕</div>
+          <h3>Acoustic Depth</h3>
+          <p>Calculate depth from two-way acoustic travel time.</p>
+          <label>Sound velocity (m/s)<input id="calc-sv" type="number" value="1500" min="1" step="any"></label>
+          <label>Two-way travel time (s)<input id="calc-twt" type="number" value="0.08" min="0" step="any"></label>
+          <button type="button" id="calc-depth-button">Calculate Depth</button>
+          <output id="calc-depth-result">Result will appear here.</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">⌁</div>
+          <h3>Multibeam Swath</h3>
+          <p>Estimate flat-bottom swath width from depth and total sector angle.</p>
+          <label>Water depth (m)<input id="calc-swath-depth" type="number" value="40" min="0" step="any"></label>
+          <label>Total sector angle (degrees)<input id="calc-swath-angle" type="number" value="120" min="0.1" max="179" step="any"></label>
+          <button type="button" id="calc-swath-button">Calculate Swath</button>
+          <output id="calc-swath-result">Result will appear here.</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">Δ</div>
+          <h3>Depth Reduction</h3>
+          <p>Reduce observed depth to a selected chart datum using a signed water-level correction.</p>
+          <label>Observed depth (m)<input id="calc-observed-depth" type="number" value="18.4" step="any"></label>
+          <label>Water level above datum (m)<input id="calc-water-level" type="number" value="1.2" step="any"></label>
+          <button type="button" id="calc-reduction-button">Reduce Depth</button>
+          <output id="calc-reduction-result">Result will appear here.</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">σ</div>
+          <h3>Combined Uncertainty</h3>
+          <p>Combine independent standard uncertainty components using root-sum-square.</p>
+          <label>Position uncertainty (m)<input id="calc-unc-position" type="number" value="0.15" min="0" step="any"></label>
+          <label>Depth uncertainty (m)<input id="calc-unc-depth" type="number" value="0.20" min="0" step="any"></label>
+          <label>Other uncertainty (m)<input id="calc-unc-other" type="number" value="0.10" min="0" step="any"></label>
+          <button type="button" id="calc-unc-button">Combine Uncertainty</button>
+          <output id="calc-unc-result">Result will appear here.</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">⇢</div>
+          <h3>Survey Coverage</h3>
+          <p>Estimate the number of parallel lines for a rectangular survey area.</p>
+          <label>Survey width (m)<input id="calc-area-width" type="number" value="2000" min="0" step="any"></label>
+          <label>Effective line spacing (m)<input id="calc-line-spacing" type="number" value="80" min="0" step="any"></label>
+          <button type="button" id="calc-coverage-button">Estimate Lines</button>
+          <output id="calc-coverage-result">Result will appear here.</output>
+        </article>
+
+        <article class="calculator-card">
+          <div class="calculator-icon">⌖</div>
+          <h3>Position Offset</h3>
+          <p>Calculate horizontal offset from two-dimensional coordinate differences.</p>
+          <label>East difference (m)<input id="calc-east" type="number" value="0.8" step="any"></label>
+          <label>North difference (m)<input id="calc-north" type="number" value="0.6" step="any"></label>
+          <button type="button" id="calc-position-button">Calculate Offset</button>
+          <output id="calc-position-result">Result will appear here.</output>
+        </article>
+      </div>
+    </section>
+
+    <section class="simulation-section">
+      <div class="section-heading">
+        <span class="section-kicker">INTERACTIVE CONCEPT LAB</span>
+        <h2>Understand the Survey Geometry</h2>
+        <p>Use the controls to explore how acoustic geometry and survey coverage respond to changing parameters.</p>
+      </div>
+
+      <div class="simulation-grid">
+        <article class="simulation-card">
+          <div class="simulation-title">
+            <div><span class="section-kicker">SIMULATION 01</span><h3>Multibeam Swath Geometry</h3></div>
+            <span class="simulation-tag">BEAM FOOTPRINT</span>
+          </div>
+          <div class="simulation-visual" id="hydro-swath-visual">
+            <svg viewBox="0 0 700 300" role="img" aria-label="Conceptual multibeam swath diagram">
+              <defs>
+                <linearGradient id="swathFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity=".05"/>
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity=".55"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 82 Q350 72 700 82" stroke="#38bdf8" stroke-width="2" fill="none"/>
+              <path d="M0 235 Q350 225 700 235" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+              <path d="M350 70 L115 235 L585 235 Z" fill="url(#swathFill)" stroke="#a78bfa" stroke-width="2"/>
+              <path d="M350 70 L115 235 M350 70 L235 230 M350 70 L465 230 M350 70 L585 235" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <path d="M315 62 L385 62 L370 82 L330 82 Z" fill="#e9d5ff" stroke="#a855f7"/>
+              <text x="350" y="48" fill="#e9d5ff" text-anchor="middle" font-size="13">SURVEY VESSEL</text>
+              <text x="350" y="270" fill="#c4b5fd" text-anchor="middle" font-size="13">SEABED / SWATH FOOTPRINT</text>
+              <text x="25" y="105" fill="#7dd3fc" font-size="12">Water surface</text>
+            </svg>
+          </div>
+          <div class="simulation-controls">
+            <label>Depth <strong id="sim-depth-value">40 m</strong>
+              <input type="range" id="sim-depth" min="10" max="200" value="40">
+            </label>
+            <label>Total beam sector <strong id="sim-angle-value">120°</strong>
+              <input type="range" id="sim-angle" min="30" max="150" value="120">
+            </label>
+          </div>
+          <p class="simulation-result" id="sim-swath-result">Estimated idealized swath: —</p>
+          <p class="simulation-note">Conceptual geometry assumes a flat seabed and a symmetric sector. Actual usable coverage depends on beam limits, bottom slope, water-column conditions, overlap and system performance.</p>
+        </article>
+
+        <article class="simulation-card">
+          <div class="simulation-title">
+            <div><span class="section-kicker">SIMULATION 02</span><h3>Survey Line Coverage</h3></div>
+            <span class="simulation-tag">LINE PLANNING</span>
+          </div>
+          <div class="coverage-visual" id="hydro-coverage-visual" aria-label="Survey line coverage illustration">
+            <div class="coverage-sea-grid">
+              <div class="coverage-line"></div><div class="coverage-line"></div>
+              <div class="coverage-line"></div><div class="coverage-line"></div>
+              <div class="coverage-line"></div><div class="coverage-line"></div>
+              <div class="coverage-line"></div><div class="coverage-line"></div>
+            </div>
+            <div class="coverage-vessel">◆</div>
+          </div>
+          <div class="simulation-controls">
+            <label>Line spacing <strong id="sim-spacing-value">80 m</strong>
+              <input type="range" id="sim-spacing" min="20" max="160" value="80">
+            </label>
+            <label>Survey width <strong id="sim-width-value">1000 m</strong>
+              <input type="range" id="sim-width" min="200" max="3000" step="100" value="1000">
+            </label>
+          </div>
+          <p class="simulation-result" id="sim-lines-result">Estimated parallel lines: —</p>
+          <p class="simulation-note">Line count is a planning estimate. Final line spacing must be derived from required coverage, depth, beam geometry, terrain, overlap and the applicable survey order.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="assessment-section" id="hydro-assessment">
+      <div class="section-heading">
+        <span class="section-kicker">KNOWLEDGE VERIFICATION</span>
+        <h2>Professional Assessment</h2>
+        <p>Twenty questions covering survey planning, acoustics, positioning, corrections, uncertainty and data quality.</p>
+      </div>
+
+      <div class="assessment-card">
+        <div class="assessment-intro" id="hydro-quiz-intro">
+          <div class="assessment-symbol">∑</div>
+          <h3>Hydrography Competency Check</h3>
+          <p>Answer all 20 questions. Your result includes explanations and a review of incorrect answers.</p>
+          <div class="assessment-meta"><span>20 QUESTIONS</span><span>PASS MARK: 70%</span><span>EXPLANATIONS INCLUDED</span></div>
+          <button type="button" id="hydro-quiz-start">Start Assessment →</button>
+        </div>
+
+        <div class="quiz-interface" id="hydro-quiz-interface" hidden>
+          <div class="quiz-topline">
+            <span id="hydro-quiz-counter">QUESTION 1 / 20</span>
+            <span id="hydro-quiz-percent">5%</span>
+          </div>
+          <div class="quiz-progress"><div id="hydro-quiz-progress-fill"></div></div>
+          <h3 id="hydro-question-text"></h3>
+          <div class="quiz-options" id="hydro-quiz-options"></div>
+          <div class="quiz-feedback" id="hydro-quiz-feedback" hidden></div>
+          <div class="quiz-controls">
+            <button type="button" id="hydro-quiz-previous" disabled>← Previous</button>
+            <button type="button" id="hydro-quiz-next">Next Question →</button>
+            <button type="button" id="hydro-quiz-submit" hidden>Submit Assessment</button>
+          </div>
+        </div>
+
+        <div class="quiz-result" id="hydro-quiz-result" hidden>
+          <div class="result-symbol" id="hydro-result-symbol">◎</div>
+          <span class="section-kicker">ASSESSMENT RESULT</span>
+          <h3 id="hydro-result-title">Assessment Complete</h3>
+          <div class="result-score" id="hydro-result-score">0%</div>
+          <p id="hydro-result-description"></p>
+          <div class="result-breakdown" id="hydro-result-breakdown"></div>
+          <div class="review-list" id="hydro-review-list"></div>
+          <button type="button" id="hydro-quiz-restart">Retake Assessment ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reference-section" id="hydro-references">
+      <div class="section-heading">
+        <span class="section-kicker">TECHNICAL KNOWLEDGE BASE</span>
+        <h2>Standards & Professional References</h2>
+        <p>Use the current official editions and product specifications. Standards may be revised; always verify the edition applicable to a project.</p>
+      </div>
+
+      <div class="reference-grid">
+        <a class="reference-card" href="https://iho.int/en/standards-and-specifications" target="_blank" rel="noopener">
+          <span>IHO / STANDARDS</span><h3>International Hydrographic Organization</h3>
+          <p>Official standards, specifications and publications.</p><b>Open official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://iho.int/en/s-44-standard" target="_blank" rel="noopener">
+          <span>IHO S-44</span><h3>Standards for Hydrographic Surveys</h3>
+          <p>Survey orders, uncertainty and requirements for hydrographic survey data.</p><b>Open official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://iho.int/en/s-100-universal-hydrographic-data-model" target="_blank" rel="noopener">
+          <span>IHO S-100</span><h3>Universal Hydrographic Data Model</h3>
+          <p>Framework for modern hydrographic data products and services.</p><b>Open official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.noaa.gov/" target="_blank" rel="noopener">
+          <span>NOAA</span><h3>National Oceanic and Atmospheric Administration</h3>
+          <p>Hydrographic survey practices, bathymetry and marine data resources.</p><b>Open official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.gebco.net/" target="_blank" rel="noopener">
+          <span>GEBCO</span><h3>General Bathymetric Chart of the Oceans</h3>
+          <p>Global bathymetric data and ocean-floor mapping resources.</p><b>Open official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.ioc.unesco.org/" target="_blank" rel="noopener">
+          <span>IOC / UNESCO</span><h3>Intergovernmental Oceanographic Commission</h3>
+          <p>Ocean science, data exchange and marine observing frameworks.</p><b>Open official source ↗</b>
+        </a>
+      </div>
+
+      <div class="standards-note">
+        <strong>Important standards distinction:</strong>
+        S-44 addresses hydrographic survey standards. S-100 is the overarching hydrographic data model.
+        Product specifications such as S-101, S-102, S-104 and S-111 define particular data products;
+        they are not interchangeable with S-44 survey-order requirements.
+      </div>
+    </section>
+
+    <section class="disclaimer-section">
+      <span class="section-kicker">ACADEMIC USE & PROFESSIONAL RESPONSIBILITY</span>
+      <p>
+        MARITERRA provides educational and technical reference material. This content does not replace
+        project-specific survey specifications, competent hydrographic supervision, equipment manuals,
+        official standards, safety procedures or professional validation. Survey acceptance must be
+        determined against the applicable project requirements and current authoritative publications.
+      </p>
+    </section>
+  </main>
+
+  <footer class="hydro-footer">
+    <a href="index.html" class="footer-brand">MARITERRA</a>
+    <p>Maritime Knowledge & Technology</p>
+    <span>Academic reference prepared under the MARITERRA platform · Engineer Zeinab Mohamed</span>
+  </footer>
+
+  <button class="back-to-top" id="hydro-back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

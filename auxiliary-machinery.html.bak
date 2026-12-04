@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA Auxiliary Machinery — an interactive academic engineering reference covering marine pumps, compressors, boilers, heat exchangers, separators, steering gear and essential shipboard auxiliary systems.">
+  <title>Auxiliary Machinery | MARITERRA Engineering Visual Lab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="auxiliary-machinery.css">
+  <script src="auxiliary-machinery.js" defer></script>
+</head>
+
+<body class="auxiliary-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="cosmic-background" aria-hidden="true">
+    <div class="cosmic-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="star-field" id="star-field"></div>
+  </div>
+
+  <header class="am-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-mark">M</span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html" class="active">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <a class="header-back" href="academics.html">
+      <span aria-hidden="true">←</span> Academic Hub
+    </a>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="am-hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ENGINEERING DIVISION / DISCIPLINE 10</div>
+
+        <p class="hero-overline">MARITERRA ENGINEERING VISUAL LAB</p>
+
+        <h1>
+          AUXILIARY
+          <span>MACHINERY</span>
+        </h1>
+
+        <p class="hero-lead">
+          The Engineering Systems That Keep a Ship Alive.
+        </p>
+
+        <p class="hero-description">
+          Explore the machinery, fluid systems, thermal equipment and control
+          arrangements that support propulsion, safety, habitability and
+          continuous ship operation. Study their engineering principles,
+          operating limits, failure mechanisms and maintenance strategies.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-action" href="#learning-modules">Explore the Discipline <span>↘</span></a>
+          <a class="secondary-action" href="#engineering-visual-lab">Enter Visual Lab</a>
+        </div>
+
+        <div class="hero-facts">
+          <div><strong>01</strong><span>Engineering Principles</span></div>
+          <div><strong>02</strong><span>Shipboard Applications</span></div>
+          <div><strong>03</strong><span>Fault Analysis</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Animated marine auxiliary machinery illustration">
+        <div class="hero-orbit orbit-a"></div>
+        <div class="hero-orbit orbit-b"></div>
+        <div class="hero-orbit orbit-c"></div>
+
+        <div class="hero-machine-glow"></div>
+
+        <div class="hero-machine">
+          <div class="machine-top">
+            <span class="machine-light"></span>
+            <span class="machine-light"></span>
+            <span class="machine-light"></span>
+            <span class="machine-label">AUXILIARY SYSTEM / AM-10</span>
+          </div>
+
+          <div class="machine-body">
+            <div class="machine-pipe pipe-left"><i></i><i></i><i></i></div>
+            <div class="machine-pump">
+              <div class="pump-ring"></div>
+              <div class="pump-core"></div>
+              <div class="pump-impeller">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="machine-pipe pipe-right"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="machine-base"></div>
+        </div>
+
+        <div class="floating-data data-one">
+          <span>FLOW RATE</span><strong>Q →</strong>
+        </div>
+        <div class="floating-data data-two">
+          <span>PRESSURE</span><strong>P / ΔP</strong>
+        </div>
+        <div class="floating-data data-three">
+          <span>EFFICIENCY</span><strong>η</strong>
+        </div>
+
+        <div class="hero-caption">SYSTEMS IN MOTION / ENGINEERING IN DEPTH</div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINE INTRO -->
+    <section class="intro-section section-shell">
+      <div class="section-heading">
+        <span class="section-index">01 / DISCIPLINE OVERVIEW</span>
+        <h2>Beyond the Main Engine</h2>
+        <p>
+          A ship is not operated by its propulsion plant alone. Auxiliary
+          machinery provides the services required to generate, transfer,
+          condition and control energy and fluids throughout the vessel.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card">
+          <span class="overview-icon">⚙</span>
+          <h3>Mechanical Systems</h3>
+          <p>Pumps, compressors, separators, fans, deck machinery and rotating equipment.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">⌁</span>
+          <h3>Fluid & Piping Systems</h3>
+          <p>Sea water, fresh water, fuel, lubricating oil, bilge, ballast and service lines.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">♨</span>
+          <h3>Thermal Systems</h3>
+          <p>Boilers, heat exchangers, condensers, evaporators and cooling arrangements.</p>
+        </article>
+        <article class="overview-card">
+          <span class="overview-icon">⛭</span>
+          <h3>Control & Protection</h3>
+          <p>Instrumentation, alarms, interlocks, automatic controls and machinery safeguards.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISUAL LAB -->
+    <section class="visual-lab-section section-shell" id="engineering-visual-lab">
+      <div class="section-heading">
+        <span class="section-index">03 / ENGINEERING VISUAL LAB</span>
+        <h2>Inside the <span>Machinery</span></h2>
+        <p>
+          Explore the equipment visually. Select any machine image to open its
+          engineering explanation, identify its main components and understand
+          how it works in a shipboard installation.
+        </p>
+      </div>
+
+      <div class="visual-lab-banner">
+        <div class="lab-banner-copy">
+          <span class="lab-status"><i></i> INTERACTIVE EQUIPMENT EXPLORER</span>
+          <h3>Look Inside. Understand the System.</h3>
+          <p>
+            The visual references introduce the equipment. The interactive
+            descriptions explain the engineering behind it.
+          </p>
+        </div>
+        <div class="lab-banner-art" aria-hidden="true">
+          <div class="lab-blueprint-ring"></div>
+          <div class="lab-blueprint-gear gear-large">⚙</div>
+          <div class="lab-blueprint-gear gear-small">⚙</div>
+          <div class="lab-blueprint-cross">＋</div>
+        </div>
+      </div>
+
+      <div class="visual-grid" id="inside-machinery-grid">
+
+        <button class="visual-card" type="button" data-visual="centrifugal-pump" aria-label="Open centrifugal pump engineering explanation">
+          <span class="visual-card-image">
+            <img src="https://images.openai.com/static-rsc-4/IiWpEW_BUEiyvhtDH-YznoATSfk9oWwwpoypuoLGwIs_i-7AzfYwDGQdLM5ms_HDzIBASsleQvfq5Ofq8ZmNoYe_UD706Mxx546XlCdAqZ7BgcxQfiuJXyzN7eZ9-zDVXmulOC6P_FGHtzCK3PVKBN4uF46UiGomW-rEs3C9Ae4?purpose=inline"
+                 alt="Mechanical industrial machinery visual reference"
+                 loading="lazy">
+            <span class="image-overlay"></span>
+            <span class="image-number">01</span>
+            <span class="image-open">＋ EXPLORE MACHINE</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>FLUID MACHINERY</small>
+            <strong>Centrifugal Pump</strong>
+            <span>Impeller · Casing · Suction · Discharge</span>
+          </span>
+        </button>
+
+        <button class="visual-card" type="button" data-visual="engine-room" aria-label="Open engine room systems explanation">
+          <span class="visual-card-image">
+            <img src="https://images.openai.com/static-rsc-4/2AYGeoRHoCuqkI2JgW_opudS2fxDxs3N3ag1u4XrxIX1C1VJZsMfEZ6B5RVD8Cu7xHxVMT5JisOcRodMC6UAAvxW6P2m4HJ5ReLArnsY7rzwdPjKR_06ElPxtpljlJZxx6esJEC0Yyw7G752rwngwbBi3SPe_9vq0oP_72mnl-w?purpose=inline"
+                 alt="Illuminated industrial engine room visual reference"
+                 loading="lazy">
+            <span class="image-overlay"></span>
+            <span class="image-number">02</span>
+            <span class="image-open">＋ EXPLORE SYSTEM</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>SHIPBOARD INSTALLATION</small>
+            <strong>Engine Room Systems</strong>
+            <span>Machinery layout · Piping · Access · Safety</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="compressor" aria-label="Open air compressor engineering explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">AIR COMPRESSION UNIT / AC-02</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of a marine air compressor">
+              <defs>
+                <linearGradient id="compressorMetal" x1="0" x2="1">
+                  <stop offset="0" stop-color="#342052"/>
+                  <stop offset=".5" stop-color="#9b72d7"/>
+                  <stop offset="1" stop-color="#342052"/>
+                </linearGradient>
+                <filter id="compressorGlow">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path d="M60 250 H455" stroke="#9b6bff" stroke-width="3" opacity=".55"/>
+              <rect x="115" y="106" width="190" height="112" rx="18" fill="#111027" stroke="#b48aff" stroke-width="3"/>
+              <rect x="143" y="82" width="125" height="24" rx="7" fill="url(#compressorMetal)" stroke="#e0c4ff"/>
+              <circle cx="210" cy="161" r="43" fill="#1b1530" stroke="#d4b4ff" stroke-width="4"/>
+              <circle cx="210" cy="161" r="12" fill="#e8d8ff" filter="url(#compressorGlow)"/>
+              <g class="svg-rotor">
+                <path d="M210 118 V148 M210 174 V204 M167 161 H197 M223 161 H253 M180 131 L201 152 M219 170 L240 191 M240 131 L219 152 M201 170 L180 191" stroke="#c6a0ff" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <rect x="324" y="126" width="82" height="94" rx="35" fill="#101a30" stroke="#66d9ff" stroke-width="3"/>
+              <path d="M305 150 H324 M305 183 H324" stroke="#66d9ff" stroke-width="8"/>
+              <path d="M365 126 V72 H435" fill="none" stroke="#66d9ff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M365 220 V253 H435" fill="none" stroke="#b58aff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M70 155 H115" stroke="#66d9ff" stroke-width="8"/>
+              <circle cx="75" cy="155" r="10" fill="#66d9ff"/>
+              <g fill="#d9c5ff" font-size="12" font-family="Inter">
+                <text x="122" y="70">CYLINDER</text>
+                <text x="331" y="111">RECEIVER</text>
+                <text x="55" y="137">INLET</text>
+                <text x="408" y="61">OUTLET</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">03</span>
+            <span class="image-open">＋ EXPLORE MACHINE</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>COMPRESSED AIR</small>
+            <strong>Starting Air Compressor</strong>
+            <span>Cylinder · Piston · Valves · Receiver</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="separator" aria-label="Open oil separator engineering explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">CENTRIFUGAL SEPARATOR / OS-01</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of a centrifugal oil separator">
+              <defs>
+                <linearGradient id="sepMetal" x1="0" x2="1">
+                  <stop offset="0" stop-color="#33204f"/>
+                  <stop offset=".5" stop-color="#a47ce1"/>
+                  <stop offset="1" stop-color="#33204f"/>
+                </linearGradient>
+              </defs>
+              <path d="M80 250 H440" stroke="#9d74ef" stroke-width="3" opacity=".6"/>
+              <path d="M190 68 Q260 35 330 68 L314 219 Q260 248 206 219 Z" fill="url(#sepMetal)" stroke="#e0c5ff" stroke-width="3"/>
+              <path d="M208 91 Q260 65 312 91 L300 201 Q260 224 220 201 Z" fill="#111027" stroke="#caa8ff" stroke-width="2"/>
+              <g class="svg-separator-stack">
+                <path d="M218 116 Q260 100 302 116 M216 130 Q260 114 304 130 M214 144 Q260 128 306 144 M213 158 Q260 142 307 158 M215 172 Q260 156 305 172" fill="none" stroke="#70dfff" stroke-width="5"/>
+              </g>
+              <path d="M260 42 V95 M260 202 V250" stroke="#f2c66d" stroke-width="7"/>
+              <path d="M180 119 H115 V88 M340 119 H405 V88" fill="none" stroke="#70dfff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M200 208 H135 V240 M320 208 H385 V240" fill="none" stroke="#d4a5ff" stroke-width="7"/>
+              <g fill="#e5d5ff" font-size="12" font-family="Inter">
+                <text x="175" y="32">BOWL</text>
+                <text x="28" y="75">FEED</text>
+                <text x="395" y="75">OUTLET</text>
+                <text x="20" y="266">SLUDGE</text>
+                <text x="390" y="266">WATER</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">04</span>
+            <span class="image-open">＋ EXPLORE MACHINE</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>OIL TREATMENT</small>
+            <strong>Oil Purifier / Separator</strong>
+            <span>Rotating bowl · Disc stack · Interfaces</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="heat-exchanger" aria-label="Open heat exchanger engineering explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">PLATE HEAT EXCHANGER / HX-04</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of a plate heat exchanger">
+              <rect x="130" y="64" width="260" height="190" rx="12" fill="#15102a" stroke="#c5a0ff" stroke-width="4"/>
+              <rect x="150" y="78" width="220" height="162" rx="5" fill="#0b1022" stroke="#8e71d6" stroke-width="2"/>
+              <g stroke="#b995ff" stroke-width="4" fill="none">
+                <path d="M180 88 L205 230 L230 88 L255 230 L280 88 L305 230 L330 88 L350 230"/>
+              </g>
+              <path d="M75 111 H130 M75 200 H130" stroke="#65d9ff" stroke-width="9"/>
+              <path d="M390 111 H445 M390 200 H445" stroke="#f0b95e" stroke-width="9"/>
+              <g class="svg-flow-dots">
+                <circle cx="92" cy="111" r="6" fill="#65d9ff"/>
+                <circle cx="92" cy="200" r="6" fill="#65d9ff"/>
+                <circle cx="420" cy="111" r="6" fill="#f0b95e"/>
+                <circle cx="420" cy="200" r="6" fill="#f0b95e"/>
+              </g>
+              <g fill="#e5d5ff" font-size="12" font-family="Inter">
+                <text x="25" y="94">COLD IN</text>
+                <text x="25" y="226">COLD OUT</text>
+                <text x="405" y="94">HOT IN</text>
+                <text x="405" y="226">HOT OUT</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">05</span>
+            <span class="image-open">＋ EXPLORE MACHINE</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>THERMAL SYSTEMS</small>
+            <strong>Heat Exchanger</strong>
+            <span>Heat transfer · Flow channels · Fouling</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="boiler" aria-label="Open marine boiler engineering explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">MARINE BOILER / THERMAL UNIT</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of a marine boiler">
+              <defs>
+                <linearGradient id="boilerShell" x1="0" x2="1">
+                  <stop offset="0" stop-color="#39204e"/>
+                  <stop offset=".5" stop-color="#9b70ca"/>
+                  <stop offset="1" stop-color="#39204e"/>
+                </linearGradient>
+              </defs>
+              <rect x="120" y="70" width="280" height="175" rx="72" fill="url(#boilerShell)" stroke="#e4c6ff" stroke-width="4"/>
+              <rect x="148" y="94" width="225" height="128" rx="54" fill="#101022" stroke="#bb9aef" stroke-width="3"/>
+              <path d="M165 188 Q190 144 215 188 T265 188 T315 188 T360 188" stroke="#ffbb63" stroke-width="9" fill="none" class="boiler-flame"/>
+              <path d="M190 120 V176 M220 112 V176 M250 108 V176 M280 108 V176 M310 112 V176 M340 120 V176" stroke="#71dfff" stroke-width="5"/>
+              <path d="M260 70 V35 H360" fill="none" stroke="#b995ff" stroke-width="8"/>
+              <path d="M120 145 H75" stroke="#f0b95e" stroke-width="8"/>
+              <path d="M400 145 H445" stroke="#71dfff" stroke-width="8"/>
+              <g fill="#e5d5ff" font-size="12" font-family="Inter">
+                <text x="260" y="25">STEAM OUT</text>
+                <text x="22" y="132">BURNER</text>
+                <text x="425" y="132">FEED</text>
+                <text x="220" y="275">BOILER SHELL</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">06</span>
+            <span class="image-open">＋ EXPLORE MACHINE</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>STEAM GENERATION</small>
+            <strong>Marine Boiler</strong>
+            <span>Furnace · Heating surfaces · Steam drum</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="steering-gear" aria-label="Open steering gear engineering explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">ELECTRO-HYDRAULIC STEERING GEAR</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of electro hydraulic steering gear">
+              <rect x="105" y="93" width="310" height="140" rx="18" fill="#14102a" stroke="#c3a0ff" stroke-width="4"/>
+              <rect x="135" y="120" width="90" height="85" rx="10" fill="#2b1c48" stroke="#d7b9ff" stroke-width="3"/>
+              <rect x="295" y="120" width="90" height="85" rx="10" fill="#2b1c48" stroke="#d7b9ff" stroke-width="3"/>
+              <path d="M225 162 H295" stroke="#f0bb62" stroke-width="12"/>
+              <path d="M260 162 V60" stroke="#75dfff" stroke-width="8"/>
+              <path d="M235 60 H285" stroke="#75dfff" stroke-width="8"/>
+              <path d="M180 120 V72 H110 M340 120 V72 H410" fill="none" stroke="#b995ff" stroke-width="7"/>
+              <path d="M180 205 V255 H110 M340 205 V255 H410" fill="none" stroke="#70dfff" stroke-width="7"/>
+              <circle cx="180" cy="162" r="17" fill="#a77ce7" stroke="#ead9ff" stroke-width="3"/>
+              <circle cx="340" cy="162" r="17" fill="#a77ce7" stroke="#ead9ff" stroke-width="3"/>
+              <g fill="#e5d5ff" font-size="12" font-family="Inter">
+                <text x="115" y="47">HYDRAULIC LINE</text>
+                <text x="310" y="47">CONTROL LINE</text>
+                <text x="190" y="285">RAMS / ACTUATORS</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">07</span>
+            <span class="image-open">＋ EXPLORE SYSTEM</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>SHIP CONTROL</small>
+            <strong>Steering Gear</strong>
+            <span>Hydraulic pumps · Rams · Rudder stock</span>
+          </span>
+        </button>
+
+        <button class="visual-card visual-card-illustration" type="button" data-visual="bilge-ballast" aria-label="Open bilge and ballast system explanation">
+          <span class="visual-card-image illustration-image">
+            <span class="illustration-label">BILGE & BALLAST DISTRIBUTION</span>
+            <svg viewBox="0 0 520 310" role="img" aria-label="Technical illustration of ship bilge and ballast piping">
+              <path d="M80 95 H440 L400 235 H120 Z" fill="#16132c" stroke="#c29bff" stroke-width="4"/>
+              <path d="M110 180 H410" stroke="#70dfff" stroke-width="9" stroke-dasharray="15 8"/>
+              <path d="M160 95 V180 M260 95 V180 M360 95 V180" stroke="#bd9bff" stroke-width="8"/>
+              <path d="M260 180 V245 H420" fill="none" stroke="#f1b85d" stroke-width="8"/>
+              <path d="M160 180 V245 H80" fill="none" stroke="#70dfff" stroke-width="8"/>
+              <circle cx="260" cy="180" r="13" fill="#f1b85d"/>
+              <circle cx="160" cy="180" r="13" fill="#70dfff"/>
+              <g fill="#e5d5ff" font-size="12" font-family="Inter">
+                <text x="70" y="75">BALLAST TANKS</text>
+                <text x="350" y="270">BALLAST LINE</text>
+                <text x="30" y="270">BILGE LINE</text>
+              </g>
+            </svg>
+            <span class="image-overlay"></span>
+            <span class="image-number">08</span>
+            <span class="image-open">＋ EXPLORE SYSTEM</span>
+          </span>
+          <span class="visual-card-copy">
+            <small>SHIP SERVICES</small>
+            <strong>Bilge & Ballast Systems</strong>
+            <span>Drainage · Transfer · Tank management</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="visual-lab-note">
+        Engineering note: schematic illustrations are conceptual learning aids,
+        not construction drawings. Actual equipment arrangements differ by
+        manufacturer, vessel design and applicable regulations.
+      </p>
+    </section>
+
+    <!-- LEARNING MODULES -->
+    <section class="modules-section section-shell" id="learning-modules">
+      <div class="section-heading">
+        <span class="section-index">04 / ACADEMIC KNOWLEDGE BASE</span>
+        <h2>Engineering <span>Learning Modules</span></h2>
+        <p>
+          Follow the engineering logic from fundamental principles to equipment
+          selection, system integration, operation and fault diagnosis.
+        </p>
+      </div>
+
+      <div class="learning-layout">
+        <aside class="module-sidebar">
+          <div class="sidebar-heading">DISCIPLINE CONTENT</div>
+          <div id="module-navigation" class="module-navigation"></div>
+          <div class="sidebar-progress">
+            <div class="progress-label"><span>Study progress</span><strong id="progress-percent">0%</strong></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <small id="progress-count">0 modules completed</small>
+          </div>
+        </aside>
+
+        <div class="module-content">
+          <div class="module-content-top">
+            <span id="module-number">MODULE 01</span>
+            <span class="module-tag">ACADEMIC REFERENCE</span>
+          </div>
+          <div id="module-display" aria-live="polite">
+            <div class="module-placeholder">
+              <span>⚙</span>
+              <h3>Select a module to begin</h3>
+              <p>Choose a topic from the discipline navigation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING CALCULATOR -->
+    <section class="calculator-section section-shell" id="engineering-calculator">
+      <div class="section-heading">
+        <span class="section-index">05 / ENGINEERING APPLICATION</span>
+        <h2>Auxiliary Systems <span>Calculator</span></h2>
+        <p>Apply the basic hydraulic power relationship to a pump duty point.</p>
+      </div>
+
+      <div class="calculator-panel">
+        <div class="calculator-explanation">
+          <span class="calculator-symbol">Pₕ</span>
+          <h3>Hydraulic Power</h3>
+          <p>The rate at which useful energy is transferred to a flowing liquid.</p>
+          <div class="equation">P<sub>h</sub> = ρ × g × Q × H</div>
+          <small>Result in watts when SI units are used.</small>
+        </div>
+
+        <div class="calculator-inputs">
+          <label>Fluid density ρ <span>(kg/m³)</span>
+            <input id="calc-density" type="number" min="1" step="1" value="1025">
+          </label>
+          <label>Flow rate Q <span>(m³/s)</span>
+            <input id="calc-flow" type="number" min="0" step="0.001" value="0.025">
+          </label>
+          <label>Total head H <span>(m)</span>
+            <input id="calc-head" type="number" min="0" step="0.1" value="35">
+          </label>
+          <label>Pump efficiency η <span>(%)</span>
+            <input id="calc-efficiency" type="number" min="1" max="100" step="1" value="75">
+          </label>
+          <button type="button" class="calculate-button" id="calculate-pump">Calculate Pump Power ↗</button>
+          <div class="calculator-result" id="calculator-result" aria-live="polite">
+            <span>HYDRAULIC POWER</span>
+            <strong>— kW</strong>
+            <small>Enter valid operating values to calculate.</small>
+          </div>
+        </div>
+      </div>
+      <p class="calculator-caution">
+        This simplified calculation excludes motor and transmission losses.
+        Actual motor sizing must consider service factors, starting conditions,
+        operating range and manufacturer data.
+      </p>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="case-section section-shell">
+      <div class="section-heading">
+        <span class="section-index">06 / OPERATIONAL ENGINEERING</span>
+        <h2>Engine Room <span>Case Study</span></h2>
+        <p>Connect theory to a realistic machinery-room troubleshooting scenario.</p>
+      </div>
+
+      <article class="case-card">
+        <div class="case-marker">CASE AM-01 / PUMP PERFORMANCE</div>
+        <h3>Cooling Water Pump: Low Discharge Pressure</h3>
+        <p>
+          During normal sea passage, the engine-room watchkeeper observes a
+          reduction in cooling-water pump discharge pressure accompanied by
+          unstable flow. The cooling system temperature begins to rise.
+        </p>
+        <div class="case-columns">
+          <div>
+            <h4>Possible causes</h4>
+            <ul>
+              <li>Restricted suction strainer or partially closed suction valve.</li>
+              <li>Air ingress or inadequate pump priming.</li>
+              <li>Impeller wear, blockage or damage.</li>
+              <li>Excessive system resistance or valve misalignment.</li>
+              <li>Cavitation caused by insufficient available NPSH.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Engineering investigation</h4>
+            <ul>
+              <li>Compare suction and discharge pressure readings.</li>
+              <li>Check sea-water inlet conditions and strainer differential pressure.</li>
+              <li>Inspect for abnormal noise, vibration and leakage.</li>
+              <li>Verify valve positions and the actual system flow path.</li>
+              <li>Follow the vessel's approved operating and isolation procedures.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="case-conclusion">
+          <strong>Engineering lesson</strong>
+          A low discharge pressure is a symptom, not a diagnosis. Correct
+          troubleshooting requires evidence from the complete pump-system
+          operating condition.
+        </div>
+      </article>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section section-shell" id="knowledge-check">
+      <div class="section-heading">
+        <span class="section-index">07 / KNOWLEDGE ASSESSMENT</span>
+        <h2>Engineering <span>Knowledge Check</span></h2>
+        <p>Test your understanding with 20 questions, explanations and answer review.</p>
+      </div>
+
+      <div class="quiz-panel">
+        <div class="quiz-topline">
+          <span id="quiz-counter">QUESTION 01 / 20</span>
+          <span id="quiz-score-live">SCORE: 0</span>
+        </div>
+        <div class="quiz-progress-track"><span id="quiz-progress"></span></div>
+        <div id="quiz-question-area">
+          <h3 id="quiz-question">Loading assessment...</h3>
+          <div id="quiz-options" class="quiz-options"></div>
+        </div>
+        <div class="quiz-controls">
+          <button type="button" class="quiz-secondary" id="quiz-prev" disabled>← Previous</button>
+          <button type="button" class="quiz-primary" id="quiz-next">Next Question →</button>
+          <button type="button" class="quiz-primary" id="amx-submit" hidden>Submit Assessment</button>
+          <button type="button" class="quiz-secondary" id="amx-restart" hidden>Restart Assessment ↻</button>
+        </div>
+        <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+        <div id="quiz-review" class="quiz-review"></div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section section-shell" id="references">
+      <div class="section-heading">
+        <span class="section-index">08 / TECHNICAL REFERENCES</span>
+        <h2>Further <span>Engineering Study</span></h2>
+        <p>Use recognized technical references and manufacturer documentation alongside this learning resource.</p>
+      </div>
+
+      <div class="references-grid">
+        <a class="reference-card" href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+          <span>01 / REGULATORY</span><strong>International Maritime Organization</strong>
+          <small>International maritime conventions, safety and environmental frameworks.</small>
+          <b>Visit official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.wartsila.com/encyclopedia" target="_blank" rel="noopener noreferrer">
+          <span>02 / MARINE ENGINEERING</span><strong>Wärtsilä Encyclopedia</strong>
+          <small>Marine machinery, propulsion and ship technology terminology.</small>
+          <b>Visit technical reference ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer">
+          <span>03 / CLASSIFICATION</span><strong>DNV</strong>
+          <small>Classification, technical standards, safety and maritime assurance.</small>
+          <b>Visit official source ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.alfalaval.com/" target="_blank" rel="noopener noreferrer">
+          <span>04 / EQUIPMENT</span><strong>Alfa Laval</strong>
+          <small>Separation, heat transfer and fluid-handling equipment information.</small>
+          <b>Visit manufacturer ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.sulzer.com/" target="_blank" rel="noopener noreferrer">
+          <span>05 / PUMP TECHNOLOGY</span><strong>Sulzer</strong>
+          <small>Pump engineering, hydraulic performance and rotating equipment.</small>
+          <b>Visit manufacturer ↗</b>
+        </a>
+        <a class="reference-card" href="https://www.atlascopco.com/" target="_blank" rel="noopener noreferrer">
+          <span>06 / COMPRESSED AIR</span><strong>Atlas Copco</strong>
+          <small>Compressor principles, compressed-air systems and maintenance concepts.</small>
+          <b>Visit manufacturer ↗</b>
+        </a>
+      </div>
+
+      <p class="reference-disclaimer">
+        MARITERRA is an independent educational knowledge platform. This page
+        does not replace approved shipboard manuals, maker instructions,
+        classification requirements, statutory rules or the vessel's Safety
+        Management System. Always follow authorized procedures when operating
+        or maintaining machinery.
+      </p>
+    </section>
+  </main>
+
+  <footer class="am-footer">
+    <a class="footer-brand" href="index.html">MARITERRA</a>
+    <p>Engineering knowledge for a smarter maritime future.</p>
+    <span>Founded by Engineer Zeinab Mohamed</span>
+    <small>© <span id="current-year">2026</span> MARITERRA. All rights reserved.</small>
+  </footer>
+
+  <!-- IMAGE / EQUIPMENT EXPLANATION MODAL -->
+  <div class="visual-modal" id="visual-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close explanation">×</button>
+      <div class="modal-visual">
+        <div class="modal-visual-glow"></div>
+        <div id="modal-visual-content"></div>
+      </div>
+      <div class="modal-information">
+        <span class="modal-kicker" id="modal-kicker">ENGINEERING EQUIPMENT / AM-00</span>
+        <h2 id="modal-title">Equipment title</h2>
+        <p id="modal-intro"></p>
+        <div class="modal-detail-grid" id="modal-details"></div>
+        <div class="modal-engineering-note" id="modal-note"></div>
+      </div>
+    </section>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

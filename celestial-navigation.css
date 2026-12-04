@@ -1,0 +1,2650 @@
+
+/* =========================================================
+   MARITERRA — CELESTIAL NAVIGATION
+   File: celestial-navigation.css
+   Visual Identity: Cosmic Maritime Academy
+   ========================================================= */
+
+/* =========================================================
+   01. DESIGN SYSTEM
+========================================================= */
+
+:root {
+  --cn-bg: #070816;
+  --cn-bg-deep: #040510;
+  --cn-bg-soft: #0c0d20;
+
+  --cn-surface: rgba(17, 15, 39, 0.82);
+  --cn-surface-light: rgba(30, 23, 59, 0.72);
+
+  --cn-purple: #9333ea;
+  --cn-purple-light: #c4b5fd;
+  --cn-purple-bright: #a855f7;
+  --cn-purple-dark: #581c87;
+
+  --cn-blue: #2563eb;
+  --cn-cyan: #38bdf8;
+
+  --cn-white: #f8f7ff;
+  --cn-text: #e4e0f4;
+  --cn-muted: #a6a0bd;
+
+  --cn-border: rgba(167, 139, 250, 0.18);
+  --cn-border-bright: rgba(167, 139, 250, 0.42);
+
+  --cn-glow:
+    0 0 15px rgba(147, 51, 234, 0.25),
+    0 0 35px rgba(147, 51, 234, 0.12);
+
+  --cn-glow-strong:
+    0 0 15px rgba(168, 85, 247, 0.55),
+    0 0 40px rgba(147, 51, 234, 0.28);
+
+  --cn-radius-sm: 10px;
+  --cn-radius-md: 17px;
+  --cn-radius-lg: 25px;
+  --cn-radius-xl: 34px;
+
+  --cn-content-width: 1240px;
+
+  --cn-transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   02. RESET & GLOBAL
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body.cn-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(88, 28, 135, 0.17),
+      transparent 45%
+    ),
+    var(--cn-bg);
+
+  color: var(--cn-text);
+
+  font-family: "Inter", sans-serif;
+  line-height: 1.7;
+}
+
+body.cn-page::selection {
+  color: white;
+  background: var(--cn-purple);
+}
+
+.cn-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cn-page button,
+.cn-page input,
+.cn-page select,
+.cn-page textarea {
+  font: inherit;
+}
+
+.cn-page button {
+  color: inherit;
+}
+
+.cn-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.cn-page button:focus-visible,
+.cn-page a:focus-visible,
+.cn-page input:focus-visible,
+.cn-page select:focus-visible,
+.cn-page textarea:focus-visible {
+  outline: 2px solid var(--cn-purple-light);
+  outline-offset: 4px;
+}
+
+.cn-page h1,
+.cn-page h2,
+.cn-page h3,
+.cn-page h4 {
+  color: var(--cn-white);
+  line-height: 1.3;
+}
+
+.cn-page h1,
+.cn-page h2 {
+  font-family: "Orbitron", sans-serif;
+}
+
+.cn-page p {
+  color: var(--cn-muted);
+}
+
+.cn-page [hidden] {
+  display: none !important;
+}
+
+
+/* =========================================================
+   03. COSMIC BACKGROUND
+========================================================= */
+
+.cn-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(88, 28, 135, 0.15),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 60%,
+      rgba(37, 99, 235, 0.09),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #070816,
+      #090719 48%,
+      #050611
+    );
+}
+
+.cn-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.18;
+
+  background-image:
+    linear-gradient(
+      rgba(167, 139, 250, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0.08) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 90%
+    );
+}
+
+.cn-background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(196, 181, 253, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196, 181, 253, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+
+  animation: cn-grid-drift 35s linear infinite;
+}
+
+@keyframes cn-grid-drift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(45px);
+  }
+}
+
+
+/* =========================================================
+   04. STAR FIELD
+========================================================= */
+
+.cn-star-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cn-star,
+.cn-star-field span {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  box-shadow:
+    0 0 5px #fff,
+    0 0 12px var(--cn-purple-light);
+
+  animation: cn-twinkle 3s ease-in-out infinite alternate;
+}
+
+.cn-star:nth-child(3n) {
+  width: 3px;
+  height: 3px;
+  background: var(--cn-purple-light);
+}
+
+.cn-star:nth-child(4n) {
+  animation-duration: 4.5s;
+}
+
+@keyframes cn-twinkle {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+
+/* =========================================================
+   05. NEBULA EFFECTS
+========================================================= */
+
+.cn-nebula {
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+  opacity: 0.17;
+
+  animation: cn-nebula-float 18s ease-in-out infinite alternate;
+}
+
+.cn-nebula-one {
+  top: -180px;
+  left: -150px;
+
+  background: #9333ea;
+}
+
+.cn-nebula-two {
+  top: 35%;
+  right: -250px;
+
+  background: #2563eb;
+
+  animation-delay: -5s;
+}
+
+.cn-nebula-three {
+  bottom: -260px;
+  left: 30%;
+
+  background: #7e22ce;
+
+  animation-delay: -9s;
+}
+
+@keyframes cn-nebula-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(60px, -40px, 0) scale(1.18);
+  }
+}
+
+
+/* =========================================================
+   06. ORBIT EFFECTS
+========================================================= */
+
+.cn-orbit {
+  position: absolute;
+
+  width: 440px;
+  height: 170px;
+
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  border-radius: 50%;
+
+  transform: rotate(-28deg);
+
+  box-shadow:
+    0 0 15px rgba(147, 51, 234, 0.08),
+    inset 0 0 15px rgba(147, 51, 234, 0.06);
+}
+
+.cn-orbit-one {
+  top: 18%;
+  left: -170px;
+
+  animation: cn-orbit-pulse 8s ease-in-out infinite alternate;
+}
+
+.cn-orbit-two {
+  right: -200px;
+  bottom: 15%;
+
+  width: 520px;
+  height: 200px;
+
+  transform: rotate(35deg);
+
+  animation: cn-orbit-pulse 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cn-orbit-pulse {
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.7;
+  }
+}
+
+.cn-light-beam {
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 60%;
+  height: 100%;
+
+  opacity: 0.12;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(196, 181, 253, 0.1),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  animation: cn-light-sweep 14s linear infinite;
+}
+
+@keyframes cn-light-sweep {
+  to {
+    left: 150%;
+  }
+}
+
+
+/* =========================================================
+   07. PAGE LOADER
+========================================================= */
+
+.cn-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  background: #050510;
+
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s ease;
+}
+
+.cn-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cn-loader-content {
+  width: min(90%, 480px);
+  text-align: center;
+}
+
+.cn-loader-symbol {
+  width: 90px;
+  height: 90px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 25px;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: 50%;
+
+  box-shadow: var(--cn-glow-strong);
+
+  animation: cn-loader-orbit 5s linear infinite;
+}
+
+.cn-loader-symbol svg {
+  width: 42px;
+  height: 42px;
+}
+
+@keyframes cn-loader-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cn-loader-brand {
+  margin-bottom: 12px;
+
+  color: var(--cn-purple-light) !important;
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.cn-loader h1 {
+  font-size: clamp(18px, 4vw, 28px);
+  letter-spacing: 2px;
+}
+
+.cn-loader-subtitle,
+.cn-loader-status {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.cn-loader-track {
+  width: 100%;
+  height: 3px;
+
+  margin: 30px 0 15px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+  background: rgba(196, 181, 253, 0.1);
+}
+
+.cn-loader-track span {
+  display: block;
+
+  width: 35%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--cn-purple-dark),
+    var(--cn-purple-light),
+    var(--cn-cyan)
+  );
+
+  box-shadow: var(--cn-glow-strong);
+
+  animation: cn-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes cn-loading {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(320%);
+  }
+}
+
+
+/* =========================================================
+   08. HEADER
+========================================================= */
+
+.cn-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+
+  border-bottom: 1px solid var(--cn-border);
+
+  background: rgba(5, 6, 17, 0.84);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.cn-header-inner {
+  width: min(92%, 1400px);
+  min-height: 82px;
+
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+.cn-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  flex-shrink: 0;
+}
+
+.cn-brand-icon {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: 14px;
+
+  background: rgba(147, 51, 234, 0.12);
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-brand-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.cn-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cn-brand-text strong {
+  color: white;
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.cn-brand-text small {
+  color: var(--cn-purple-light);
+
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.cn-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cn-header-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 13px;
+
+  color: var(--cn-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  transition: var(--cn-transition);
+}
+
+.cn-header-nav a svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cn-header-nav a:hover {
+  color: white;
+
+  border-color: var(--cn-border);
+  background: rgba(147, 51, 234, 0.1);
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-menu-toggle {
+  display: none;
+
+  width: 43px;
+  height: 43px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--cn-border);
+  border-radius: 12px;
+
+  background: var(--cn-surface);
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   09. MAIN APPLICATION
+========================================================= */
+
+.cn-app {
+  width: min(92%, var(--cn-content-width));
+
+  min-height: 75vh;
+
+  margin: auto;
+  padding: 45px 0 90px;
+}
+
+.cn-initial-state {
+  min-height: 65vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.cn-initial-icon {
+  width: 95px;
+  height: 95px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 25px;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: 50%;
+
+  box-shadow: var(--cn-glow-strong);
+
+  animation: cn-float 4s ease-in-out infinite;
+}
+
+.cn-initial-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.cn-initial-state > p {
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.cn-initial-state h1 {
+  margin: 15px 0;
+
+  font-size: clamp(25px, 5vw, 46px);
+}
+
+@keyframes cn-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+/* =========================================================
+   10. COMMON COMPONENTS
+========================================================= */
+
+.cn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cn-eyebrow::before {
+  content: "";
+
+  width: 22px;
+  height: 1px;
+
+  background: var(--cn-purple);
+  box-shadow: 0 0 8px var(--cn-purple);
+}
+
+.cn-section {
+  margin-top: 75px;
+  scroll-margin-top: 110px;
+}
+
+.cn-section-heading {
+  margin-bottom: 28px;
+}
+
+.cn-section-heading h2 {
+  margin: 10px 0;
+
+  font-size: clamp(22px, 3vw, 31px);
+  letter-spacing: -0.5px;
+}
+
+.cn-section-heading p {
+  max-width: 760px;
+  font-size: 14px;
+}
+
+.cn-gradient-text {
+  color: transparent;
+
+  background: linear-gradient(
+    100deg,
+    #fff,
+    var(--cn-purple-light),
+    #a855f7,
+    var(--cn-cyan)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.cn-glass {
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 21, 54, 0.83),
+      rgba(10, 10, 27, 0.88)
+    );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.cn-card {
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: var(--cn-surface);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.cn-card:hover {
+  transform: translateY(-7px);
+
+  border-color: var(--cn-border-bright);
+
+  box-shadow:
+    var(--cn-glow),
+    0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.cn-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -100%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cn-purple-light),
+    transparent
+  );
+
+  transition: left 0.7s ease;
+}
+
+.cn-card:hover::before {
+  left: 130%;
+}
+
+.cn-icon-box {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 14px;
+
+  background: rgba(147, 51, 234, 0.13);
+  box-shadow: var(--cn-glow);
+}
+
+.cn-icon-box svg {
+  width: 23px;
+  height: 23px;
+}
+
+
+/* =========================================================
+   11. HERO SECTION
+========================================================= */
+
+.cn-hero {
+  position: relative;
+
+  min-height: 490px;
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+
+  gap: 45px;
+
+  padding: 55px 45px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-xl);
+
+  background:
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(147, 51, 234, 0.2),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(15, 12, 34, 0.97),
+      rgba(8, 10, 27, 0.95)
+    );
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-hero::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.3;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(196, 181, 253, 0.65) 1px,
+      transparent 1.5px
+    );
+
+  background-size: 35px 35px;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      black
+    );
+
+  pointer-events: none;
+}
+
+.cn-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cn-hero h1 {
+  margin: 20px 0;
+
+  font-size: clamp(31px, 4.5vw, 58px);
+  letter-spacing: -1.5px;
+
+  line-height: 1.15;
+}
+
+.cn-hero-description {
+  max-width: 620px;
+
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.cn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  margin-top: 30px;
+}
+
+.cn-hero-visual {
+  position: relative;
+
+  min-height: 350px;
+
+  display: grid;
+  place-items: center;
+}
+
+.cn-hero-visual img {
+  width: 100%;
+  max-height: 370px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 25px rgba(147, 51, 234, 0.4));
+
+  animation: cn-hero-image 7s ease-in-out infinite;
+}
+
+@keyframes cn-hero-image {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.cn-hero-orbit {
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  border-radius: 50%;
+
+  animation: cn-orbit-spin 25s linear infinite;
+}
+
+.cn-hero-orbit::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: -5px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: var(--cn-cyan);
+  box-shadow: 0 0 18px var(--cn-cyan);
+}
+
+@keyframes cn-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   12. BUTTONS
+========================================================= */
+
+.cn-btn {
+  min-height: 45px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 20px;
+
+  color: white;
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: 12px;
+
+  background: rgba(147, 51, 234, 0.12);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: var(--cn-transition);
+}
+
+.cn-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cn-btn:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--cn-purple-light);
+
+  background: rgba(147, 51, 234, 0.28);
+
+  box-shadow: var(--cn-glow-strong);
+}
+
+.cn-btn-primary {
+  border-color: transparent;
+
+  background: linear-gradient(
+    110deg,
+    #7e22ce,
+    #9333ea,
+    #6d28d9
+  );
+
+  box-shadow: 0 7px 25px rgba(147, 51, 234, 0.22);
+}
+
+.cn-btn-primary:hover {
+  background: linear-gradient(
+    110deg,
+    #9333ea,
+    #a855f7,
+    #7e22ce
+  );
+}
+
+
+/* =========================================================
+   13. STATISTICS
+========================================================= */
+
+.cn-stats,
+.cn-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  margin-top: 28px;
+}
+
+.cn-stat,
+.cn-stat-card {
+  position: relative;
+
+  padding: 22px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-md);
+
+  background: var(--cn-surface);
+}
+
+.cn-stat strong,
+.cn-stat-card strong {
+  display: block;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 27px;
+}
+
+.cn-stat span,
+.cn-stat-card span {
+  color: var(--cn-muted);
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   14. PAGE LAYOUT & SIDEBAR
+========================================================= */
+
+.cn-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+
+  gap: 28px;
+
+  align-items: start;
+  margin-top: 40px;
+}
+
+.cn-sidebar {
+  position: sticky;
+  top: 105px;
+
+  max-height: calc(100vh - 125px);
+
+  overflow-y: auto;
+
+  padding: 20px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: rgba(10, 9, 27, 0.88);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--cn-purple) transparent;
+}
+
+.cn-sidebar-title {
+  margin-bottom: 16px;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.cn-sidebar a,
+.cn-sidebar button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 12px;
+  margin-bottom: 5px;
+
+  text-align: left;
+
+  color: var(--cn-muted);
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: transparent;
+
+  font-size: 11px;
+
+  cursor: pointer;
+  transition: var(--cn-transition);
+}
+
+.cn-sidebar a:hover,
+.cn-sidebar button:hover,
+.cn-sidebar .active {
+  color: white;
+
+  border-color: var(--cn-border);
+  background: rgba(147, 51, 234, 0.13);
+}
+
+.cn-sidebar .active {
+  box-shadow: inset 3px 0 var(--cn-purple);
+}
+
+.cn-content {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   15. MODULES
+========================================================= */
+
+.cn-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.cn-module-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 250px;
+
+  padding: 23px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 21, 54, 0.85),
+      rgba(9, 9, 26, 0.95)
+    );
+
+  transition: var(--cn-transition);
+}
+
+.cn-module-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--cn-border-bright);
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-module-number {
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.cn-module-card h3 {
+  margin: 17px 0 10px;
+  font-size: 18px;
+}
+
+.cn-module-card p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cn-module-card img {
+  width: 100%;
+  height: 160px;
+
+  margin: 15px 0;
+
+  object-fit: cover;
+
+  border-radius: 13px;
+
+  border: 1px solid var(--cn-border);
+}
+
+.cn-module-card .cn-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.cn-module-progress {
+  width: 100%;
+  height: 5px;
+
+  margin-top: 18px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cn-module-progress span {
+  display: block;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--cn-purple-dark),
+    var(--cn-purple-light)
+  );
+}
+
+
+/* =========================================================
+   16. LESSON CONTENT
+========================================================= */
+
+.cn-lesson {
+  padding: 30px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: var(--cn-surface);
+}
+
+.cn-lesson-header {
+  margin-bottom: 30px;
+  padding-bottom: 23px;
+
+  border-bottom: 1px solid var(--cn-border);
+}
+
+.cn-lesson-header h2 {
+  margin: 12px 0;
+  font-size: clamp(22px, 3vw, 32px);
+}
+
+.cn-lesson-section {
+  margin-top: 32px;
+}
+
+.cn-lesson-section h3 {
+  margin-bottom: 14px;
+  font-size: 19px;
+}
+
+.cn-lesson-section p {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.cn-lesson-section ul,
+.cn-lesson-section ol {
+  padding-left: 24px;
+  margin: 15px 0;
+}
+
+.cn-lesson-section li {
+  margin: 9px 0;
+  padding-left: 5px;
+
+  color: var(--cn-text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cn-highlight {
+  margin: 20px 0;
+  padding: 18px 20px;
+
+  border-left: 3px solid var(--cn-purple);
+
+  border-radius: 0 12px 12px 0;
+
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-highlight p {
+  color: var(--cn-purple-light);
+}
+
+.cn-image-frame {
+  margin: 25px 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.cn-image-frame img {
+  width: 100%;
+  max-height: 430px;
+
+  object-fit: contain;
+}
+
+.cn-image-caption {
+  padding: 12px 16px;
+
+  color: var(--cn-muted);
+  font-size: 11px;
+
+  border-top: 1px solid var(--cn-border);
+}
+
+
+/* =========================================================
+   17. MIND MAPS
+========================================================= */
+
+.cn-mindmap {
+  position: relative;
+
+  padding: 30px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-xl);
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(147, 51, 234, 0.13),
+      transparent 55%
+    ),
+    rgba(8, 8, 24, 0.9);
+}
+
+.cn-mindmap-title {
+  margin-bottom: 25px;
+
+  text-align: center;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.cn-mindmap-center {
+  position: relative;
+  z-index: 2;
+
+  width: min(230px, 90%);
+
+  margin: 20px auto 35px;
+  padding: 20px;
+
+  text-align: center;
+
+  color: white;
+
+  border: 1px solid var(--cn-purple-light);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    135deg,
+    #581c87,
+    #9333ea
+  );
+
+  box-shadow: var(--cn-glow-strong);
+}
+
+.cn-mindmap-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.cn-mindmap-node {
+  position: relative;
+
+  min-height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+
+  text-align: center;
+
+  color: var(--cn-text);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 14px;
+
+  background: var(--cn-surface);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: var(--cn-transition);
+}
+
+.cn-mindmap-node:hover {
+  transform: translateY(-5px);
+
+  color: white;
+
+  border-color: var(--cn-purple-light);
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-mindmap-node::before {
+  content: "";
+
+  position: absolute;
+  top: -16px;
+
+  width: 1px;
+  height: 16px;
+
+  background: var(--cn-purple);
+  opacity: 0.6;
+}
+
+.cn-mindmap-node svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 8px;
+
+  color: var(--cn-purple-light);
+}
+
+
+/* =========================================================
+   18. CELESTIAL SPHERE VISUALIZATION
+========================================================= */
+
+.cn-celestial-visual {
+  position: relative;
+
+  min-height: 390px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-xl);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(147, 51, 234, 0.16),
+      transparent 60%
+    ),
+    #080817;
+}
+
+.cn-celestial-sphere {
+  position: relative;
+
+  width: min(290px, 70vw);
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(196, 181, 253, 0.6);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      rgba(147, 51, 234, 0.25),
+      rgba(7, 8, 22, 0.2) 70%
+    );
+
+  box-shadow:
+    0 0 35px rgba(147, 51, 234, 0.18),
+    inset 0 0 35px rgba(147, 51, 234, 0.13);
+
+  animation: cn-sphere-glow 5s ease-in-out infinite alternate;
+}
+
+.cn-sphere-equator,
+.cn-sphere-meridian {
+  position: absolute;
+  inset: 15% 0;
+
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  border-radius: 50%;
+}
+
+.cn-sphere-equator {
+  transform: rotateX(65deg);
+}
+
+.cn-sphere-meridian {
+  transform: rotateY(65deg);
+}
+
+.cn-sphere-axis {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+
+  width: 1px;
+  height: 130%;
+
+  background: linear-gradient(
+    transparent,
+    var(--cn-purple-light),
+    transparent
+  );
+}
+
+.cn-sphere-point {
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  box-shadow:
+    0 0 8px white,
+    0 0 18px var(--cn-purple-light);
+}
+
+.cn-sphere-label {
+  position: absolute;
+
+  color: var(--cn-purple-light);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-shadow: 0 0 10px var(--cn-purple);
+}
+
+@keyframes cn-sphere-glow {
+  from {
+    box-shadow:
+      0 0 20px rgba(147, 51, 234, 0.12),
+      inset 0 0 20px rgba(147, 51, 234, 0.08);
+  }
+
+  to {
+    box-shadow:
+      0 0 50px rgba(147, 51, 234, 0.3),
+      inset 0 0 45px rgba(147, 51, 234, 0.2);
+  }
+}
+
+
+/* =========================================================
+   19. FORMULAS & EQUATIONS
+========================================================= */
+
+.cn-formula-card {
+  position: relative;
+
+  margin: 20px 0;
+  padding: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(38, 20, 69, 0.75),
+      rgba(10, 11, 29, 0.95)
+    );
+}
+
+.cn-formula-card::after {
+  content: "ƒ";
+
+  position: absolute;
+  right: 20px;
+  top: 5px;
+
+  color: rgba(196, 181, 253, 0.06);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 100px;
+
+  pointer-events: none;
+}
+
+.cn-formula-title {
+  margin-bottom: 14px;
+
+  color: var(--cn-purple-light);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cn-equation {
+  position: relative;
+  z-index: 1;
+
+  padding: 15px;
+
+  overflow-x: auto;
+
+  color: white;
+
+  border: 1px solid rgba(196, 181, 253, 0.18);
+  border-radius: 12px;
+
+  background: rgba(0, 0, 0, 0.28);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(15px, 2.2vw, 22px);
+
+  text-align: center;
+
+  text-shadow: 0 0 15px rgba(196, 181, 253, 0.4);
+}
+
+.cn-formula-explanation {
+  margin-top: 15px;
+
+  color: var(--cn-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.cn-variable-table {
+  width: 100%;
+  margin-top: 18px;
+
+  border-collapse: collapse;
+}
+
+.cn-variable-table th,
+.cn-variable-table td {
+  padding: 11px;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--cn-border);
+
+  font-size: 12px;
+}
+
+.cn-variable-table th {
+  color: var(--cn-purple-light);
+}
+
+.cn-variable-table td {
+  color: var(--cn-text);
+}
+
+
+/* =========================================================
+   20. CALCULATORS
+========================================================= */
+
+.cn-calculator {
+  padding: 25px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: var(--cn-surface);
+}
+
+.cn-calculator h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.cn-calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.cn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cn-field label {
+  color: var(--cn-purple-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cn-field input,
+.cn-field select,
+.cn-field textarea,
+.cn-input {
+  width: 100%;
+  min-height: 45px;
+
+  padding: 11px 13px;
+
+  color: white;
+
+  border: 1px solid var(--cn-border);
+  border-radius: 10px;
+
+  outline: none;
+
+  background: rgba(3, 4, 15, 0.8);
+
+  font-size: 13px;
+
+  transition: var(--cn-transition);
+}
+
+.cn-field input:focus,
+.cn-field select:focus,
+.cn-field textarea:focus,
+.cn-input:focus {
+  border-color: var(--cn-purple-light);
+
+  box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.13);
+}
+
+.cn-field input::placeholder {
+  color: #77718e;
+}
+
+.cn-field select option {
+  color: white;
+  background: var(--cn-bg-soft);
+}
+
+.cn-calculator-result {
+  margin-top: 22px;
+  padding: 20px;
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: 14px;
+
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-calculator-result strong {
+  display: block;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 22px;
+}
+
+.cn-calculator-result p {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   21. QUIZ & ASSESSMENT
+========================================================= */
+
+.cn-quiz {
+  padding: 28px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-xl);
+
+  background: var(--cn-surface);
+}
+
+.cn-quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.cn-quiz-progress {
+  width: 100%;
+  height: 6px;
+
+  margin-top: 15px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cn-quiz-progress span {
+  display: block;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--cn-purple-dark),
+    var(--cn-purple-light)
+  );
+
+  transition: width 0.4s ease;
+}
+
+.cn-question {
+  margin: 25px 0;
+
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.cn-answers {
+  display: grid;
+  gap: 12px;
+}
+
+.cn-answer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  padding: 15px;
+
+  text-align: left;
+
+  color: var(--cn-text);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 12px;
+
+  background: rgba(7, 8, 22, 0.7);
+
+  cursor: pointer;
+  transition: var(--cn-transition);
+}
+
+.cn-answer:hover {
+  border-color: var(--cn-purple-light);
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-answer.selected {
+  border-color: var(--cn-purple-light);
+  background: rgba(147, 51, 234, 0.19);
+
+  box-shadow: var(--cn-glow);
+}
+
+.cn-answer.correct {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.cn-answer.wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.cn-answer-letter {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 9px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cn-explanation {
+  margin-top: 20px;
+  padding: 18px;
+
+  border-left: 3px solid var(--cn-purple);
+
+  border-radius: 0 12px 12px 0;
+
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-explanation h4 {
+  margin-bottom: 8px;
+
+  color: var(--cn-purple-light);
+}
+
+.cn-explanation p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cn-quiz-result {
+  padding: 30px;
+
+  text-align: center;
+
+  border: 1px solid var(--cn-border-bright);
+  border-radius: var(--cn-radius-lg);
+
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-quiz-result strong {
+  display: block;
+
+  color: var(--cn-purple-light);
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 42px;
+}
+
+
+/* =========================================================
+   22. CASE STUDIES
+========================================================= */
+
+.cn-case-card {
+  padding: 25px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: var(--cn-surface);
+
+  transition: var(--cn-transition);
+}
+
+.cn-case-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cn-border-bright);
+  box-shadow: var(--cn-glow);
+}
+
+.cn-case-label {
+  display: inline-block;
+
+  padding: 6px 11px;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 20px;
+
+  background: rgba(147, 51, 234, 0.1);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cn-case-card h3 {
+  margin: 15px 0;
+  font-size: 19px;
+}
+
+.cn-case-card p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cn-case-solution {
+  margin-top: 18px;
+  padding: 17px;
+
+  border-radius: 12px;
+
+  background: rgba(147, 51, 234, 0.1);
+}
+
+
+/* =========================================================
+   23. REFERENCES
+========================================================= */
+
+.cn-reference-list {
+  display: grid;
+  gap: 13px;
+}
+
+.cn-reference-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: 14px;
+
+  background: var(--cn-surface);
+
+  transition: var(--cn-transition);
+}
+
+.cn-reference-card:hover {
+  transform: translateX(5px);
+
+  border-color: var(--cn-border-bright);
+  box-shadow: var(--cn-glow);
+}
+
+.cn-reference-card h4 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.cn-reference-card p {
+  font-size: 11px;
+}
+
+.cn-reference-card a {
+  margin-left: auto;
+
+  flex-shrink: 0;
+
+  color: var(--cn-purple-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   24. PROGRESS
+========================================================= */
+
+.cn-progress-card {
+  padding: 23px;
+
+  border: 1px solid var(--cn-border);
+  border-radius: var(--cn-radius-lg);
+
+  background: var(--cn-surface);
+}
+
+.cn-progress-track {
+  width: 100%;
+  height: 9px;
+
+  margin-top: 15px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cn-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #7e22ce,
+    #a855f7,
+    #c4b5fd
+  );
+
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+
+  transition: width 0.7s ease;
+}
+
+
+/* =========================================================
+   25. TABLES
+========================================================= */
+
+.cn-table-wrap {
+  width: 100%;
+  margin: 20px 0;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--cn-border);
+  border-radius: 14px;
+}
+
+.cn-table {
+  width: 100%;
+  min-width: 520px;
+
+  border-collapse: collapse;
+
+  background: rgba(8, 8, 24, 0.7);
+}
+
+.cn-table th,
+.cn-table td {
+  padding: 14px 16px;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--cn-border);
+
+  font-size: 12px;
+}
+
+.cn-table th {
+  color: var(--cn-purple-light);
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.cn-table td {
+  color: var(--cn-text);
+}
+
+
+/* =========================================================
+   26. SCROLL REVEAL
+========================================================= */
+
+.cn-reveal {
+  opacity: 0;
+
+  transform: translateY(25px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.cn-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cn-fade-in {
+  animation: cn-fade-in 0.7s ease both;
+}
+
+@keyframes cn-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   27. FOOTER
+========================================================= */
+
+.cn-footer {
+  position: relative;
+
+  margin-top: 70px;
+
+  border-top: 1px solid var(--cn-border);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 8, 27, 0.5),
+      rgba(4, 5, 15, 0.98)
+    );
+}
+
+.cn-footer-inner {
+  width: min(92%, 1240px);
+
+  margin: auto;
+  padding: 45px 0 20px;
+}
+
+.cn-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.cn-footer-icon {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--cn-purple-light);
+
+  border: 1px solid var(--cn-border);
+  border-radius: 13px;
+
+  background: rgba(147, 51, 234, 0.12);
+}
+
+.cn-footer-brand strong {
+  display: block;
+
+  color: white;
+
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+.cn-footer-brand small {
+  display: block;
+
+  color: var(--cn-muted);
+  font-size: 10px;
+}
+
+.cn-footer-description {
+  max-width: 480px;
+
+  margin: 20px 0;
+
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.cn-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+
+  margin: 25px 0;
+}
+
+.cn-footer-links a {
+  color: var(--cn-muted);
+  font-size: 11px;
+
+  transition: var(--cn-transition);
+}
+
+.cn-footer-links a:hover {
+  color: var(--cn-purple-light);
+}
+
+.cn-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--cn-border);
+
+  color: #77718e;
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   28. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .cn-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cn-hero-visual {
+    min-height: 260px;
+  }
+
+  .cn-hero-visual img {
+    max-height: 280px;
+  }
+
+  .cn-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .cn-stats,
+  .cn-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cn-mindmap-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================================
+   29. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+  .cn-header-inner {
+    min-height: 70px;
+  }
+
+  .cn-menu-toggle {
+    display: flex;
+  }
+
+  .cn-header-nav {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    left: 4%;
+    right: 4%;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 13px;
+
+    border: 1px solid var(--cn-border);
+    border-radius: 15px;
+
+    background: rgba(7, 8, 22, 0.98);
+
+    box-shadow: var(--cn-glow);
+  }
+
+  .cn-header-nav.open {
+    display: flex;
+  }
+
+  .cn-header-nav a {
+    padding: 13px;
+  }
+
+  .cn-app {
+    width: 92%;
+    padding-top: 25px;
+  }
+
+  .cn-hero {
+    padding: 30px 22px;
+    border-radius: 23px;
+  }
+
+  .cn-hero h1 {
+    font-size: 34px;
+  }
+
+  .cn-hero-description {
+    font-size: 13px;
+  }
+
+  .cn-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cn-sidebar {
+    position: relative;
+    top: 0;
+
+    max-height: 300px;
+  }
+
+  .cn-modules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cn-calculator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cn-lesson {
+    padding: 21px;
+  }
+
+  .cn-mindmap {
+    padding: 20px;
+  }
+
+  .cn-mindmap-branches {
+    grid-template-columns: 1fr;
+  }
+
+  .cn-mindmap-node {
+    min-height: 65px;
+  }
+
+  .cn-mindmap-node::before {
+    display: none;
+  }
+
+  .cn-celestial-visual {
+    min-height: 310px;
+  }
+
+  .cn-quiz {
+    padding: 20px;
+  }
+
+  .cn-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+
+/* =========================================================
+   30. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+  .cn-brand-text strong {
+    font-size: 13px;
+  }
+
+  .cn-brand-text small {
+    font-size: 8px;
+  }
+
+  .cn-brand-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .cn-hero h1 {
+    font-size: 28px;
+  }
+
+  .cn-stats,
+  .cn-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .cn-stat,
+  .cn-stat-card {
+    padding: 15px;
+  }
+
+  .cn-stat strong,
+  .cn-stat-card strong {
+    font-size: 21px;
+  }
+
+  .cn-formula-card {
+    padding: 17px;
+  }
+
+  .cn-equation {
+    font-size: 14px;
+  }
+
+  .cn-footer-links {
+    gap: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   31. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

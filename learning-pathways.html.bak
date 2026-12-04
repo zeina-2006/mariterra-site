@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Pathways | MARITERRA</title><link rel="stylesheet" href="light.css"></head><body>
+<nav class="top"><b>MARITERRA</b><a href="index.html">Home</a><a href="academics.html">Academics</a><a href="learning-foundations.html">Foundations</a><a href="maritime-disciplines.html" ND>Disciplines</a><a href="learning-pathways.html" class="on">Pathways</a></nav>
+<header class="hero"><small>LEARNING PATHWAYS</small><h1>Pick a path, go step by step</h1><p>Each path lists cards in order, from beginner to advanced. Tick a step when you finish it. Progress is saved on this device.</p></header>
+<main><div class="tabs chips" id="tabs"></div>
+<div class="bar"><i id="fill"></i></div><span class="lvl" id="pct"></span>
+<div class="line" id="line"></div></main>
+<footer>MARITERRA · The Future of Maritime Knowledge</footer>
+<script src="light.js"></script><script>
+const P={
+'Deck Officer':[['nav','Beginner'],['celnav','Beginner'],['enav','Intermediate'],['radar','Intermediate'],['met','Intermediate'],['hydro','Intermediate'],['stab','Intermediate'],['safety','Intermediate'],['law','Advanced']],
+'Marine Engineer':[['thermo','Beginner'],['diesel','Beginner'],['aux','Intermediate'],['prop','Intermediate'],['elec','Intermediate'],['auto','Advanced'],['safety','Advanced'],['env','Advanced']],
+'Naval Architect':[['naval','Beginner'],['thermo','Beginner'],['struct','Intermediate'],['stab','Intermediate'],['design','Advanced'],['prop','Advanced']],
+'Logistics & Ports':[['transport','Beginner'],['cargo','Beginner'],['port','Intermediate'],['law','Advanced']],
+'Marine Environment':[['env','Beginner'],['met','Beginner'],['hydro','Intermediate'],['safety','Intermediate'],['law','Advanced']]};
+let cur=Object.keys(P)[0];
+const key=p=>'mt_path_'+p;
+const get=p=>JSON.parse(localStorage.getItem(key(p))||'[]');
+function draw(){
+ tabs.innerHTML=Object.keys(P).map(p=>'<span class="chip'+(p==cur?' on':'')+'" data-p="'+p+'">'+p+'</span>').join('');
+ const d=get(cur);
+ line.innerHTML=P[cur].map((s,i)=>'<div class="step'+(d.includes(s[0])?' done':'')+'" data-n="'+(i+1)+'"><div class="tile"><div><span class="lvl">'+s[1]+'</span><h3>'+CARDS[s[0]].t+'</h3></div><div><a class="btn ghost" href="'+CARDS[s[0]].f+'">Open card</a> <a class="btn" href="#" data-k="'+s[0]+'">'+(d.includes(s[0])?'Undo':'Mark done')+'</a></div></div></div>').join('');
+ const n=P[cur].filter(s=>d.includes(s[0])).length,t=P[cur].length;
+ fill.style.width=(n/t*100)+'%';pct.textContent=n+' of '+t+' steps done';
+}
+tabs.onclick=e=>{if(e.target.dataset.p){cur=e.target.dataset.p;draw()}};
+line.onclick=e=>{const k=e.target.dataset.k;if(!k)return;e.preventDefault();let d=get(cur);d=d.includes(k)?d.filter(x=>x!=k):[...d,k];localStorage.setItem(key(cur),JSON.stringify(d));draw()};
+draw();
+</script></body></html>
