@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 20 | Maritime Safety and Emergency Management | MARITERRA</title>
+<link rel="stylesheet" href="maritime-safety-emergency.css">
+</head>
+<body>
+
+<!-- Page backdrop: night sea and lighthouse image with a slow sweeping beam (CSS). -->
+<div id="oceanBg" aria-hidden="true"></div>
+
+<!-- ===== INTRO BLOCK (swappable): replace everything between the markers, keep id="intro" ===== -->
+<div id="intro">
+  <svg id="introSvg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="bp grid"><path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/></g>
+    <!-- lifebuoy -->
+    <g class="bp draw d1">
+      <circle cx="220" cy="210" r="95"/><circle cx="220" cy="210" r="42"/>
+      <path d="M153 143l30 30M287 143l-30 30M153 277l30-30M287 277l-30-30"/>
+      <path d="M135 210c0-60 38-95 85-95M305 210c0 60-38 95-85 95" />
+    </g>
+    <!-- lighthouse on rocks -->
+    <g class="bp draw d2">
+      <path d="M560 330V170L580 170V330M556 170H584M562 170V150H578V170M558 150H582M570 150V132"/>
+      <path d="M520 330H640M530 330L545 345H655L640 330"/>
+      <path d="M562 200H578M562 240H578M562 280H578"/>
+    </g>
+    <g class="beamg"><path d="M570 142L790 85V200z"/><path d="M570 142L350 85V200z" opacity=".6"/></g>
+    <!-- distress flare rising -->
+    <g class="bp draw d3">
+      <path d="M390 340V210"/><path d="M382 214L390 196L398 214z"/><path d="M380 300q10-10 20 0"/>
+      <circle cx="390" cy="150" r="18"/><path d="M390 118v-14M372 122l-8-8M408 122l8-8M366 150h-14M414 150h14"/>
+    </g>
+    <g class="bp flare"><circle cx="390" cy="150" r="16"/><circle cx="390" cy="150" r="16"/></g>
+    <!-- waves -->
+    <g class="bp draw d4"><path d="M20 372q25-14 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></g>
+  </svg>
+  <div class="introText">
+    <div class="field">FIELD 20</div>
+    <h1>MARITIME SAFETY AND EMERGENCY MANAGEMENT</h1>
+    <div class="sub">PREVENT. PREPARE. RESPOND. LEARN.</div>
+  </div>
+  <div class="lampLoader" aria-hidden="true"><div class="lampDisc"></div><span class="lampCap">SIGNAL LAMP READY</span></div>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
+<!-- ===== END INTRO BLOCK ===== -->
+
+<header class="top">
+  <nav id="cardNav"></nav>
+</header>
+
+<main id="app" hidden>
+  <section class="hero" id="heroBg">
+    <div class="heroIn">
+      <div class="badge">FIELD 20 / SAFETY AND EMERGENCY</div>
+      <h2 class="gsplit">Maritime Safety &amp; Emergency Management</h2>
+      <p>Safety management, risk assessment, emergency response and maritime procedures: from the IMO framework and the ISM Code to life-saving appliances, fire, flooding, abandon ship, search and rescue, pollution response and learning from incidents.</p>
+      <div class="prog"><div class="progBar"><div id="progFill"></div></div><span id="progText"></span></div>
+    </div>
+    <div class="heroPic"><img id="heroImg" alt="A free-fall lifeboat launching at dusk"></div>
+  </section>
+  <div class="hazbar" aria-hidden="true"></div>
+
+  <div id="catalogue">
+    <h2 class="sec gsplit">The 14 units</h2>
+    <section id="units" class="units"></section>
+    <div class="hazbar" aria-hidden="true"></div>
+    <h2 class="sec gsplit">Deep dive</h2>
+    <p class="note" style="max-width:1100px;margin:0 auto 6px;padding:0 20px">More explanation for every unit, with diagrams drawn in code. It adds to the unit cards and does not repeat them.</p>
+    <section id="deepAll"></section>
+    <section class="exam">
+      <h2 class="sec gsplit">Final exam</h2>
+      <p class="note">20 questions on all 14 units. Pass mark 70% (14 of 20). Each question is corrected and explained after you submit.</p>
+      <button class="btn" id="startQuiz" type="button">Start the exam</button>
+      <div id="quizBox" hidden></div>
+    </section>
+  </div>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<div id="figurePanel" class="figurePanel" hidden></div>
+
+<button id="marinaBtn" class="marinaBtn" type="button" aria-label="Ask Marina"><span>Marina</span></button>
+<div id="marinaPanel" class="marinaPanel" hidden>
+  <div class="mHead"><strong>Marina</strong><span>Card 20 assistant</span><button type="button" id="marinaClose" aria-label="Close">×</button></div>
+  <div id="marinaLog" class="mLog"></div>
+  <form id="marinaForm" class="mForm"><input id="marinaInput" type="text" dir="auto" autocomplete="off" placeholder="Ask in any language"><button type="submit">Send</button></form>
+</div>
+
+<script src="maritime-safety-emergency.js"></script>
+</body>
+</html>

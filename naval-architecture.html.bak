@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA Naval Architecture — an interactive engineering atelier exploring ship design, hull geometry, hydrostatics, stability, hydrodynamics and digital shipbuilding.">
+  <title>Naval Architecture | MARITERRA — The Ship Design Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="naval-architecture.css">
+  <script src="naval-architecture.js" defer></script>
+</head>
+
+<body class="naval-page">
+  <div class="space-background" aria-hidden="true">
+    <div class="stars stars-one"></div>
+    <div class="stars stars-two"></div>
+    <div class="stars stars-three"></div>
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <div class="ocean-horizon"></div>
+    <div class="ocean-wave wave-one"></div>
+    <div class="ocean-wave wave-two"></div>
+    <div class="ocean-wave wave-three"></div>
+    <div class="lightning lightning-one"></div>
+    <div class="lightning lightning-two"></div>
+  </div>
+
+  <div class="page-loader" id="pageLoader" aria-label="Loading Naval Architecture">
+    <div class="loader-orbit">
+      <span class="loader-core"></span>
+      <span class="loader-ring ring-a"></span>
+      <span class="loader-ring ring-b"></span>
+    </div>
+    <p>MARITERRA</p>
+    <span class="loader-caption">INITIALIZING DESIGN ATELIER</span>
+  </div>
+
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MARITERRA Home">
+      <span class="brand-symbol">
+        <svg viewBox="0 0 48 48" role="img" aria-label="MARITERRA emblem">
+          <path d="M5 31 L24 8 L43 31 L24 25 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M8 35 Q24 28 40 35 M12 40 Q24 35 36 40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="24" cy="21" r="3" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="discipline-tag"><span></span> DISCIPLINE 13 / 22</span>
+      <a class="header-back" href="academics.html">
+        <span aria-hidden="true">←</span> Academic Hub
+      </a>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="mainContent">
+    <!-- HERO -->
+    <section class="hero-section" id="top">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          MARITERRA ENGINEERING ATELIER
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <p class="hero-index">DISCIPLINE 13 <span>/</span> NAVAL ENGINEERING</p>
+
+        <h1>
+          NAVAL
+          <span class="hero-title-accent">ARCHITECTURE</span>
+        </h1>
+
+        <h2 class="hero-subtitle">THE SHIP DESIGN ATELIER</h2>
+
+        <p class="hero-description">
+          From the first hull-form concept to a validated vessel at sea.
+          Explore the engineering science behind ship geometry, hydrostatics,
+          stability, resistance, propulsion, structures and digital ship design.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#learningStudio" class="btn-primary">
+            <span>ENTER THE ATELIER</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+          <a href="#engineeringVisualLab" class="btn-secondary">
+            EXPLORE ENGINEERING VISUALS
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>18</strong>
+            <span>ENGINEERING UNITS</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <strong>04</strong>
+            <span>VISUAL DESIGN STUDIOS</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <strong>01</strong>
+            <span>INTEGRATED DESIGN JOURNEY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-frame">
+          <div class="visual-corner corner-tl"></div>
+          <div class="visual-corner corner-tr"></div>
+          <div class="visual-corner corner-bl"></div>
+          <div class="visual-corner corner-br"></div>
+
+          <div class="hero-image-wrap">
+            <img
+              src="images/naval-architecture-cover.png"
+              alt="Naval architecture concept: a ship design visualization over a dark ocean"
+              class="hero-ship-image"
+              data-fallback="ship"
+            >
+            <div class="image-fallback ship-fallback" aria-hidden="true">
+              <svg viewBox="0 0 700 430">
+                <defs>
+                  <linearGradient id="hullGradient" x1="0" x2="1">
+                    <stop offset="0" stop-color="#34205f"/>
+                    <stop offset=".55" stop-color="#9b4dff"/>
+                    <stop offset="1" stop-color="#35205c"/>
+                  </linearGradient>
+                  <linearGradient id="deckGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f0eaff"/>
+                    <stop offset="1" stop-color="#7c5ab5"/>
+                  </linearGradient>
+                </defs>
+                <g opacity=".32" stroke="#9b70ff" fill="none">
+                  <path d="M40 335 H660 M70 355 H630 M110 375 H590"/>
+                  <path d="M120 70 V315 M580 70 V315" stroke-dasharray="4 8"/>
+                  <path d="M350 35 V340" stroke-dasharray="3 8"/>
+                </g>
+                <path d="M95 255 L610 255 L548 323 Q510 350 445 354 L210 354 Q150 342 95 255Z" fill="url(#hullGradient)" stroke="#d7bdff" stroke-width="3"/>
+                <path d="M165 246 L545 246 L510 270 L190 270Z" fill="url(#deckGradient)" opacity=".9"/>
+                <path d="M260 245 V180 H440 V245 M300 180 V130 H400 V180" fill="#d8c9f7" stroke="#b78aff" stroke-width="3"/>
+                <path d="M350 130 V55 M350 75 L420 112" stroke="#e6d8ff" stroke-width="4"/>
+                <path d="M110 365 Q180 340 250 365 T390 365 T530 365 T650 365" fill="none" stroke="#8f55ff" stroke-width="4"/>
+                <path d="M80 390 Q160 370 240 390 T400 390 T560 390 T680 390" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".8"/>
+                <circle cx="350" cy="210" r="125" fill="none" stroke="#a56cff" stroke-dasharray="3 10" opacity=".45"/>
+              </svg>
+              <span class="fallback-caption">SHIP DESIGN / CONCEPT MODEL</span>
+            </div>
+          </div>
+
+          <div class="hero-image-shade"></div>
+          <div class="hero-coordinate coordinate-top">VESSEL DESIGN / 001</div>
+          <div class="hero-coordinate coordinate-bottom">HULL FORM • HYDROSTATICS • PERFORMANCE</div>
+          <div class="hero-scan-line"></div>
+        </div>
+
+        <div class="floating-data data-one">
+          <span class="data-icon">⌁</span>
+          <span><small>DESIGN DOMAIN</small><strong>HULL FORM</strong></span>
+        </div>
+        <div class="floating-data data-two">
+          <span class="data-icon">◉</span>
+          <span><small>ENGINEERING MODE</small><strong>HYDROSTATIC</strong></span>
+        </div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>SCROLL TO EXPLORE</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- ATELIER INTRO -->
+    <section class="intro-section section-shell" id="overview">
+      <div class="section-heading">
+        <span class="section-kicker">01 / THE DISCIPLINE</span>
+        <h2>ENGINEERING THE <span>VESSEL</span></h2>
+        <p>Naval architecture is the integrated engineering discipline concerned with the design, structural integrity, stability and performance of marine vehicles.</p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="intro-main glass-panel">
+          <div class="panel-topline">
+            <span>DESIGN PHILOSOPHY</span>
+            <span class="live-dot">INTEGRATED SYSTEM</span>
+          </div>
+          <h3>A ship is not a collection of isolated calculations.</h3>
+          <p>
+            Hull geometry affects displacement and resistance. Displacement and
+            weight distribution influence draft, trim and stability. Propulsion
+            requirements interact with hull efficiency, while structural design
+            must withstand global bending, local loads, fatigue and the marine
+            environment.
+          </p>
+          <p>
+            Naval architecture brings these coupled requirements together through
+            iterative design, engineering analysis, regulatory verification and
+            operational validation.
+          </p>
+          <div class="intro-equation">
+            <span>DESIGN QUALITY</span>
+            <strong>SAFETY <i>×</i> PERFORMANCE <i>×</i> FEASIBILITY</strong>
+          </div>
+        </article>
+
+        <div class="intro-side">
+          <article class="mini-stat glass-panel">
+            <span class="mini-stat-icon">⌬</span>
+            <strong>HYDROSTATICS</strong>
+            <p>Displacement, buoyancy, centers of volume and stability.</p>
+          </article>
+          <article class="mini-stat glass-panel">
+            <span class="mini-stat-icon">〰</span>
+            <strong>HYDRODYNAMICS</strong>
+            <p>Resistance, propulsion, motions and seakeeping.</p>
+          </article>
+          <article class="mini-stat glass-panel">
+            <span class="mini-stat-icon">▤</span>
+            <strong>STRUCTURES</strong>
+            <p>Strength, materials, fatigue and structural arrangement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL LAB -->
+    <section class="visual-lab-section section-shell" id="engineeringVisualLab">
+      <div class="section-heading">
+        <span class="section-kicker">02 / INTERACTIVE ENGINEERING LAB</span>
+        <h2>INSIDE THE <span>DESIGN STUDIO</span></h2>
+        <p>Explore four connected design environments. Select a visual to open its engineering brief and learning focus.</p>
+      </div>
+
+      <div class="visual-lab-grid">
+        <button class="visual-card visual-card-large" type="button" data-visual="digital" aria-label="Explore Digital Ship Design">
+          <div class="visual-card-image">
+            <img src="images/digital-ship-design.png" alt="Digital ship design and 3D vessel modeling" data-fallback="digital">
+            <div class="image-fallback diagram-fallback" aria-hidden="true">
+              <svg viewBox="0 0 500 280">
+                <g fill="none" stroke="#b58aff">
+                  <path d="M40 210 L250 60 L460 210 L250 255Z" opacity=".7"/>
+                  <path d="M40 210 L250 255 L250 60 M460 210 L250 60" stroke-dasharray="5 7"/>
+                  <path d="M95 185 L250 95 L405 185 M145 200 L250 140 L355 200"/>
+                  <path d="M250 60 V255 M40 210 H460" opacity=".5"/>
+                </g>
+                <path d="M130 175 L370 175 L330 205 L170 205Z" fill="#8c4dff" opacity=".5" stroke="#dfcaff"/>
+                <path d="M190 170 V135 H310 V170" fill="#d8c7ff" opacity=".6" stroke="#d8c7ff"/>
+                <g fill="#38bdf8"><circle cx="250" cy="60" r="4"/><circle cx="40" cy="210" r="4"/><circle cx="460" cy="210" r="4"/></g>
+              </svg>
+              <span>3D DIGITAL MODEL / CAD</span>
+            </div>
+            <span class="visual-number">01</span>
+            <span class="visual-open">OPEN DESIGN BRIEF ↗</span>
+          </div>
+          <div class="visual-card-info">
+            <span class="visual-category">DIGITAL ENGINEERING</span>
+            <h3>Digital Ship Design</h3>
+            <p>From parametric geometry to integrated digital design workflows.</p>
+          </div>
+        </button>
+
+        <button class="visual-card" type="button" data-visual="hull" aria-label="Explore Hull Design Atelier">
+          <div class="visual-card-image">
+            <img src="images/hull-design-atelier.png" alt="Ship hull form design and lines plan" data-fallback="hull">
+            <div class="image-fallback diagram-fallback" aria-hidden="true">
+              <svg viewBox="0 0 500 280">
+                <g stroke="#a97aff" fill="none">
+                  <path d="M45 70 Q250 30 455 70 M45 105 Q250 65 455 105 M45 140 Q250 100 455 140 M45 175 Q250 135 455 175 M45 210 Q250 170 455 210"/>
+                  <path d="M100 40 V235 M160 35 V235 M220 30 V235 M280 30 V235 M340 35 V235 M400 40 V235" opacity=".45"/>
+                  <path d="M70 200 Q250 250 430 200" stroke="#38bdf8" stroke-width="3"/>
+                </g>
+                <path d="M80 195 Q250 235 420 195" fill="none" stroke="#e2d3ff" stroke-width="4"/>
+              </svg>
+              <span>HULL LINES / BODY PLAN</span>
+            </div>
+            <span class="visual-number">02</span>
+            <span class="visual-open">OPEN DESIGN BRIEF ↗</span>
+          </div>
+          <div class="visual-card-info">
+            <span class="visual-category">HULL GEOMETRY</span>
+            <h3>Hull Design Atelier</h3>
+            <p>Lines plans, offsets, hull surfaces and form coefficients.</p>
+          </div>
+        </button>
+
+        <button class="visual-card" type="button" data-visual="hydro" aria-label="Explore Hydrostatic Engineering">
+          <div class="visual-card-image">
+            <img src="images/hydrostatic-engineering.png" alt="Hydrostatic engineering and ship buoyancy analysis" data-fallback="hydro">
+            <div class="image-fallback diagram-fallback" aria-hidden="true">
+              <svg viewBox="0 0 500 280">
+                <path d="M60 125 H440" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+                <path d="M90 110 L410 110 L370 190 Q250 230 130 190Z" fill="#8147d9" fill-opacity=".3" stroke="#c7a7ff" stroke-width="3"/>
+                <path d="M250 110 V210" stroke="#fff" stroke-dasharray="4 5"/>
+                <path d="M250 200 L235 180 M250 200 L265 180" stroke="#38bdf8" stroke-width="3"/>
+                <path d="M180 80 V115 M320 80 V115" stroke="#e4d7ff" stroke-width="2"/>
+                <circle cx="250" cy="155" r="6" fill="#38bdf8"/>
+                <circle cx="250" cy="190" r="6" fill="#c084fc"/>
+                <g fill="#d8c9ff" font-size="13"><text x="265" y="157">B</text><text x="265" y="194">G</text></g>
+              </svg>
+              <span>BUOYANCY / GZ / GM</span>
+            </div>
+            <span class="visual-number">03</span>
+            <span class="visual-open">OPEN DESIGN BRIEF ↗</span>
+          </div>
+          <div class="visual-card-info">
+            <span class="visual-category">HYDROSTATICS</span>
+            <h3>Hydrostatic Engineering</h3>
+            <p>Displacement, centers of buoyancy, metacentric height and GZ.</p>
+          </div>
+        </button>
+
+        <button class="visual-card" type="button" data-visual="ga" aria-label="Explore General Arrangement">
+          <div class="visual-card-image">
+            <img src="images/general-arrangement.png" alt="Ship general arrangement engineering plan" data-fallback="ga">
+            <div class="image-fallback diagram-fallback" aria-hidden="true">
+              <svg viewBox="0 0 500 280">
+                <rect x="55" y="65" width="390" height="150" rx="3" fill="#6c3cb5" fill-opacity=".14" stroke="#c8a8ff" stroke-width="3"/>
+                <path d="M55 105 H445 M55 145 H445 M55 185 H445 M130 65 V215 M205 65 V215 M280 65 V215 M355 65 V215" stroke="#b98aff" fill="none"/>
+                <g fill="#d8c6ff" font-size="12">
+                  <text x="73" y="92">FWD</text><text x="145" y="92">ACCOM.</text>
+                  <text x="220" y="132">ENGINE</text><text x="370" y="172">AFT</text>
+                </g>
+                <path d="M75 235 H425" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 5"/>
+              </svg>
+              <span>GENERAL ARRANGEMENT / PLAN</span>
+            </div>
+            <span class="visual-number">04</span>
+            <span class="visual-open">OPEN DESIGN BRIEF ↗</span>
+          </div>
+          <div class="visual-card-info">
+            <span class="visual-category">VESSEL ARRANGEMENT</span>
+            <h3>General Arrangement</h3>
+            <p>Compartments, machinery spaces, access, safety and functional layout.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- LEARNING STUDIO -->
+    <section class="learning-section section-shell" id="learningStudio">
+      <div class="section-heading">
+        <span class="section-kicker">03 / ACADEMIC KNOWLEDGE SYSTEM</span>
+        <h2>THE ENGINEERING <span>CURRICULUM</span></h2>
+        <p>Follow the design process through eighteen connected units. Each unit opens as a focused technical lesson.</p>
+      </div>
+
+      <div class="learning-toolbar">
+        <div class="learning-count">
+          <span class="count-orb"></span>
+          <span><strong id="visibleUnitCount">18</strong> ENGINEERING UNITS</span>
+        </div>
+        <div class="learning-controls">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="unitSearch" placeholder="Search engineering topics..." aria-label="Search engineering topics">
+          </label>
+          <select id="unitFilter" aria-label="Filter engineering units">
+            <option value="all">All domains</option>
+            <option value="design">Design & Geometry</option>
+            <option value="hydro">Hydrostatics & Stability</option>
+            <option value="performance">Performance & Hydrodynamics</option>
+            <option value="structure">Structures & Materials</option>
+            <option value="production">Production & Validation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="learning-layout">
+        <aside class="learning-sidebar glass-panel">
+          <div class="sidebar-heading">
+            <span>DESIGN PROCESS</span>
+            <span class="sidebar-status">18 UNITS</span>
+          </div>
+          <div class="process-track">
+            <div class="process-line"></div>
+            <a href="#unitGrid" class="process-step active"><span>01</span> CONCEPT & FORM</a>
+            <a href="#unitGrid" class="process-step"><span>02</span> HYDROSTATICS</a>
+            <a href="#unitGrid" class="process-step"><span>03</span> PERFORMANCE</a>
+            <a href="#unitGrid" class="process-step"><span>04</span> STRUCTURAL DESIGN</a>
+            <a href="#unitGrid" class="process-step"><span>05</span> PRODUCTION</a>
+          </div>
+          <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <p>Design is iterative. Changes in one discipline may affect the entire vessel.</p>
+          </div>
+        </aside>
+
+        <div class="unit-grid" id="unitGrid" aria-live="polite">
+          <!-- Generated by naval-architecture.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="calculator-section section-shell" id="designCalculator">
+      <div class="section-heading">
+        <span class="section-kicker">04 / ENGINEERING WORKBENCH</span>
+        <h2>HYDROSTATIC <span>CALCULATOR</span></h2>
+        <p>Estimate displacement and tonnes per centimetre immersion using principal dimensions and an assumed block coefficient.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <div class="calculator-panel glass-panel">
+          <div class="panel-topline">
+            <span>VESSEL INPUT PARAMETERS</span>
+            <span class="calculator-live"><i></i> READY</span>
+          </div>
+
+          <div class="input-grid">
+            <label class="engineering-input">
+              <span>Length between perpendiculars (L)</span>
+              <div><input id="calcLength" type="number" min="0.1" step="0.1" value="120"><b>m</b></div>
+            </label>
+            <label class="engineering-input">
+              <span>Beam (B)</span>
+              <div><input id="calcBeam" type="number" min="0.1" step="0.1" value="20"><b>m</b></div>
+            </label>
+            <label class="engineering-input">
+              <span>Draft (T)</span>
+              <div><input id="calcDraft" type="number" min="0.1" step="0.1" value="7"><b>m</b></div>
+            </label>
+            <label class="engineering-input">
+              <span>Block coefficient (Cb)</span>
+              <div><input id="calcCb" type="number" min="0.01" max="1" step="0.01" value="0.70"><b>—</b></div>
+            </label>
+            <label class="engineering-input input-wide">
+              <span>Water density (ρ)</span>
+              <div><input id="calcDensity" type="number" min="0.1" step="0.001" value="1.025"><b>t/m³</b></div>
+            </label>
+          </div>
+
+          <button class="btn-primary calculate-button" id="calculateHydrostatics" type="button">
+            CALCULATE ESTIMATE <span>↗</span>
+          </button>
+          <p class="calculator-disclaimer">Preliminary estimate only. Actual hydrostatic particulars must be derived from the vessel's approved hull geometry and loading condition.</p>
+        </div>
+
+        <div class="results-panel">
+          <div class="result-card result-primary">
+            <span class="result-label">ESTIMATED DISPLACEMENT</span>
+            <strong id="displacementResult">12,054.0 <small>tonnes</small></strong>
+            <p>ρ × L × B × T × Cb</p>
+            <div class="result-decoration">Δ</div>
+          </div>
+          <div class="result-card">
+            <span class="result-label">ESTIMATED TPC</span>
+            <strong id="tpcResult">24.6 <small>t/cm</small></strong>
+            <p>ρ × L × B × Cwp / 100</p>
+            <span class="result-footnote">Cwp is approximated from Cb in this simplified tool.</span>
+          </div>
+          <div class="result-warning" id="calculatorMessage" role="status">
+            <span>ⓘ</span>
+            <p>Estimates use a simplified block-volume model. They are not a substitute for hydrostatic tables or a naval architect's approved calculations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN FLOW -->
+    <section class="design-flow-section section-shell">
+      <div class="section-heading">
+        <span class="section-kicker">05 / SYSTEM THINKING</span>
+        <h2>FROM CONCEPT TO <span>SEA TRIALS</span></h2>
+        <p>Ship design is a sequence of linked decisions, verification loops and engineering trade-offs.</p>
+      </div>
+
+      <div class="design-flow">
+        <div class="flow-node"><span>01</span><strong>MISSION</strong><small>Requirements & constraints</small></div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node"><span>02</span><strong>HULL FORM</strong><small>Geometry & hydrostatics</small></div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node"><span>03</span><strong>ANALYSIS</strong><small>Stability & performance</small></div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node"><span>04</span><strong>INTEGRATION</strong><small>Structure & arrangement</small></div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node"><span>05</span><strong>VALIDATION</strong><small>Trials & verification</small></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="assessment-section section-shell" id="assessment">
+      <div class="section-heading">
+        <span class="section-kicker">06 / KNOWLEDGE VERIFICATION</span>
+        <h2>DESIGN ENGINEERING <span>ASSESSMENT</span></h2>
+        <p>Test your understanding of naval architecture principles, engineering calculations and design judgment.</p>
+      </div>
+
+      <div class="quiz-panel glass-panel" id="quizPanel">
+        <div class="quiz-topline">
+          <div>
+            <span class="section-kicker">FINAL KNOWLEDGE CHECK</span>
+            <h3>Naval Architecture Assessment</h3>
+          </div>
+          <div class="quiz-counter"><strong id="quizCurrent">01</strong><span>/</span><span id="quizTotal">20</span></div>
+        </div>
+
+        <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+        <div id="quizQuestionArea">
+          <p class="question-label">QUESTION 01</p>
+          <h4 id="quizQuestion">Loading assessment...</h4>
+          <div class="quiz-options" id="quizOptions"></div>
+        </div>
+
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite" hidden></div>
+
+        <div class="quiz-actions">
+          <button class="btn-secondary" id="quizRestart" type="button">RESTART</button>
+          <button class="btn-primary" id="quizNext" type="button" disabled>NEXT QUESTION <span>→</span></button>
+        </div>
+      </div>
+      <div class="quiz-result glass-panel" id="quizResult" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section section-shell" id="references">
+      <div class="section-heading">
+        <span class="section-kicker">07 / TECHNICAL LIBRARY</span>
+        <h2>ENGINEERING <span>REFERENCES</span></h2>
+        <p>Core technical sources for further study. Always consult the current applicable edition, class rules and vessel-specific requirements.</p>
+      </div>
+
+      <div class="reference-grid">
+        <article class="reference-item">
+          <span class="reference-index">REF / 01</span>
+          <h3>IMO — International Maritime Organization</h3>
+          <p>SOLAS and the 2008 Intact Stability Code, as applicable to the vessel and statutory context.</p>
+          <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">Official IMO website ↗</a>
+        </article>
+        <article class="reference-item">
+          <span class="reference-index">REF / 02</span>
+          <h3>IACS — International Association of Classification Societies</h3>
+          <p>Unified Requirements, structural standards and classification-related technical material.</p>
+          <a href="https://iacs.org.uk/" target="_blank" rel="noopener noreferrer">Official IACS website ↗</a>
+        </article>
+        <article class="reference-item">
+          <span class="reference-index">REF / 03</span>
+          <h3>ITTC — Recommended Procedures</h3>
+          <p>Model testing, resistance, propulsion and hydrodynamic experimental procedures.</p>
+          <a href="https://www.ittc.info/" target="_blank" rel="noopener noreferrer">Official ITTC website ↗</a>
+        </article>
+        <article class="reference-item">
+          <span class="reference-index">REF / 04</span>
+          <h3>Rawson & Tupper — Basic Ship Theory</h3>
+          <p>Foundational coverage of ship geometry, hydrostatics, stability and resistance.</p>
+          <span class="reference-note">Academic textbook — consult the edition available to you.</span>
+        </article>
+        <article class="reference-item">
+          <span class="reference-index">REF / 05</span>
+          <h3>Principles of Naval Architecture</h3>
+          <p>Society of Naval Architects and Marine Engineers (SNAME), covering core naval architecture disciplines.</p>
+          <a href="https://www.sname.org/" target="_blank" rel="noopener noreferrer">Official SNAME website ↗</a>
+        </article>
+        <article class="reference-item">
+          <span class="reference-index">REF / 06</span>
+          <h3>Classification Society Rules</h3>
+          <p>Applicable design requirements from the vessel's selected class, such as DNV or ABS.</p>
+          <a href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer">DNV official website ↗</a>
+        </article>
+      </div>
+
+      <p class="references-caveat">
+        Reference note: this library is a starting point, not a complete compliance checklist.
+        Regulatory applicability depends on vessel type, size, service, flag, construction date
+        and classification basis.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-symbol">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M5 31 L24 8 L43 31 L24 25 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 35 Q24 28 40 35 M12 40 Q24 35 36 40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>MARITERRA</strong><small>THE FUTURE OF MARITIME KNOWLEDGE</small></span>
+        </a>
+        <p>Engineering knowledge. Maritime innovation. A deeper understanding of the sea.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MARITERRA. All rights reserved.</span>
+        <span>Founded by <strong>Engineer Zeinab Mohamed</strong></span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LESSON MODAL -->
+  <div class="modal-backdrop" id="lessonModal" aria-hidden="true">
+    <section class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="lessonModalKicker">UNIT 01 / ENGINEERING KNOWLEDGE</span>
+          <h2 id="lessonModalTitle">Lesson title</h2>
+        </div>
+        <button class="modal-close" id="closeLessonModal" type="button" aria-label="Close lesson">×</button>
+      </div>
+      <div class="modal-body" id="lessonModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="previousLesson" type="button">← PREVIOUS UNIT</button>
+        <button class="btn-primary" id="nextLesson" type="button">NEXT UNIT →</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- VISUAL DETAIL MODAL -->
+  <div class="modal-backdrop visual-modal-backdrop" id="visualModal" aria-hidden="true">
+    <section class="visual-modal" role="dialog" aria-modal="true" aria-labelledby="visualModalTitle">
+      <button class="modal-close visual-modal-close" id="closeVisualModal" type="button" aria-label="Close visual brief">×</button>
+      <div class="visual-modal-art" id="visualModalArt"></div>
+      <div class="visual-modal-copy">
+        <span class="modal-kicker" id="visualModalKicker">ENGINEERING VISUAL LAB</span>
+        <h2 id="visualModalTitle">Design brief</h2>
+        <div id="visualModalDescription"></div>
+      </div>
+    </section>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

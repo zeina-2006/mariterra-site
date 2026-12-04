@@ -1,0 +1,75 @@
+/* MARITERRA | Smart Navigation page. Loads after academics.css and tech.css */
+.nv-page{background:#04071a}
+.nv-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.nv-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.nv-page .tgrid4{grid-template-columns:repeat(2,1fr)}.nv-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.nv-page .tgrid4,.nv-page .tgrid3{grid-template-columns:1fr}}
+.nv-page .discipline-image.noimg{background:linear-gradient(135deg,#0b2447,#070816)}
+/* loader: compass rose finds its heading */
+.nv-loader{background:radial-gradient(circle at 50% 45%,#0b1b3d,#03050f 72%)}
+.nv-compass{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.nv-compass svg{position:absolute;inset:0;width:100%;height:100%}
+.nv-compass .ring{fill:none;stroke:rgba(34,211,238,.55);stroke-width:1.5}
+.nv-compass .tick{stroke:rgba(196,181,253,.7);stroke-width:1.5}
+.nv-compass .rose{transform-origin:100px 100px;animation:roseSpin 2.6s cubic-bezier(.3,.1,.2,1) infinite}
+.nv-compass .needle{transform-origin:100px 100px;animation:needle 2.6s cubic-bezier(.3,.1,.2,1) infinite}
+.nv-compass .needle path:first-child{fill:#22d3ee}.nv-compass .needle path:last-child{fill:#e9d5ff}
+@keyframes roseSpin{0%{transform:rotate(-140deg)}60%,100%{transform:rotate(0)}}
+@keyframes needle{0%{transform:rotate(200deg)}55%{transform:rotate(-14deg)}75%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+.nv-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:30px;font-weight:700;text-shadow:0 0 18px #22d3ee;margin-top:6px}
+.nv-num span{font-size:16px;color:#67e8f9;margin-left:2px}
+/* mouse glow */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(34,211,238,.14),rgba(124,58,237,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* heading gauge */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#67e8f9;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #22d3ee}
+.dg-dial{width:54px;height:54px;border:1.5px solid rgba(34,211,238,.6);border-radius:50%;position:relative;box-shadow:0 0 14px rgba(34,211,238,.35) inset}
+.dg-dial i{position:absolute;left:50%;top:50%;width:2px;height:22px;margin-left:-1px;margin-top:-22px;background:linear-gradient(#22d3ee,transparent);transform-origin:50% 100%;border-radius:2px;box-shadow:0 0 8px #22d3ee}
+.dg-dial:before{content:"N";position:absolute;top:-1px;left:50%;transform:translateX(-50%);font-size:7px;color:#e9d5ff}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.nv-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.nv-scene{position:absolute;inset:0;overflow:hidden}
+.nv-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.nv-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(4,7,26,.15),rgba(4,7,26,.75) 70%),linear-gradient(0deg,#04071a 0%,transparent 30%),linear-gradient(180deg,rgba(4,7,26,.7),transparent 25%)}
+.nv-radar{position:absolute;left:50%;top:48%;width:min(110vh,120vw);height:min(110vh,120vw);margin:calc(min(110vh,120vw)/-2) 0 0 calc(min(110vh,120vw)/-2);border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 0deg,rgba(34,211,238,0) 0deg,rgba(34,211,238,0) 300deg,rgba(34,211,238,.28) 358deg,rgba(103,232,249,.7) 360deg);
+ -webkit-mask:radial-gradient(circle,#000 0,#000 68%,transparent 70%);mask:radial-gradient(circle,#000 0,#000 68%,transparent 70%);animation:sweep 7s linear infinite;mix-blend-mode:screen;opacity:.55}
+.nv-rings{position:absolute;left:50%;top:48%;width:min(110vh,120vw);height:min(110vh,120vw);margin:calc(min(110vh,120vw)/-2) 0 0 calc(min(110vh,120vw)/-2);pointer-events:none;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0,transparent 11.5%,rgba(34,211,238,.18) 11.7%,transparent 12%);animation:spinSlow 90s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes spinSlow{to{transform:rotate(-360deg)}}
+.nv-blips{position:absolute;inset:0;pointer-events:none}
+.nv-blips b{position:absolute;width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 12px #22d3ee;animation:blip 7s ease-out infinite;opacity:0}
+.nv-blips b:nth-child(1){left:22%;top:34%;animation-delay:-1s}.nv-blips b:nth-child(2){left:71%;top:28%;animation-delay:-2.6s}.nv-blips b:nth-child(3){left:63%;top:62%;animation-delay:-4s}.nv-blips b:nth-child(4){left:31%;top:68%;animation-delay:-5.4s}.nv-blips b:nth-child(5){left:82%;top:54%;animation-delay:-.2s}.nv-blips b:nth-child(6){left:12%;top:52%;animation-delay:-3.3s}
+@keyframes blip{0%{opacity:1;transform:scale(1)}18%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+.nv-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.nv-hero-content .eyebrow{justify-content:center}
+.nv-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.nv-hero-content h1 span{color:#67e8f9;text-shadow:0 0 30px rgba(34,211,238,.8)}
+.bearing-title{animation:bearIn 1.7s .3s both cubic-bezier(.2,.7,.2,1)}
+@keyframes bearIn{0%{opacity:0;transform:perspective(900px) rotateX(55deg) translateY(30px);filter:blur(12px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.nv-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.nv-hero-content .hero-buttons{justify-content:center}
+.nv-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(6,12,34,.65);border:1px solid rgba(103,232,249,.5);color:#e0faff;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(34,211,238,.25);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* ship sailing a dashed course line */
+.course{position:absolute;left:0;right:0;bottom:11%;height:90px;pointer-events:none;z-index:2}
+.course:before{content:"";position:absolute;left:0;right:0;top:62px;border-top:2px dashed rgba(103,232,249,.55)}
+.course .wp{position:absolute;top:56px;width:12px;height:12px;border:2px solid #67e8f9;border-radius:50%;background:#04071a;box-shadow:0 0 10px #22d3ee}
+.course .wp:nth-of-type(1){left:18%}.course .wp:nth-of-type(2){left:46%}.course .wp:nth-of-type(3){left:74%}
+.ship{position:absolute;top:0;left:-160px;width:130px;color:#67e8f9;animation:sail 24s linear infinite;filter:drop-shadow(0 0 12px rgba(34,211,238,.9))}
+.ship svg{width:100%;overflow:visible;fill:rgba(8,16,44,.95);stroke:#67e8f9;stroke-width:2}
+.ship .bob{animation:bob 3s ease-in-out infinite}
+@keyframes sail{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 320px))}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-width:700px){.ship{width:90px}.nv-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.nv-radar,.nv-rings,.nv-blips b,.ship,.bearing-title,.nv-compass .rose,.nv-compass .needle{animation:none}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.nv-page .reveal{opacity:1;transform:none}
+.nv-page .page-loader{animation:nvLoaderSafe 0s 3.2s forwards}
+@keyframes nvLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.nv-page .t-modal.show{z-index:10000}

@@ -1,0 +1,15 @@
+{
+  "name": "mariterra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MARITERRA - maritime e-learning site (Node backend)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

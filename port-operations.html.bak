@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 19 | Port Operations | MARITERRA</title>
+<link rel="stylesheet" href="port-operations.css">
+</head>
+<body>
+
+<!-- Page backdrop: ocean image + falling rain (canvas). Reduced-motion users get the still image. -->
+<div id="oceanBg" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<!-- ===== INTRO BLOCK (swappable): replace everything between the markers, keep id="intro" ===== -->
+<div id="intro">
+  <svg id="introSvg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="bp grid"><path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/></g>
+    <!-- coast, quay and berth slips -->
+    <g class="bp draw d1">
+      <path d="M0 60H120L150 90H330L350 70H800"/>
+      <path d="M350 70V130M430 70V130M510 70V130M590 70V130M670 70V130M750 70V130"/>
+      <path d="M350 130H380M430 130H460M510 130H540M590 130H620M670 130H700"/>
+      <path d="M60 60V30H100V60M70 30V18H90V30"/>
+      <path d="M150 90V120"/>
+    </g>
+    <!-- breakwaters and lighthouse -->
+    <g class="bp draw d2">
+      <path d="M120 250Q180 250 210 300L260 380"/>
+      <path d="M120 262Q172 262 198 305L246 386"/>
+      <path d="M640 250Q580 250 550 300L500 380"/>
+      <path d="M640 262Q588 262 562 305L514 386"/>
+      <path d="M690 200V150L704 150V200M686 150H708M690 150V135H704V150M688 135H706"/>
+      <path d="M697 135V122M690 128L680 122M704 128L714 122"/>
+    </g>
+    <!-- ship route, drawn into the harbour -->
+    <g class="bp draw d3">
+      <path class="route" d="M380 440C380 380 380 340 380 300S380 220 380 160"/>
+    </g>
+    <!-- tug and pilot boat -->
+    <g class="bp draw d4">
+      <path d="M300 250h40l6 -14h14v14h6l-8 12h-50z"/>
+      <path d="M312 250v-8h12v8"/>
+      <path d="M440 330h26l8 -8h8l-6 12h-36z"/>
+      <path d="M400 190h38l8 -22h-62z" style="display:none"/>
+      <path d="M365 430h30l10 -22h-50zM365 408V392h30v16M372 392v-10h16v10"/>
+    </g>
+    <!-- depth sounding rings -->
+    <g class="bp ping"><circle cx="380" cy="300" r="20"/><circle cx="380" cy="300" r="20"/><circle cx="380" cy="300" r="20"/></g>
+    <g class="bp draw d4"><path d="M20 410H120M20 400V420M120 400V420M60 410v-6M80 410v-6M100 410v-6"/></g>
+  </svg>
+  <div class="introText">
+    <div class="field">FIELD 19</div>
+    <h1>PORT OPERATIONS</h1>
+    <div class="sub">FROM THE SEA BUOY TO THE QUAY</div>
+  </div>
+  <div class="sonarLoader" aria-hidden="true"><span class="sonarCap">SOUNDING THE CHANNEL</span><div class="sonarLine"><i></i></div></div>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
+<!-- ===== END INTRO BLOCK ===== -->
+
+<header class="top">
+  <nav id="cardNav"></nav>
+</header>
+
+<main id="app" hidden>
+  <section class="hero" id="heroBg">
+    <div class="heroIn">
+      <div class="badge">FIELD 19 / PORT OPERATIONS</div>
+      <h2 class="gsplit">Port Operations</h2>
+      <p>How a port works as one system: governance, layout, vessel arrival, terminals, equipment, the gate, performance, security, environment and port call documents.</p>
+      <div class="prog"><div class="progBar"><div id="progFill"></div></div><span id="progText"></span></div>
+    </div>
+    <div class="heroPic"><img id="heroImg" alt="Port operations at a quay in the rain"></div>
+  </section>
+  <svg class="waves" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0 20Q50 4 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20T900 20T1000 20T1100 20T1200 20"/>
+    <path class="w2" d="M0 28Q50 12 100 28T200 28T300 28T400 28T500 28T600 28T700 28T800 28T900 28T1000 28T1100 28T1200 28"/>
+  </svg>
+
+  <div id="catalogue">
+    <h2 class="sec gsplit">The 14 units</h2>
+    <section id="units" class="units"></section>
+    <section class="exam">
+      <h2 class="sec gsplit">Final exam</h2>
+      <p class="note">20 questions on all 14 units. Pass mark 70% (14 of 20). Each question is corrected and explained after you submit.</p>
+      <button class="btn" id="startQuiz" type="button">Start the exam</button>
+      <div id="quizBox" hidden></div>
+    </section>
+  </div>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<div id="figurePanel" class="figurePanel" hidden></div>
+
+<button id="marinaBtn" class="marinaBtn" type="button" aria-label="Ask Marina"><span>Marina</span></button>
+<div id="marinaPanel" class="marinaPanel" hidden>
+  <div class="mHead"><strong>Marina</strong><span>Card 19 assistant</span><button type="button" id="marinaClose" aria-label="Close">×</button></div>
+  <div id="marinaLog" class="mLog"></div>
+  <form id="marinaForm" class="mForm"><input id="marinaInput" type="text" dir="auto" autocomplete="off" placeholder="Ask in any language"><button type="submit">Send</button></form>
+</div>
+
+<script src="port-operations.js"></script>
+</body>
+</html>

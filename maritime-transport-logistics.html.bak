@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<!--
+  MARITERRA — Card 17: Maritime Transport & Logistics
+  ============================================================
+  How to wire this card into the site:
+  1) Put the three files in the same folder as the rest of the site pages
+     (maritime-transport-logistics.html / .css / .js).
+  2) On the cards page (index / Academic Hub) point Card 17 at this page:
+     <a href="maritime-transport-logistics.html">Card 17 — Maritime Transport &amp; Logistics</a>
+  3) Images are read from an "images" folder next to these files.
+     Every expected file name is listed in one place at the top of the
+     JavaScript file (the UNITS array) and in the References section notes.
+     A missing image hides itself; it never shows a broken icon.
+-->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card 17 — Maritime Transport &amp; Logistics | MARITERRA</title>
+<meta name="description" content="MARITERRA Card 17 — Maritime Transport & Logistics: 12 units, from the logistics chain and the shipping market to ports, containers, charters, documents, cost and regulation, with case studies, calculators and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maritime-transport-logistics.css">
+</head>
+<body>
+
+<!-- Ocean background: the wave crosses the screen once, then stays behind the card -->
+<canvas id="oceanBg" aria-hidden="true"></canvas>
+
+<!-- ===== Loading scene: a row of ports built side by side, with the Suez Canal on top ===== -->
+<div class="loader" id="loader" aria-label="Loading">
+  <div class="loader-scene">
+    <svg id="buildShip" viewBox="0 0 900 460" role="img" aria-label="A row of ports side by side under the Suez Canal">
+      <!-- blueprint grid -->
+      <g class="bp-grid" aria-hidden="true">
+        <path d="M0 60 H900 M0 120 H900 M0 180 H900 M0 240 H900 M0 300 H900 M0 360 H900 M0 420 H900"/>
+        <path d="M60 0 V460 M180 0 V460 M300 0 V460 M420 0 V460 M540 0 V460 M660 0 V460 M780 0 V460"/>
+      </g>
+
+      <!-- water under the ports -->
+      <g class="dock" aria-hidden="true">
+        <path d="M60 400 Q 105 388 150 400 T 240 400 T 330 400 T 420 400 T 510 400 T 600 400 T 690 400 T 780 400 T 840 400"/>
+        <path d="M60 424 Q 105 412 150 424 T 240 424 T 330 424 T 420 424 T 510 424 T 600 424 T 690 424 T 780 424 T 840 424"/>
+      </g>
+
+      <!-- gantry rail spanning all the ports -->
+      <g class="crane" aria-hidden="true">
+        <path d="M40 100 V400 M860 100 V400"/>
+        <path d="M30 100 H870"/>
+        <line id="craneCable" x1="450" y1="100" x2="450" y2="150"/>
+        <rect id="craneHook" x="442" y="150" width="16" height="14" rx="2"/>
+      </g>
+
+      <!-- the canal and the four ports, drawn faintly and then lit up block by block -->
+      <g class="ghost" aria-hidden="true">
+        <path d="M60 36 H840 M60 76 H840"/>
+        <path d="M160 76 V330 M360 76 V330 M560 76 V330 M760 76 V330"/>
+        <path d="M80 360 H240 M280 360 H440 M480 360 H640 M680 360 H840"/>
+      </g>
+      <text x="450" y="28" class="canal-lbl" text-anchor="middle">SUEZ CANAL</text>
+
+      <!-- built by JavaScript as the loading bar fills -->
+      <g id="shipBlocks"></g>
+    </svg>
+    <div class="loader-bar"><div id="loaderFill"></div></div>
+  </div>
+</div>
+
+<div class="page">
+
+<div class="page">
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <img class="hero-img" src="images/card17-hero.png" alt="A container port at night with ships, cranes and stacked containers" onerror="this.remove()">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-overlay">
+    <p class="hero-kicker">MARITERRA — Academic Hub</p>
+    <h1>Card 17<br><span>Maritime Transport &amp; Logistics</span></h1>
+    <p class="hero-sub">How goods move by sea: the logistics chain, the ships, the ports, the containers, the contracts and the documents that turn a booking into a delivery.</p>
+    <div class="hero-meta">
+      <span>12 units</span><span>6 phases</span><span>40-question assessment</span>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch between dark and light mode">🌙</button>
+  </div>
+</header>
+
+<!-- ===== Sticky contents ===== -->
+<nav class="toc" id="toc" aria-label="Card contents">
+  <a href="#overview">Overview</a>
+  <a href="#scope">Scope</a>
+  <a href="#units">Units</a>
+  <a href="#calculators">Calculators</a>
+  <a href="#cases">Case studies</a>
+  <a href="#project">Voyage project</a>
+  <a href="#assessment">Assessment</a>
+  <a href="#references">References</a>
+  <a href="#progress">Progress</a>
+</nav>
+
+<main>
+
+<!-- ===== 1) Overview ===== -->
+<section id="overview" class="section">
+  <h2>Explore the discipline<span class="en">EXPLORE THE DISCIPLINE</span></h2>
+  <p class="lead">
+    This card covers <strong>maritime transport and logistics</strong>: how goods move by sea,
+    from the factory gate to the final delivery. It is about the ship as one link in a chain,
+    and about the market, the port, the box, the contract and the paperwork that make the link work.
+  </p>
+  <p>
+    The card is written as a working reference rather than a summary. Each unit has a definition,
+    the reason it matters, the applications, the mistakes that are made most often,
+    and its links to the other units. Diagrams sit with the units they explain.
+  </p>
+  <ul class="goals">
+    <li>Read a shipment as a chain of legs, handovers, costs and risks, not as one transport job.</li>
+    <li>Understand the shipping market, the main ship and cargo types, and how ports and terminals work.</li>
+    <li>Tell a voyage charter, a time charter and a bareboat charter apart, and say who pays what.</li>
+    <li>Follow the documents, from the booking to the bill of lading, and know what each one proves.</li>
+    <li>Estimate voyage time, fuel, laytime and a time charter equivalent, and know where those estimates stop being valid.</li>
+  </ul>
+  <p class="note">
+    The figures and numbers in this card are teaching figures. They show how the quantities move
+    together, not current market values. Freight rates, fuel prices and regulations change; check
+    the source named in each unit before you use a number in real work.
+  </p>
+</section>
+
+<!-- ===== 2) Scope and boundaries ===== -->
+<section id="scope" class="section">
+  <h2>Scope and boundaries with the other cards<span class="en">SCOPE &amp; BOUNDARIES</span></h2>
+  <p>
+    The same subject can appear in more than one card, so each card has a defined edge. This is where
+    Card 17 stops and the neighbouring cards start.
+  </p>
+  <table class="bounds-table">
+    <thead>
+      <tr><th>Card</th><th>What it covers</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Card 07 — Marine Diesel Engines</td><td>The engine as a machine: cycles, components, injection, cooling</td></tr>
+      <tr><td>Card 08 — Marine Propulsion Systems</td><td>The propulsion system itself: propellers, shafting, gears, drives</td></tr>
+      <tr><td>Card 13 — Naval Architecture</td><td>Naval architecture as the underlying theory</td></tr>
+      <tr><td>Card 14 — Ship Stability &amp; Hydrodynamics</td><td>Stability and hydrodynamics in full calculational detail</td></tr>
+      <tr><td>Card 16 — Ship Design &amp; Construction</td><td>How a ship is designed and built</td></tr>
+      <tr class="self"><td>Card 17 — Maritime Transport &amp; Logistics</td><td>How goods move by sea: the chain, the market, ports, containers, charters, documents, cost and rules</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Ship design, stability and engines appear here as <strong>facts that shape a transport decision</strong>:
+    what a ship can carry, how fast it goes and what it burns. Their theory lives in the cards that own them.
+  </p>
+</section>
+
+<!-- ===== 3) The 12 units ===== -->
+<section id="units" class="section">
+  <h2>The twelve academic units<span class="en">12 ACADEMIC UNITS · 6 PHASES</span></h2>
+  <p class="note">
+    Select a unit to open its explanation: definition, engineering importance, applications,
+    common mistakes, links to other units, and its figures. Figures whose file is not in the
+    <code>images</code> folder are simply not shown.
+  </p>
+  <input type="search" id="unitSearch" class="unit-search" placeholder="Search the units (for example: CFD, weight, propeller)">
+  <div id="phasesContainer"><!-- built by JavaScript --></div>
+</section>
+
+
+<!-- ===== 6) Calculators ===== -->
+<section id="calculators" class="section">
+  <h2>Logistics calculation lab<span class="en">CALCULATORS</span></h2>
+  <p class="note">
+    These calculators are for learning the relationships, not for producing design values.
+    Each one shows its inputs, its equation, its result and the limits of the model. A real
+    voyage needs the actual charter party, current rates and an experienced operator's review.
+  </p>
+  <div class="calc-tabs" id="calcTabs"><!-- built by JavaScript --></div>
+  <div class="calc-panel" id="calcPanel"><!-- built by JavaScript --></div>
+</section>
+
+
+<!-- ===== Case studies ===== -->
+<section id="cases" class="section">
+  <h2>Case studies from real operations<span class="en">CASE STUDIES</span></h2>
+  <p>
+    A case study here follows the decisions and their consequences: what happened, what each party had to choose, and what it cost.
+  </p>
+  <details class="case" open>
+    <summary>Case study A - The Suez Canal and the Red Sea diversion, 2023 to 2026</summary>
+    <p>From late 2023 attacks on ships in the Red Sea pushed most container lines to route around the Cape of Good Hope, adding roughly ten days and several thousand nautical miles per voyage. Suez Canal revenue fell sharply, and the cost appeared in freight rates, surcharges and inventory. Through 2026 traffic recovered: the Suez Canal Authority recorded the container ship ONE CONTINUITY transiting on 15 November 2026 as its line returned, and November 2026 revenue was reported at about double the same month a year earlier, though still below pre-disruption levels. The case teaches chokepoint dependence, the real cost of rerouting and how slowly a network returns once it has reorganised.</p>
+  </details>
+  <details class="case">
+    <summary>Case study B - One container from booking to delivery</summary>
+    <p>A single 40 ft container of manufactured goods, followed through every handover: booking and space allocation, empty pick-up, stuffing and sealing, export customs, gate-in and terminal cut-off, loading, the sea leg, discharge, import clearance, free time and delivery, with the documents issued at each stage. The case shows where time is actually spent and which party carries the risk at each point.</p>
+  </details>
+  <details class="case">
+    <summary>Case study C - A Panamax grain voyage charter</summary>
+    <p>A 60,000 tonne grain cargo on a Panamax under a voyage charter, with a shore loading rate of 8,000 tonnes per day: allowed laytime is 7.5 days. The ship completes loading in 9 days 6 hours, so 1.75 days of demurrage is due at the charter rate. The case works the numbers and then asks the harder question: who actually caused the delay, and what would have prevented it.</p>
+  </details>
+  <details class="case">
+    <summary>Case study D - Port congestion and terminal productivity</summary>
+    <p>A terminal with high crane rates but long container dwell: the bottleneck is the yard and the gate, not the quay. The case traces a queue of ships back to a landside constraint, and shows why berth productivity, dwell time and truck turn time have to be read together.</p>
+  </details>
+  <p class="note">Case A reflects the situation checked in November 2026. Shipping routes and rules move quickly: confirm current status with the sources in the References section.</p>
+</section>
+
+<!-- ===== Voyage project ===== -->
+<section id="project" class="section">
+  <h2>Plan your own voyage<span class="en">VOYAGE PROJECT</span></h2>
+  <p>
+    Ten steps, in order. Mark each step when it is done; progress is saved on your own device.
+    The output is a voyage and logistics plan that shows how you thought, what you calculated and why
+    you chose what you chose. It is a learning exercise, not a commercial offer.
+  </p>
+  <ol class="dys-list" id="dysList">
+    <li>Choose the cargo and describe it: type, quantity, weight, value and any special needs.</li>
+    <li>Choose the origin, the destination and the ports.</li>
+    <li>Choose the ship type and the service: liner or tramp, container or bulk.</li>
+    <li>Choose the contract form: booking, voyage charter or time charter.</li>
+    <li>Choose the route and estimate the distance, the speed and the sea days.</li>
+    <li>Estimate fuel and the voyage costs.</li>
+    <li>Estimate port time, laytime and the risk of demurrage.</li>
+    <li>List the documents and the Incoterms rule for the sale.</li>
+    <li>Identify the regulatory requirements: safety, pollution, dangerous goods, customs.</li>
+    <li>Write the plan up and justify every decision, with the cost and the time of the whole chain.</li>
+  </ol>
+  <p class="note">
+    Go back and change an earlier step whenever a later one teaches you something new. A change of
+    route changes the days, the days change the fuel and the cost, and the write-up should show it happening.
+  </p>
+</section>
+
+<!-- ===== 9) Assessment ===== -->
+<section id="assessment" class="section">
+  <h2>Assessment — 40 questions<span class="en">ASSESSMENT · 40 QUESTIONS</span></h2>
+  <table class="quiz-dist">
+    <tr><th>Type</th><th>Questions</th></tr>
+    <tr><td>Multiple choice</td><td>8</td></tr>
+    <tr><td>True / false</td><td>8</td></tr>
+    <tr><td>Matching</td><td>10</td></tr>
+    <tr><td>Written answers</td><td>8</td></tr>
+    <tr><td>Calculations</td><td>6</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>40</strong></td></tr>
+  </table>
+  <p>
+    Pass mark: <strong>70%</strong>. Multiple choice, true/false, matching and calculation questions
+    are marked automatically. Written answers are self-reviewed against a model answer, and are not
+    counted in the score.
+  </p>
+  <button id="startQuiz" class="btn" type="button">Start the assessment</button>
+  <div id="quizBox" class="quiz-box" hidden></div>
+</section>
+
+
+<!-- ===== References ===== -->
+<section id="references" class="section">
+  <h2>References<span class="en">SOURCES</span></h2>
+  <p>
+    References are part of the card, not decoration at the bottom of the page. Each entry below is a
+    source that a unit draws on. Where a book is under copyright, the link goes to the
+    publisher or the organisation page, not to a free copy.
+  </p>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">UNCTAD - Review of Maritime Transport 2026: Shipping at a crossroads</span>
+      <span class="ref-meta">Seaborne trade, the world fleet, freight markets and port data. The annual statistical base for Units 1, 2, 3 and 6.</span>
+      <a href="https://unctad.org/system/files/official-document/rmt2026_en.pdf" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">Stopford, M. - Maritime Economics, 3rd ed., Routledge, 2009</span>
+      <span class="ref-meta">Demand, supply, the freight market, shipping cycles, liner economics and ports. Used by Units 1, 2 and 7.</span>
+    </li>
+    <li>
+      <span class="ref-title">Levinson, M. - The Box, 2nd ed., Princeton University Press, 2016</span>
+      <span class="ref-meta">How the container standardised trade and what it did to ports and labour. Used by Unit 5.</span>
+    </li>
+    <li>
+      <span class="ref-title">Alderton, P. - Reeds Sea Transport: Operation and Economics, 7th ed., 2011</span>
+      <span class="ref-meta">A practical account of trades, ships and operations. Used by Unit 3.</span>
+    </li>
+    <li>
+      <span class="ref-title">Notteboom, T., Rodrigue, J-P. &amp; Pallis, A. - Port Economics, Management and Policy</span>
+      <span class="ref-meta">Free online reference on port governance, terminals, hinterlands and performance. Used by Units 4, 6, 10 and 11.</span>
+      <a href="https://porteconomicsmanagement.org/" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">Bichou, K. - Port Operations, Planning and Logistics, Informa Law, 2013</span>
+      <span class="ref-meta">Terminal operations and planning, with performance measurement. Used by Units 4 and 11.</span>
+    </li>
+    <li>
+      <span class="ref-title">Wilson, J.F. - Carriage of Goods by Sea, 7th ed., Pearson, 2010</span>
+      <span class="ref-meta">Charter parties, bills of lading, obligations and liability. Used by Units 8 and 9.</span>
+    </li>
+    <li>
+      <span class="ref-title">ISO 668 - Series 1 freight containers: classification, dimensions and ratings</span>
+      <span class="ref-meta">The dimensional and rating standard for the containers the card describes. Used by Unit 5.</span>
+    </li>
+    <li>
+      <span class="ref-title">IMO - SOLAS, 1974, as amended</span>
+      <span class="ref-meta">Ship safety, cargo carriage, securing and fire protection. Used by Units 9, 10 and 12.</span>
+      <a href="https://www.imo.org/en/about/conventions/pages/international-convention-for-the-safety-of-life-at-sea-(solas)%2C-1974.aspx" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">IMO - MARPOL 73/78, Annex VI</span>
+      <span class="ref-meta">Air pollution prevention, EEXI and CII. Used by Units 11 and 12.</span>
+      <a href="https://www.imo.org/en/about/conventions/pages/international-convention-for-the-prevention-of-pollution-from-ships-(marpol).aspx" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">IMO - The IMO Net-Zero Framework, FAQs</span>
+      <span class="ref-meta">The draft fuel standard and emissions price, and its status. Used by Unit 12.</span>
+      <a href="https://www.imo.org/en/mediacentre/hottopics/pages/faqs-the-imo-net-zero-framework.aspx" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">International Chamber of Commerce - Incoterms 2020</span>
+      <span class="ref-meta">The eleven delivery rules and their risk transfer points. Used by Unit 9.</span>
+      <a href="https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">BIMCO</span>
+      <span class="ref-meta">Standard charter parties, clauses and contract guidance. Used by Unit 8.</span>
+      <a href="https://www.bimco.org/" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">The Baltic Exchange</span>
+      <span class="ref-meta">Freight market indices and route assessments. Used by Units 2, 7, 8 and 11.</span>
+      <a href="https://www.balticexchange.com/en/index.html" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">Digital Container Shipping Association (DCSA)</span>
+      <span class="ref-meta">Open standards for container data and the electronic bill of lading. Used by Units 5 and 10.</span>
+      <a href="https://dcsa.org/" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">World Bank - Logistics Performance Index</span>
+      <span class="ref-meta">Country logistics performance, customs and infrastructure. Used by Units 4 and 6.</span>
+      <a href="https://lpi.worldbank.org/" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">Suez Canal Authority - ONE returns to the Suez Canal, 15 November 2026</span>
+      <span class="ref-meta">A primary record of a liner returning during the 2026 recovery. Used by Unit 12 and case study A.</span>
+      <a href="https://www.suezcanal.gov.eg/English/MediaCenter/News/Pages/Sca_15-11-2026.aspx" target="_blank" rel="noopener">Open the source</a>
+    </li>
+    <li>
+      <span class="ref-title">CMA CGM - Ocean Alliance ten years and the 2026 network</span>
+      <span class="ref-meta">An alliance&#x27;s own statement of its 2026 service structure. Used by Unit 7.</span>
+      <a href="https://www.cmacgm-group.com/en/news-media/cma-cgm-and-ocean-alliance-mark-10-years-strengthening-worlds-largest-maritime-network" target="_blank" rel="noopener">Open the source</a>
+    </li>
+  </ul>
+  <p class="note">Links were checked in November 2026. The IMO net-zero framework for shipping was an approved draft that had not been adopted at the time of writing; check the IMO page for the current status.</p>
+</section>
+
+<!-- ===== 11) Progress ===== -->
+<section id="progress" class="section">
+  <h2>Progress tracker<span class="en">PROGRESS TRACKER</span></h2>
+  <p>Mark the units you have finished. Progress is stored on your own device (localStorage) and survives closing the page.</p>
+  <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  <p id="progressText">0%</p>
+  <div id="progressUnits" class="progress-units"><!-- built by JavaScript --></div>
+  <button id="resetProgress" class="btn btn-ghost" type="button">Reset progress</button>
+</section>
+
+
+<!-- ===== Closing ===== -->
+<section class="section conclusion">
+  <h2>In closing<span class="en">SUMMARY</span></h2>
+  <ul>
+    <li>Maritime transport is one link in a logistics chain. The sea leg is rarely the whole cost or the whole time.</li>
+    <li>The twelve units are coupled. A decision about route, contract or port returns as a cost, a delay or a risk elsewhere.</li>
+    <li>Use the calculators to train your feel for the relationships, never as a substitute for current data and professional judgement.</li>
+    <li>When Unit 1 is solid, move to Unit 2: the shipping market and how freight is priced.</li>
+  </ul>
+  <p class="credit">MARITERRA — The Future of Maritime Knowledge · Founder: Engineer Zeinab Mohamed</p>
+  <a href="#top" class="to-top">↑ Back to top</a>
+</section>
+
+</main>
+
+<!-- ===== Bottom navigation bar (built by JavaScript from CARD_NAV) ===== -->
+<nav class="card-nav" id="cardNav" aria-label="Card navigation"></nav>
+
+</main>
+</div><!-- /.page -->
+
+<!-- Unit explanation window -->
+<div class="modal" id="unitModal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Figure explanation panel -->
+<div class="figure-panel" id="figurePanel" hidden>
+  <div class="figure-card">
+    <button class="modal-close" id="figureClose" type="button" aria-label="Close">×</button>
+    <img id="figureImg" alt="">
+    <h3 id="figureTitle"></h3>
+    <p class="fig-cap" id="figureCaption"></p>
+    <div class="fig-detail" id="figureDetail"></div>
+    <p class="fig-file" id="figureFile"></p>
+  </div>
+</div>
+
+<!-- Marina — the card assistant -->
+<button class="marina-btn" id="marinaBtn" type="button" aria-label="Ask Marina, the card assistant">
+  <img class="marina-img" src="images/marina.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/>
+    <path d="M12 6.5 15 12l-3 5.5L9 12z"/>
+  </svg>
+  <span>Marina</span>
+</button>
+
+<div class="marina-panel" id="marinaPanel" hidden>
+  <div class="marina-head">
+    <div>
+      <strong>Marina</strong>
+      <small>Card 17 assistant</small>
+    </div>
+    <button id="marinaClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="marina-log" id="marinaLog"></div>
+  <form class="marina-form" id="marinaForm">
+    <input id="marinaInput" type="text" autocomplete="off" placeholder="Ask about a unit, a figure, a case study or a reference…">
+    <button type="submit">Ask</button>
+  </form>
+</div>
+
+<script src="maritime-transport-logistics.js"></script>
+</body>
+</html>

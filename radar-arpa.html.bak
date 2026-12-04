@@ -1,0 +1,1437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="MARITERRA Academic Reference — Radar and ARPA Systems: marine radar engineering, target tracking, radar plotting, collision assessment and integrated bridge navigation.">
+  <title>Radar & ARPA Systems | MARITERRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="radar-arpa.css">
+  <script src="radar-arpa.js" defer></script>
+</head>
+
+<body class="discipline-page radar-arpa-page">
+
+  <a class="skip-link" href="#main-content">Skip to learning content</a>
+
+  <!-- LOADER -->
+  <div class="page-loader" id="page-loader" aria-live="polite">
+    <div class="loader-orbit">
+      <span class="loader-core"></span>
+      <span class="loader-ring loader-ring-one"></span>
+      <span class="loader-ring loader-ring-two"></span>
+    </div>
+    <div class="loader-brand">MARITERRA</div>
+    <p>Initializing Radar & ARPA Systems...</p>
+    <div class="loader-progress">
+      <span></span>
+    </div>
+  </div>
+
+  <!-- AMBIENT BACKGROUND -->
+  <div class="ambient-background" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-one"></div>
+    <div class="ambient-glow ambient-glow-two"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="index.html" aria-label="MARITERRA Home">
+        <span class="brand-symbol">
+          <span class="brand-symbol-core">M</span>
+          <span class="brand-symbol-orbit"></span>
+        </span>
+        <span class="brand-copy">
+          <strong>MARITERRA</strong>
+          <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="academics.html" class="active">Academics</a>
+        <a href="technology.html">Technology</a>
+        <a href="maritime-world.html">Maritime World</a>
+        <a href="environment.html">Environment</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-login" href="login.html">Log In</a>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle"
+                type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="header-nav-mobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="header-nav-mobile" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="technology.html">Technology</a>
+      <a href="maritime-world.html">Maritime World</a>
+      <a href="environment.html">Environment</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="academics.html">Academic Hub</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Radar & ARPA Systems</span>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="discipline-hero" id="discipline-hero">
+      <div class="hero-content">
+
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>MARITERRA ACADEMIC REFERENCE</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img">
+            <circle cx="60" cy="60" r="46" class="radar-circle"></circle>
+            <circle cx="60" cy="60" r="31" class="radar-circle radar-circle-inner"></circle>
+            <circle cx="60" cy="60" r="15" class="radar-circle radar-circle-inner"></circle>
+            <path d="M60 14 V60 L94 26" class="radar-sweep"></path>
+            <path d="M60 60 L91 42" class="radar-sweep-line"></path>
+            <circle cx="91" cy="42" r="4" class="radar-target"></circle>
+            <circle cx="36" cy="76" r="3" class="radar-target"></circle>
+            <circle cx="60" cy="60" r="4" class="radar-center"></circle>
+          </svg>
+        </div>
+
+        <p class="hero-kicker">MARITIME NAVIGATION SYSTEMS</p>
+
+        <h1>
+          RADAR <span>&</span> ARPA
+          <strong>SYSTEMS</strong>
+        </h1>
+
+        <p class="hero-description">
+          An advanced academic reference covering marine radar engineering,
+          electromagnetic principles, target detection, radar plotting,
+          automatic tracking, collision assessment and integrated bridge operations.
+        </p>
+
+        <div class="hero-tags">
+          <span><i class="tag-dot"></i> Radar Engineering</span>
+          <span><i class="tag-dot"></i> Target Tracking</span>
+          <span><i class="tag-dot"></i> Collision Assessment</span>
+          <span><i class="tag-dot"></i> Bridge Operations</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#learning-content" class="primary-action">
+            Explore the Discipline <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#assessment" class="secondary-action">
+            Assessment Center
+          </a>
+        </div>
+
+        <div class="hero-attribution">
+          <span>Academic direction</span>
+          <strong>Engineer Zeinab Mohamed</strong>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Radar system visualization">
+        <div class="radar-visual-frame">
+          <div class="radar-visual-top">
+            <span>RADAR DISPLAY SIMULATION</span>
+            <span class="radar-live-indicator">SYSTEM CONCEPT</span>
+          </div>
+
+          <div class="radar-screen">
+            <div class="radar-screen-grid"></div>
+            <div class="radar-screen-crosshair"></div>
+            <div class="radar-screen-sweep"></div>
+            <div class="radar-screen-range range-one"></div>
+            <div class="radar-screen-range range-two"></div>
+            <div class="radar-screen-range range-three"></div>
+            <span class="screen-target target-one"></span>
+            <span class="screen-target target-two"></span>
+            <span class="screen-target target-three"></span>
+            <span class="screen-target target-four"></span>
+            <span class="screen-own-ship"></span>
+            <span class="screen-bearing bearing-one">045°</span>
+            <span class="screen-bearing bearing-two">135°</span>
+            <span class="screen-bearing bearing-three">225°</span>
+            <span class="screen-bearing bearing-four">315°</span>
+          </div>
+
+          <div class="radar-visual-footer">
+            <span>RANGE: CONCEPTUAL</span>
+            <span>BEARING: RELATIVE</span>
+            <span>DISPLAY: PPI</span>
+          </div>
+        </div>
+
+        <div class="hero-floating-card floating-card-top">
+          <span class="floating-card-icon">⌖</span>
+          <span><strong>Target Detection</strong><small>Echo interpretation</small></span>
+        </div>
+
+        <div class="hero-floating-card floating-card-bottom">
+          <span class="floating-card-icon">◎</span>
+          <span><strong>ARPA Tracking</strong><small>Motion analysis</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINE OVERVIEW -->
+    <section class="overview-section section-shell" id="discipline-overview">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">01 / DISCIPLINE OVERVIEW</span>
+          <h2>Understanding the <span>Discipline</span></h2>
+        </div>
+        <p>
+          From the physics of electromagnetic propagation to the operational
+          interpretation of tracked targets on the bridge.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-main-card">
+          <div class="card-symbol">⌁</div>
+          <h3>Beyond the Radar Display</h3>
+          <p>
+            Marine radar is an active sensing system that transmits electromagnetic
+            energy and processes returned echoes to support the detection and
+            measurement of surrounding objects. Understanding it requires knowledge
+            of wave propagation, pulse characteristics, antenna performance,
+            receiver processing, display interpretation and the limitations
+            of the complete sensing chain.
+          </p>
+          <p>
+            ARPA extends radar-based navigation through automatic target acquisition
+            and tracking, motion estimation and the calculation of collision-related
+            parameters. Its outputs must be interpreted critically and verified
+            against the wider navigational picture.
+          </p>
+        </article>
+
+        <article class="overview-stat-card">
+          <span class="stat-icon">◈</span>
+          <strong>22</strong>
+          <span>Academic learning units</span>
+          <small>Organized across five technical parts</small>
+        </article>
+
+        <article class="overview-stat-card">
+          <span class="stat-icon">⌖</span>
+          <strong>05</strong>
+          <span>Learning parts</span>
+          <small>From fundamentals to professional practice</small>
+        </article>
+
+        <article class="overview-stat-card">
+          <span class="stat-icon">∑</span>
+          <strong>20</strong>
+          <span>Assessment questions</span>
+          <small>Applied knowledge and technical reasoning</small>
+        </article>
+      </div>
+
+      <div class="discipline-principles">
+        <article>
+          <span class="principle-number">01</span>
+          <h3>Engineering Foundations</h3>
+          <p>Understand the physical and electronic principles behind radar systems.</p>
+        </article>
+        <article>
+          <span class="principle-number">02</span>
+          <h3>Operational Competence</h3>
+          <p>Interpret echoes, configure equipment and recognize performance limitations.</p>
+        </article>
+        <article>
+          <span class="principle-number">03</span>
+          <h3>Analytical Navigation</h3>
+          <p>Evaluate relative motion, tracking data and collision risk mathematically.</p>
+        </article>
+        <article>
+          <span class="principle-number">04</span>
+          <h3>Professional Judgment</h3>
+          <p>Combine sensor information with visual observation, COLREGs and bridge procedures.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LEARNING LAYOUT -->
+    <section class="learning-section section-shell" id="learning-content">
+      <div class="section-heading learning-heading">
+        <div>
+          <span class="section-kicker">02 / ACADEMIC LEARNING STRUCTURE</span>
+          <h2>Explore the <span>Learning Units</span></h2>
+        </div>
+        <p>
+          Follow the technical sequence or select a unit directly.
+          Each unit is designed to connect scientific principles with
+          practical maritime applications.
+        </p>
+      </div>
+
+      <div class="learning-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="learning-sidebar" id="learning-sidebar">
+          <div class="sidebar-header">
+            <div>
+              <span class="sidebar-kicker">DISCIPLINE CONTENT</span>
+              <h3>Learning Map</h3>
+            </div>
+            <button class="sidebar-close" id="sidebar-close"
+                    type="button" aria-label="Close learning menu">×</button>
+          </div>
+
+          <div class="sidebar-progress">
+            <div class="progress-label">
+              <span>Learning progress</span>
+              <strong id="learning-progress-label">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="learning-progress-bar"></span>
+            </div>
+            <small id="completed-units-label">0 of 22 units completed</small>
+          </div>
+
+          <div class="unit-search-wrap">
+            <label for="unit-search">Find a learning unit</label>
+            <input type="search" id="unit-search"
+                   placeholder="Search topics..." autocomplete="off">
+          </div>
+
+          <nav class="unit-navigation" id="unit-navigation"
+               aria-label="Radar and ARPA learning units">
+
+            <div class="unit-part" data-part="part-1">
+              <button class="part-toggle" type="button" aria-expanded="true">
+                <span class="part-index">I</span>
+                <span class="part-copy">
+                  <strong>Radar Fundamentals</strong>
+                  <small>Units 01–04</small>
+                </span>
+                <span class="part-chevron">⌄</span>
+              </button>
+              <div class="part-unit-list">
+                <button class="unit-nav-item active" type="button" data-unit="1">
+                  <span>01</span><span>Radar Principles & Fundamentals</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="2">
+                  <span>02</span><span>Electromagnetic Waves & Frequency Bands</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="3">
+                  <span>03</span><span>Pulse Technology, PRF & Resolution</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="4">
+                  <span>04</span><span>Antenna, Transmitter & Receiver Architecture</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-part" data-part="part-2">
+              <button class="part-toggle" type="button" aria-expanded="true">
+                <span class="part-index">II</span>
+                <span class="part-copy">
+                  <strong>Radar Operation & Interpretation</strong>
+                  <small>Units 05–09</small>
+                </span>
+                <span class="part-chevron">⌄</span>
+              </button>
+              <div class="part-unit-list">
+                <button class="unit-nav-item" type="button" data-unit="5">
+                  <span>05</span><span>Controls, Setup & Operational Tuning</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="6">
+                  <span>06</span><span>Range and Bearing Measurement</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="7">
+                  <span>07</span><span>Target Detection & Echo Interpretation</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="8">
+                  <span>08</span><span>Clutter, Interference & False Echoes</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="9">
+                  <span>09</span><span>Radar Performance & Limitations</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-part" data-part="part-3">
+              <button class="part-toggle" type="button" aria-expanded="true">
+                <span class="part-index">III</span>
+                <span class="part-copy">
+                  <strong>Radar Plotting & Relative Motion</strong>
+                  <small>Units 10–13</small>
+                </span>
+                <span class="part-chevron">⌄</span>
+              </button>
+              <div class="part-unit-list">
+                <button class="unit-nav-item" type="button" data-unit="10">
+                  <span>10</span><span>Relative Motion & Vector Analysis</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="11">
+                  <span>11</span><span>Manual Radar Plotting</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="12">
+                  <span>12</span><span>CPA, TCPA & Solved Problems</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="13">
+                  <span>13</span><span>Parallel Indexing & Radar Navigation</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-part" data-part="part-4">
+              <button class="part-toggle" type="button" aria-expanded="true">
+                <span class="part-index">IV</span>
+                <span class="part-copy">
+                  <strong>ARPA & Target Tracking</strong>
+                  <small>Units 14–18</small>
+                </span>
+                <span class="part-chevron">⌄</span>
+              </button>
+              <div class="part-unit-list">
+                <button class="unit-nav-item" type="button" data-unit="14">
+                  <span>14</span><span>ARPA Architecture & Target Acquisition</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="15">
+                  <span>15</span><span>Vectors, Motion Modes & Stabilization</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="16">
+                  <span>16</span><span>ARPA CPA/TCPA & Alarms</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="17">
+                  <span>17</span><span>Trial Manoeuvre & Collision Prediction</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="18">
+                  <span>18</span><span>Tracking Errors & System Reliability</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-part" data-part="part-5">
+              <button class="part-toggle" type="button" aria-expanded="true">
+                <span class="part-index">V</span>
+                <span class="part-copy">
+                  <strong>Integration & Professional Practice</strong>
+                  <small>Units 19–22</small>
+                </span>
+                <span class="part-chevron">⌄</span>
+              </button>
+              <div class="part-unit-list">
+                <button class="unit-nav-item" type="button" data-unit="19">
+                  <span>19</span><span>AIS Integration & System Comparison</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="20">
+                  <span>20</span><span>Radar, ECDIS, GNSS & IBS</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="21">
+                  <span>21</span><span>COLREGs & Collision Avoidance</span>
+                </button>
+                <button class="unit-nav-item" type="button" data-unit="22">
+                  <span>22</span><span>Case Studies & Professional Applications</span>
+                </button>
+              </div>
+            </div>
+
+          </nav>
+
+          <div class="sidebar-tools">
+            <button type="button" id="bookmark-current-unit">
+              <span>☆</span> Bookmark current unit
+            </button>
+            <button type="button" id="show-bookmarks">
+              <span>▤</span> My bookmarks
+            </button>
+          </div>
+        </aside>
+
+        <!-- LESSON AREA -->
+        <div class="lesson-area">
+
+          <div class="mobile-learning-toolbar">
+            <button type="button" id="sidebar-open" aria-controls="learning-sidebar">
+              <span>☷</span> Learning map
+            </button>
+            <span id="mobile-unit-position">Unit 01 / 22</span>
+          </div>
+
+          <article class="lesson-card" id="lesson-card">
+
+            <div class="lesson-topline">
+              <div class="lesson-breadcrumb">
+                <span id="lesson-part-label">PART I — RADAR FUNDAMENTALS</span>
+                <span>/</span>
+                <span id="lesson-unit-label">UNIT 01</span>
+              </div>
+              <div class="lesson-actions">
+                <button type="button" id="lesson-font-decrease"
+                        aria-label="Decrease text size">A−</button>
+                <button type="button" id="lesson-font-increase"
+                        aria-label="Increase text size">A+</button>
+                <button type="button" id="lesson-bookmark"
+                        aria-label="Bookmark this unit">☆</button>
+              </div>
+            </div>
+
+            <header class="lesson-header">
+              <span class="lesson-category" id="lesson-category">RADAR ENGINEERING</span>
+              <h2 id="lesson-title">Radar Principles & Fundamentals</h2>
+              <p id="lesson-description">
+                The physical principles, operational purpose and fundamental
+                architecture of marine radar as an active navigational sensing system.
+              </p>
+              <div class="lesson-meta">
+                <span id="lesson-duration">Estimated study time: 35–45 min</span>
+                <span id="lesson-level">Technical foundation</span>
+              </div>
+            </header>
+
+            <div class="lesson-learning-outcomes" id="lesson-objectives">
+              <h3>Learning Objectives</h3>
+              <ul id="objectives-list">
+                <li>Explain the fundamental operating principle of marine radar.</li>
+                <li>Distinguish transmitted electromagnetic energy from returned echoes.</li>
+                <li>Describe the radar measurement process and its limitations.</li>
+                <li>Relate radar observations to safe navigational decision-making.</li>
+              </ul>
+            </div>
+
+            <div class="lesson-content" id="lesson-content">
+              <div class="lesson-placeholder">
+                <span class="placeholder-symbol">◈</span>
+                <h3>Academic lesson content</h3>
+                <p>Lesson material will be loaded here.</p>
+              </div>
+            </div>
+
+            <section class="lesson-key-points" id="lesson-key-points">
+              <h3><span>✦</span> Key Technical Takeaways</h3>
+              <div id="key-points-container"></div>
+            </section>
+
+            <section class="lesson-references" id="lesson-references">
+              <h3>References for This Unit</h3>
+              <div id="unit-references-container"></div>
+            </section>
+
+            <div class="lesson-completion">
+              <label class="completion-control">
+                <input type="checkbox" id="mark-unit-complete">
+                <span class="custom-check"></span>
+                <span>Mark this unit as completed</span>
+              </label>
+            </div>
+
+            <div class="lesson-navigation">
+              <button type="button" class="lesson-prev" id="previous-unit" disabled>
+                <span>←</span>
+                <span><small>PREVIOUS UNIT</small><strong>Previous</strong></span>
+              </button>
+              <button type="button" class="lesson-next" id="next-unit">
+                <span><small>NEXT UNIT</small><strong>Continue learning</strong></span>
+                <span>→</span>
+              </button>
+            </div>
+
+          </article>
+
+          <!-- UNIT NOTES -->
+          <section class="learning-notes-panel" id="learning-notes">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">PERSONAL STUDY SPACE</span>
+                <h3>Learning Notes</h3>
+              </div>
+              <span class="panel-icon">✎</span>
+            </div>
+            <p>Record your own technical notes for the selected unit.</p>
+            <textarea id="unit-notes-input" rows="5"
+                      placeholder="Write your observations, formulas, questions or revision notes..."></textarea>
+            <div class="notes-actions">
+              <span id="notes-save-status" aria-live="polite">Notes are stored on this device.</span>
+              <button type="button" id="save-unit-notes">Save Notes</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SYSTEMS -->
+    <section class="systems-section section-shell" id="technical-systems">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">03 / SYSTEM ENGINEERING</span>
+          <h2>Radar System <span>Architecture</span></h2>
+        </div>
+        <p>
+          Explore the functional stages of a marine radar system and understand
+          how each subsystem contributes to target detection and display.
+        </p>
+      </div>
+
+      <div class="systems-intro">
+        <p>
+          A radar observation is the result of an entire signal chain.
+          A target may be missed or misrepresented because of propagation,
+          antenna, receiver, processing, installation or operator-related factors.
+          No single component should be treated as the complete system.
+        </p>
+      </div>
+
+      <div class="system-flow" id="system-flow">
+        <article class="system-node">
+          <span class="system-node-icon">⌁</span>
+          <span class="system-node-number">01</span>
+          <h3>Synchronizer</h3>
+          <p>Coordinates timing and system operation.</p>
+        </article>
+        <span class="flow-connector">→</span>
+        <article class="system-node">
+          <span class="system-node-icon">∿</span>
+          <span class="system-node-number">02</span>
+          <h3>Transmitter</h3>
+          <p>Generates high-frequency radar pulses.</p>
+        </article>
+        <span class="flow-connector">→</span>
+        <article class="system-node">
+          <span class="system-node-icon">◉</span>
+          <span class="system-node-number">03</span>
+          <h3>Antenna</h3>
+          <p>Radiates energy and receives echoes.</p>
+        </article>
+        <span class="flow-connector">→</span>
+        <article class="system-node">
+          <span class="system-node-icon">⌖</span>
+          <span class="system-node-number">04</span>
+          <h3>Target & Echo</h3>
+          <p>Scatters a portion of incident energy.</p>
+        </article>
+        <span class="flow-connector">→</span>
+        <article class="system-node">
+          <span class="system-node-icon">◌</span>
+          <span class="system-node-number">05</span>
+          <h3>Receiver & Processor</h3>
+          <p>Amplifies and processes returned signals.</p>
+        </article>
+        <span class="flow-connector">→</span>
+        <article class="system-node">
+          <span class="system-node-icon">◎</span>
+          <span class="system-node-number">06</span>
+          <h3>Display</h3>
+          <p>Provides a spatial radar presentation.</p>
+        </article>
+      </div>
+
+      <div class="systems-disclaimer">
+        <span>!</span>
+        <p>
+          Conceptual signal-chain overview. Actual equipment architecture,
+          signal routing and processing depend on the radar design and manufacturer.
+        </p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DIAGRAMS -->
+    <section class="diagrams-section section-shell" id="interactive-diagrams">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">04 / VISUAL TECHNICAL EXPLORATION</span>
+          <h2>Interactive <span>Radar Diagrams</span></h2>
+        </div>
+        <p>
+          Use the diagrams to understand radar geometry, relative motion,
+          target tracking and collision-related measurements.
+        </p>
+      </div>
+
+      <div class="diagram-tabs" role="tablist" aria-label="Radar diagrams">
+        <button type="button" class="diagram-tab active"
+                data-diagram="ppi" role="tab" aria-selected="true">
+          PPI Display
+        </button>
+        <button type="button" class="diagram-tab"
+                data-diagram="relative-motion" role="tab" aria-selected="false">
+          Relative Motion
+        </button>
+        <button type="button" class="diagram-tab"
+                data-diagram="cpa" role="tab" aria-selected="false">
+          CPA / TCPA
+        </button>
+        <button type="button" class="diagram-tab"
+                data-diagram="arpa" role="tab" aria-selected="false">
+          ARPA Tracking
+        </button>
+      </div>
+
+      <div class="diagram-stage">
+
+        <div class="diagram-panel active" data-diagram-panel="ppi">
+          <div class="diagram-heading">
+            <h3>Plan Position Indicator (PPI)</h3>
+            <p>A conceptual top-down polar presentation of radar returns.</p>
+          </div>
+          <div class="diagram-canvas-wrap">
+            <svg id="ppi-diagram" class="technical-svg"
+                 viewBox="0 0 640 440" role="img"
+                 aria-label="Plan position indicator diagram with range rings, bearings and target echoes">
+              <defs>
+                <radialGradient id="ppi-background">
+                  <stop offset="0%" stop-color="#111b2b"/>
+                  <stop offset="100%" stop-color="#050914"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="640" height="440" rx="14" fill="url(#ppi-background)"/>
+              <g class="ppi-rings">
+                <circle cx="320" cy="220" r="170"/>
+                <circle cx="320" cy="220" r="127"/>
+                <circle cx="320" cy="220" r="85"/>
+                <circle cx="320" cy="220" r="42"/>
+              </g>
+              <g class="ppi-crosshair">
+                <path d="M320 35 V405 M135 220 H505"/>
+                <path d="M189 89 L451 351 M451 89 L189 351" opacity=".35"/>
+              </g>
+              <path class="ppi-sweep" d="M320 220 L320 50 A170 170 0 0 1 440 100 Z"/>
+              <path class="ppi-sweep-line" d="M320 220 L440 100"/>
+              <g class="ppi-echoes">
+                <circle cx="415" cy="145" r="5"/>
+                <circle cx="210" cy="160" r="4"/>
+                <circle cx="370" cy="310" r="6"/>
+                <circle cx="260" cy="280" r="3"/>
+              </g>
+              <g class="ppi-own-ship">
+                <path d="M320 205 L313 229 L320 224 L327 229 Z"/>
+              </g>
+              <g class="ppi-labels">
+                <text x="320" y="24" text-anchor="middle">000° / NORTH</text>
+                <text x="522" y="224">090°</text>
+                <text x="320" y="426" text-anchor="middle">180°</text>
+                <text x="76" y="224">270°</text>
+                <text x="330" y="174">OWN SHIP</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Schematic only. Echo positions and sweep graphics are illustrative,
+            not live sensor data.
+          </p>
+        </div>
+
+        <div class="diagram-panel" data-diagram-panel="relative-motion" hidden>
+          <div class="diagram-heading">
+            <h3>Relative Motion Geometry</h3>
+            <p>Own-ship and target velocity vectors combine to produce relative motion.</p>
+          </div>
+          <div class="diagram-canvas-wrap">
+            <svg id="relative-motion-diagram" class="technical-svg"
+                 viewBox="0 0 640 440" role="img"
+                 aria-label="Own ship, target and relative motion vector diagram">
+              <defs>
+                <marker id="vector-arrow-own" markerWidth="8" markerHeight="8"
+                        refX="6" refY="3" orient="auto">
+                  <path d="M0 0 L6 3 L0 6" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+                </marker>
+                <marker id="vector-arrow-target" markerWidth="8" markerHeight="8"
+                        refX="6" refY="3" orient="auto">
+                  <path d="M0 0 L6 3 L0 6" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+                </marker>
+                <marker id="vector-arrow-relative" markerWidth="8" markerHeight="8"
+                        refX="6" refY="3" orient="auto">
+                  <path d="M0 0 L6 3 L0 6" fill="none" stroke="#f0abfc" stroke-width="1.4"/>
+                </marker>
+              </defs>
+              <rect width="640" height="440" rx="14" fill="#080d1a"/>
+              <g class="vector-grid">
+                <path d="M60 60 H580 M60 140 H580 M60 220 H580 M60 300 H580 M60 380 H580"/>
+                <path d="M100 40 V400 M200 40 V400 M300 40 V400 M400 40 V400 M500 40 V400"/>
+              </g>
+              <circle cx="160" cy="300" r="8" class="own-ship-point"/>
+              <circle cx="450" cy="130" r="8" class="target-point"/>
+              <path d="M160 300 L300 230" class="own-vector" marker-end="url(#vector-arrow-own)"/>
+              <path d="M450 130 L520 220" class="target-vector" marker-end="url(#vector-arrow-target)"/>
+              <path d="M450 130 L300 230" class="relative-vector" marker-end="url(#vector-arrow-relative)"/>
+              <g class="vector-labels">
+                <text x="130" y="328">OWN SHIP</text>
+                <text x="462" y="115">TARGET</text>
+                <text x="225" y="242">Own-ship vector</text>
+                <text x="490" y="180">Target vector</text>
+                <text x="320" y="170">Relative vector</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Conceptual vector geometry. Vector direction conventions must be
+            applied consistently when performing actual plotting calculations.
+          </p>
+        </div>
+
+        <div class="diagram-panel" data-diagram-panel="cpa" hidden>
+          <div class="diagram-heading">
+            <h3>Closest Point of Approach</h3>
+            <p>CPA is the minimum separation predicted by the relative-motion model.</p>
+          </div>
+          <div class="diagram-canvas-wrap">
+            <svg id="cpa-diagram" class="technical-svg"
+                 viewBox="0 0 640 440" role="img"
+                 aria-label="Relative track and closest point of approach diagram">
+              <rect width="640" height="440" rx="14" fill="#080d1a"/>
+              <g class="cpa-grid">
+                <path d="M60 70 H580 M60 150 H580 M60 230 H580 M60 310 H580 M60 390 H580"/>
+                <path d="M100 45 V395 M200 45 V395 M300 45 V395 M400 45 V395 M500 45 V395"/>
+              </g>
+              <path d="M100 350 L520 350" class="own-track"/>
+              <path d="M130 100 L500 300" class="target-relative-track"/>
+              <path d="M310 350 L310 197" class="cpa-distance"/>
+              <circle cx="310" cy="350" r="7" class="own-ship-point"/>
+              <circle cx="310" cy="197" r="7" class="cpa-point"/>
+              <path d="M300 350 L320 350 M310 340 L310 360" class="cpa-marker"/>
+              <g class="cpa-labels">
+                <text x="100" y="375">OWN-SHIP TRACK</text>
+                <text x="360" y="125">TARGET RELATIVE TRACK</text>
+                <text x="325" y="275">CPA DISTANCE</text>
+                <text x="325" y="190">CPA</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Illustrative geometry. TCPA is the time to reach the point of
+            closest approach under the assumed constant-velocity model.
+          </p>
+        </div>
+
+        <div class="diagram-panel" data-diagram-panel="arpa" hidden>
+          <div class="diagram-heading">
+            <h3>ARPA Target Tracking Cycle</h3>
+            <p>Automatic tracking is a process, not simply a target symbol on the screen.</p>
+          </div>
+          <div class="arpa-cycle">
+            <article><span>01</span><strong>Detection</strong><small>Radar echo appears</small></article>
+            <i>→</i>
+            <article><span>02</span><strong>Acquisition</strong><small>Target selected</small></article>
+            <i>→</i>
+            <article><span>03</span><strong>Tracking</strong><small>Measurements accumulated</small></article>
+            <i>→</i>
+            <article><span>04</span><strong>Estimation</strong><small>Motion data calculated</small></article>
+            <i>→</i>
+            <article><span>05</span><strong>Assessment</strong><small>CPA / TCPA evaluated</small></article>
+          </div>
+          <div class="arpa-warning">
+            <strong>Critical distinction</strong>
+            <p>
+              Detection does not guarantee acquisition; acquisition does not
+              guarantee stable tracking; and calculated CPA/TCPA values are
+              estimates whose reliability depends on sensor inputs, tracking
+              quality, stabilization and target manoeuvres.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CALCULATORS -->
+    <section class="calculators-section section-shell" id="calculators">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">05 / APPLIED MATHEMATICS</span>
+          <h2>Radar & ARPA <span>Calculators</span></h2>
+        </div>
+        <p>
+          Interactive educational tools for selected radar and relative-motion
+          calculations. Results must be interpreted within their stated assumptions.
+        </p>
+      </div>
+
+      <div class="calculator-tabs" role="tablist" aria-label="Calculation tools">
+        <button type="button" class="calculator-tab active"
+                data-calculator="range" aria-selected="true">Radar Range</button>
+        <button type="button" class="calculator-tab"
+                data-calculator="resolution" aria-selected="false">Range Resolution</button>
+        <button type="button" class="calculator-tab"
+                data-calculator="cpa" aria-selected="false">CPA / TCPA</button>
+      </div>
+
+      <div class="calculator-panel active" data-calculator-panel="range">
+        <div class="calculator-info">
+          <span class="calculator-icon">∿</span>
+          <h3>Radar Range from Echo Time</h3>
+          <p>
+            Radar range is determined from the round-trip travel time of the
+            transmitted pulse, because the measured time includes the outward
+            and return paths.
+          </p>
+          <div class="equation-box">
+            <span class="equation-label">Governing equation</span>
+            <strong>R = (c × t) / 2</strong>
+            <small>c = speed of light · t = round-trip time</small>
+          </div>
+        </div>
+        <div class="calculator-form">
+          <label for="range-time">Round-trip time (microseconds)</label>
+          <input id="range-time" type="number" min="0" step="any" value="100">
+          <button type="button" id="calculate-range">Calculate Range</button>
+          <div class="calculator-result" id="range-result" aria-live="polite">
+            <span>Calculated range</span>
+            <strong>—</strong>
+            <small>Enter a time value and calculate.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="calculator-panel" data-calculator-panel="resolution" hidden>
+        <div class="calculator-info">
+          <span class="calculator-icon">⇄</span>
+          <h3>Range Resolution</h3>
+          <p>
+            The theoretical range separation of two targets on the same bearing
+            depends on the transmitted pulse duration, subject to the receiver
+            and signal-processing characteristics of the radar.
+          </p>
+          <div class="equation-box">
+            <span class="equation-label">Simplified theoretical relationship</span>
+            <strong>ΔR = (c × τ) / 2</strong>
+            <small>τ = pulse duration</small>
+          </div>
+        </div>
+        <div class="calculator-form">
+          <label for="pulse-duration">Pulse duration (microseconds)</label>
+          <input id="pulse-duration" type="number" min="0" step="any" value="0.1">
+          <button type="button" id="calculate-resolution">Calculate Resolution</button>
+          <div class="calculator-result" id="resolution-result" aria-live="polite">
+            <span>Theoretical range separation</span>
+            <strong>—</strong>
+            <small>Enter a pulse duration and calculate.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="calculator-panel" data-calculator-panel="cpa" hidden>
+        <div class="calculator-info">
+          <span class="calculator-icon">⌖</span>
+          <h3>CPA & TCPA from Relative Motion</h3>
+          <p>
+            This calculator uses a Cartesian relative-position and relative-velocity
+            model. Coordinates are entered in nautical miles and velocity
+            components in knots, with east and north treated as positive axes.
+          </p>
+          <div class="equation-box">
+            <span class="equation-label">Relative-motion equations</span>
+            <strong>tCPA = −(r · v) / |v|²</strong>
+            <strong>dCPA = |r + v × tCPA|</strong>
+            <small>r = relative position · v = relative velocity</small>
+          </div>
+        </div>
+
+        <div class="calculator-form calculator-form-grid">
+          <div class="input-group">
+            <label for="cpa-rx">Relative X / East (NM)</label>
+            <input id="cpa-rx" type="number" step="any" value="5">
+          </div>
+          <div class="input-group">
+            <label for="cpa-ry">Relative Y / North (NM)</label>
+            <input id="cpa-ry" type="number" step="any" value="3">
+          </div>
+          <div class="input-group">
+            <label for="cpa-vx">Relative velocity X (kn)</label>
+            <input id="cpa-vx" type="number" step="any" value="-10">
+          </div>
+          <div class="input-group">
+            <label for="cpa-vy">Relative velocity Y (kn)</label>
+            <input id="cpa-vy" type="number" step="any" value="-2">
+          </div>
+          <button type="button" id="calculate-cpa">Calculate CPA / TCPA</button>
+          <div class="calculator-result" id="cpa-result" aria-live="polite">
+            <span>Predicted closest approach</span>
+            <strong>—</strong>
+            <small>Enter relative position and velocity components.</small>
+          </div>
+        </div>
+        <p class="calculator-note">
+          A negative TCPA means the point of closest approach occurred in the past.
+          A future CPA estimate assumes constant relative velocity and is not a
+          substitute for continuous observation or navigational judgment.
+        </p>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="cases-section section-shell" id="case-studies">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">06 / OPERATIONAL ANALYSIS</span>
+          <h2>Bridge <span>Case Studies</span></h2>
+        </div>
+        <p>
+          Apply technical knowledge to realistic navigational situations
+          and examine the limitations of sensor-based conclusions.
+        </p>
+      </div>
+
+      <div class="case-grid" id="case-grid">
+        <article class="case-card">
+          <div class="case-card-top"><span>CASE 01</span><span>RADAR PERFORMANCE</span></div>
+          <h3>Small Target in Heavy Sea Clutter</h3>
+          <p>
+            A small vessel is intermittently visible at short range while
+            sea returns obscure parts of the radar presentation.
+          </p>
+          <button type="button" class="case-open" data-case="sea-clutter">
+            Analyze scenario <span>→</span>
+          </button>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top"><span>CASE 02</span><span>ARPA TRACKING</span></div>
+          <h3>Unstable Target Track</h3>
+          <p>
+            A tracked contact shows inconsistent course and speed data,
+            and its predicted CPA changes unexpectedly.
+          </p>
+          <button type="button" class="case-open" data-case="unstable-track">
+            Analyze scenario <span>→</span>
+          </button>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top"><span>CASE 03</span><span>SENSOR INTEGRATION</span></div>
+          <h3>Radar Echo and AIS Disagreement</h3>
+          <p>
+            A radar echo and an AIS symbol appear close together but
+            their reported positions or motion data do not agree.
+          </p>
+          <button type="button" class="case-open" data-case="ais-disagreement">
+            Analyze scenario <span>→</span>
+          </button>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top"><span>CASE 04</span><span>COLLISION ASSESSMENT</span></div>
+          <h3>Changing CPA During an Encounter</h3>
+          <p>
+            A target alters course during an encounter, invalidating
+            assumptions behind its previously calculated motion.
+          </p>
+          <button type="button" class="case-open" data-case="changing-cpa">
+            Analyze scenario <span>→</span>
+          </button>
+        </article>
+      </div>
+
+      <div class="case-detail" id="case-detail" hidden>
+        <button type="button" id="case-close" aria-label="Close case study">×</button>
+        <span class="section-kicker" id="case-category">OPERATIONAL CASE</span>
+        <h3 id="case-title"></h3>
+        <div id="case-content"></div>
+      </div>
+    </section>
+
+    <!-- SYSTEM COMPARISON -->
+    <section class="comparison-section section-shell" id="system-comparison">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">07 / SENSOR AWARENESS</span>
+          <h2>Radar, ARPA & <span>AIS</span></h2>
+        </div>
+        <p>
+          These systems provide different kinds of information.
+          Their outputs should not be treated as interchangeable.
+        </p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>Radar</th>
+              <th>ARPA</th>
+              <th>AIS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Primary function</th>
+              <td>Detects and measures returned echoes.</td>
+              <td>Tracks radar targets and estimates motion.</td>
+              <td>Exchanges identity, position and voyage-related data.</td>
+            </tr>
+            <tr>
+              <th>Detection basis</th>
+              <td>Reflected electromagnetic energy.</td>
+              <td>Radar measurements processed over time.</td>
+              <td>Transmitted digital reports received from AIS stations.</td>
+            </tr>
+            <tr>
+              <th>Target identity</th>
+              <td>Does not inherently identify a vessel.</td>
+              <td>May associate tracked radar targets with external data.</td>
+              <td>Can provide vessel identity and static information.</td>
+            </tr>
+            <tr>
+              <th>Key limitation</th>
+              <td>Clutter, propagation, shadow sectors and weak echoes.</td>
+              <td>Tracking errors, manoeuvres, latency and sensor inputs.</td>
+              <td>Non-carriage, failure, incorrect data or absent transmission.</td>
+            </tr>
+            <tr>
+              <th>Critical principle</th>
+              <td>A visible echo is not proof of identity.</td>
+              <td>A calculated track is not certainty about future motion.</td>
+              <td>An AIS symbol is not proof of radar detection.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="critical-note">
+        <span class="critical-note-icon">!</span>
+        <div>
+          <strong>Important operational distinction</strong>
+          <p>
+            A vessel may be detected by radar without transmitting AIS.
+            An AIS target may be displayed without a corresponding radar echo.
+            The officer of the watch must understand the source, reliability
+            and limitations of each item of information.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE CHECK -->
+    <section class="knowledge-section section-shell" id="knowledge-check">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">08 / FORMATIVE LEARNING</span>
+          <h2>Knowledge <span>Check</span></h2>
+        </div>
+        <p>
+          Short knowledge checks will reinforce the central concepts
+          covered in each learning unit.
+        </p>
+      </div>
+
+      <div class="knowledge-check-card">
+        <div class="knowledge-check-heading">
+          <span class="knowledge-icon">?</span>
+          <div>
+            <h3>Test Your Understanding</h3>
+            <p id="knowledge-unit-label">Unit 01 — Radar Principles & Fundamentals</p>
+          </div>
+        </div>
+        <div id="knowledge-question-container">
+          <p class="knowledge-placeholder">
+            Select a learning unit to load its knowledge check.
+          </p>
+        </div>
+        <div class="knowledge-feedback" id="knowledge-feedback"
+             aria-live="polite" hidden></div>
+        <div class="knowledge-actions">
+          <button type="button" id="check-knowledge-answer" disabled>
+            Check Answer
+          </button>
+          <button type="button" id="next-knowledge-question" hidden>
+            Next Question
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL ASSESSMENT -->
+    <section class="assessment-section section-shell" id="assessment">
+      <div class="assessment-hero">
+        <div>
+          <span class="section-kicker">09 / FINAL ACADEMIC ASSESSMENT</span>
+          <h2>Radar & ARPA <span>Assessment Center</span></h2>
+          <p>
+            Evaluate your understanding of radar physics, system operation,
+            plotting, ARPA tracking, collision assessment and integrated bridge practice.
+          </p>
+        </div>
+        <div class="assessment-emblem">
+          <span>20</span>
+          <small>QUESTIONS</small>
+        </div>
+      </div>
+
+      <div class="assessment-rules">
+        <div><strong>20</strong><span>Questions</span></div>
+        <div><strong>70%</strong><span>Pass mark</span></div>
+        <div><strong>100%</strong><span>Maximum score</span></div>
+        <div><strong>∞</strong><span>Review after submission</span></div>
+      </div>
+
+      <div class="assessment-start" id="assessment-start">
+        <h3>Before You Begin</h3>
+        <ul>
+          <li>Answer all 20 questions.</li>
+          <li>Choose one best answer for each question.</li>
+          <li>Your score and explanations appear after submission.</li>
+          <li>You can review incorrect answers and retry the assessment.</li>
+        </ul>
+        <button type="button" id="start-assessment">
+          Start Assessment <span>→</span>
+        </button>
+      </div>
+
+      <form class="assessment-form" id="assessment-form" hidden>
+        <div class="assessment-progress">
+          <div class="assessment-progress-label">
+            <span id="assessment-progress-text">Question 1 of 20</span>
+            <span id="assessment-progress-percent">5%</span>
+          </div>
+          <div class="progress-track">
+            <span id="assessment-progress-bar"></span>
+          </div>
+        </div>
+
+        <div id="assessment-questions"></div>
+
+        <div class="assessment-submit-row">
+          <button type="button" id="previous-assessment-question" disabled>
+            ← Previous
+          </button>
+          <button type="button" id="next-assessment-question">
+            Next Question →
+          </button>
+          <button type="submit" id="submit-assessment" hidden>
+            Submit Assessment
+          </button>
+        </div>
+      </form>
+
+      <div class="assessment-results" id="assessment-results" hidden>
+        <div class="result-emblem" id="result-emblem">
+          <span id="assessment-score">0%</span>
+        </div>
+        <h3 id="assessment-result-title">Assessment Result</h3>
+        <p id="assessment-result-message"></p>
+        <div class="result-summary">
+          <div><strong id="correct-answers-count">0</strong><span>Correct</span></div>
+          <div><strong id="incorrect-answers-count">0</strong><span>Incorrect</span></div>
+          <div><strong id="unanswered-count">0</strong><span>Unanswered</span></div>
+        </div>
+        <div class="assessment-review" id="assessment-review"></div>
+        <button type="button" id="restart-assessment">Retry Assessment</button>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section section-shell" id="references">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">10 / TECHNICAL SOURCES</span>
+          <h2>Academic <span>References</span></h2>
+        </div>
+        <p>
+          Reference framework for further study. Always consult the current
+          official publication, applicable amendments and equipment documentation.
+        </p>
+      </div>
+
+      <div class="reference-groups" id="references-container">
+
+        <article class="reference-group">
+          <span class="reference-group-index">01</span>
+          <div>
+            <h3>International Maritime Organization</h3>
+            <p>
+              International standards and guidance relevant to shipborne
+              navigational equipment, radar performance, bridge procedures
+              and collision prevention.
+            </p>
+            <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+              Official IMO website ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="reference-group">
+          <span class="reference-group-index">02</span>
+          <div>
+            <h3>IMO — SOLAS Convention</h3>
+            <p>
+              Regulatory framework for navigational equipment carriage and
+              related ship safety requirements. Refer to the applicable
+              consolidated edition and amendments.
+            </p>
+            <a href="https://www.imo.org/en/About/Conventions/Pages/International-Convention-for-the-Safety-of-Life-at-Sea-(SOLAS),-1974.aspx"
+               target="_blank" rel="noopener noreferrer">
+              SOLAS information ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="reference-group">
+          <span class="reference-group-index">03</span>
+          <div>
+            <h3>IMO — COLREG Convention</h3>
+            <p>
+              International Regulations for Preventing Collisions at Sea.
+              Essential for interpreting radar and ARPA information within
+              the wider collision-avoidance framework.
+            </p>
+            <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+              IMO conventions ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="reference-group">
+          <span class="reference-group-index">04</span>
+          <div>
+            <h3>IALA — International Organization for Marine Aids to Navigation</h3>
+            <p>
+              Technical guidance and publications related to marine navigation,
+              positioning, aids to navigation and maritime systems.
+            </p>
+            <a href="https://www.iala-aism.org/" target="_blank" rel="noopener noreferrer">
+              Official IALA website ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="reference-group">
+          <span class="reference-group-index">05</span>
+          <div>
+            <h3>International Electrotechnical Commission</h3>
+            <p>
+              Standards framework relevant to maritime navigation and
+              radiocommunication equipment. Applicable editions should be
+              checked for the equipment under study.
+            </p>
+            <a href="https://www.iec.ch/" target="_blank" rel="noopener noreferrer">
+              Official IEC website ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="reference-group">
+          <span class="reference-group-index">06</span>
+          <div>
+            <h3>Manufacturer Technical Manuals</h3>
+            <p>
+              Equipment-specific operating instructions, performance limits,
+              installation requirements, alarms, maintenance procedures and
+              system configuration details.
+            </p>
+            <span class="reference-note">
+              Use the manual matching the installed radar and ARPA model.
+            </span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="reference-integrity-note">
+        <strong>Reference integrity:</strong>
+        Technical explanations in this learning environment are educational.
+        They do not replace official regulations, approved training, manufacturer
+        manuals, bridge procedures or the judgment of qualified navigators.
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section class="further-learning-section section-shell" id="further-learning">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">11 / CONTINUED DEVELOPMENT</span>
+          <h2>Further <span>Learning</span></h2>
+        </div>
+        <p>
+          Use authoritative maritime and technical resources to extend
+          your understanding beyond this reference page.
+        </p>
+      </div>
+
+      <div class="further-learning-grid">
+        <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">
+          <span>01</span><strong>IMO Resources</strong><small>International maritime standards</small><b>↗</b>
+        </a>
+        <a href="https://www.iala-aism.org/" target="_blank" rel="noopener noreferrer">
+          <span>02</span><strong>IALA Resources</strong><small>Marine navigation guidance</small><b>↗</b>
+        </a>
+        <a href="https://www.iec.ch/" target="_blank" rel="noopener noreferrer">
+          <span>03</span><strong>IEC Standards</strong><small>Electrotechnical standards</small><b>↗</b>
+        </a>
+        <a href="https://www.iho.int/" target="_blank" rel="noopener noreferrer">
+          <span>04</span><strong>International Hydrographic Organization</strong><small>Hydrographic standards and publications</small><b>↗</b>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="footer-brand" href="index.html">
+        <span class="footer-brand-symbol">M</span>
+        <span><strong>MARITERRA</strong><small>MARITIME KNOWLEDGE & TECHNOLOGY</small></span>
+      </a>
+      <p>
+        A multidisciplinary digital reference for maritime knowledge,
+        science, engineering, technology and professional development.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="academics.html">Academic Hub</a>
+        <a href="technology.html">Technology</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year">2026</span> MARITERRA. All rights reserved.</span>
+      <span>Academic direction: Engineer Zeinab Mohamed</span>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top" id="back-to-top"
+          aria-label="Back to top">↑</button>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-overlay" id="case-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true"
+         aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close"
+              aria-label="Close dialog">×</button>
+      <span class="section-kicker" id="modal-kicker">CASE STUDY</span>
+      <h2 id="modal-title">Operational Analysis</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-warning">
+      MARITERRA Radar & ARPA requires JavaScript to load its interactive
+      lessons, calculators and assessments.
+    </div>
+  </noscript>
+
+</body>
+</html>

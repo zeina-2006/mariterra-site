@@ -1,0 +1,89 @@
+/* MARITERRA | Maritime Researchers page. Loads after academics.css and tech.css */
+.res-page{background:#130820}
+.res-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.res-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.res-page .tgrid4{grid-template-columns:repeat(2,1fr)}.res-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.res-page .tgrid4,.res-page .tgrid3{grid-template-columns:1fr}}
+.res-page .discipline-image.noimg{background:linear-gradient(135deg,#230b33,#130820)}
+/* loader: an astrolabe drawing itself, its rule sweeping the stars */
+.me-loader{background:radial-gradient(circle at 50% 45%,#230b33,#130820 72%)}
+.me-crank{position:relative;width:210px;height:170px;display:grid;place-items:center}
+.me-crank svg{position:absolute;inset:0;width:100%;height:100%}
+.me-crank .as-face{fill:none;stroke:rgba(240,171,252,.5);stroke-width:1.6;stroke-dasharray:340;stroke-dashoffset:340;animation:resFrame 1.6s .2s ease forwards}
+.me-crank .as-ring1{transform-origin:105px 82px;animation:resBeam 14s 1.8s linear infinite}
+.me-crank .as-ring1 circle{fill:none;stroke:rgba(240,171,252,.65);stroke-width:1.4;stroke-dasharray:340;stroke-dashoffset:340;animation:resFrame 1.6s .2s ease forwards}
+.me-crank .as-ring1 path{stroke:rgba(251,191,36,.55);stroke-width:1.4}
+.me-crank .as-ring2{transform-origin:105px 82px;animation:resBeamRev 10s 2s linear infinite}
+.me-crank .as-ring2 circle{fill:none;stroke:rgba(232,121,249,.6);stroke-width:1.4;stroke-dasharray:240;stroke-dashoffset:240;animation:resFrame 1.4s .8s ease forwards}
+.me-crank .as-ring2 path{stroke:rgba(240,171,252,.5);stroke-width:1.3}
+.me-crank .as-rule{transform-origin:105px 82px;opacity:0;animation:resBeamOn .4s 2s forwards,resRule 8s 2s ease-in-out infinite}
+.me-crank .as-rule path{stroke:rgba(251,191,36,.6);stroke-width:1.6;stroke-linecap:round}
+.me-crank .as-rule circle{fill:url(#resGrad)}
+.me-crank .as-star{fill:url(#resGrad);opacity:0;animation:resFade .5s 1.9s forwards;filter:drop-shadow(0 0 10px #e879f9)}
+.me-crank .as-waves{fill:none;stroke:rgba(232,121,249,.4);stroke-width:1.4;stroke-dasharray:6 8;animation:resDash 3s linear infinite}
+@keyframes resBeam{to{transform:rotate(360deg)}}
+@keyframes resBeamRev{to{transform:rotate(-360deg)}}
+@keyframes resRule{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes resBeamOn{to{opacity:1}}
+@keyframes resFrame{to{stroke-dashoffset:0}}
+@keyframes resFade{to{opacity:1}}
+@keyframes resDash{to{stroke-dashoffset:-56}}
+.me-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:26px;font-weight:700;text-shadow:0 0 18px #e879f9;margin-top:10px;letter-spacing:2px}
+.me-num span{font-size:13px;color:#f0abfc;margin-left:4px;letter-spacing:1px}
+/* mouse glow: lighthouse lamp glow */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(232,121,249,.12),rgba(251,191,36,.06) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* campus gauge: ring fills with scroll while the marker turns */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#f0abfc;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #e879f9}
+.dg-hex{width:56px;height:56px;position:relative;display:grid;place-items:center}
+.dg-hex svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dg-hex .track{fill:none;stroke:rgba(232,121,249,.25);stroke-width:2.5}
+.dg-hex .fillp{fill:none;stroke:#e879f9;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;filter:drop-shadow(0 0 4px #e879f9)}
+.dg-hex .core-nd{width:9px;height:9px;border-radius:2px;background:#f5d0fe;box-shadow:0 0 10px #e879f9;transition:transform .2s linear}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.me-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.me-scene{position:absolute;inset:0;overflow:hidden}
+.me-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.me-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(35,11,51,.15),rgba(35,11,51,.78) 70%),linear-gradient(0deg,#130820 0%,transparent 30%),linear-gradient(180deg,rgba(35,11,51,.72),transparent 25%)}
+/* slow lantern-light sweep crossing the quad */
+.me-scan{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.me-scan i{position:absolute;top:0;bottom:0;width:140px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.13),transparent);filter:blur(2px);animation:resScan 12s ease-in-out infinite}
+@keyframes resScan{0%{left:-160px}50%{left:calc(100% + 20px)}100%{left:-160px}}
+/* pulsing harbor lights */
+.me-fix{position:absolute;inset:0;pointer-events:none}
+.me-fix b{position:absolute;width:10px;height:10px;border-radius:50%;background:#f0abfc;box-shadow:0 0 12px #e879f9;opacity:.5;animation:resFix 4.5s ease-in-out infinite}
+.me-fix b::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(251,191,36,.6);animation:resFixRing 4.5s ease-in-out infinite}
+.me-fix b:nth-child(1){left:18%;top:30%}
+.me-fix b:nth-child(2){left:76%;top:24%;animation-delay:-1.5s}
+.me-fix b:nth-child(2)::after{animation-delay:-1.5s}
+.me-fix b:nth-child(3){left:64%;top:64%;animation-delay:-3s}
+.me-fix b:nth-child(3)::after{animation-delay:-3s}
+@keyframes resFix{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.8;transform:scale(1.1)}}
+@keyframes resFixRing{0%,100%{opacity:.5;transform:scale(.7)}50%{opacity:0;transform:scale(1.8)}}
+.me-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.me-hero-content .eyebrow{justify-content:center}
+.me-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.me-hero-content h1 span{color:#f0abfc;text-shadow:0 0 30px rgba(251,191,36,.75)}
+.think-title{animation:resDraw 1.6s .3s both ease}
+@keyframes resDraw{0%{opacity:0;transform:translateY(34px);filter:blur(7px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.me-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.me-hero-content .hero-buttons{justify-content:center}
+.me-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(35,11,51,.65);border:1px solid rgba(251,191,36,.5);color:#f2f8fd;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(232,121,249,.22);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* a small astrolabe with a rotating rule at the bottom of the hero */
+.me-core{position:absolute;left:50%;bottom:9%;width:230px;height:120px;margin-left:-115px;pointer-events:none;z-index:2}
+.me-core svg{width:100%;height:100%;overflow:visible}
+.me-core .cn{fill:#e879f9;filter:drop-shadow(0 0 6px #e879f9)}
+.me-core .ce{stroke:rgba(251,191,36,.45);stroke-width:1.4;fill:none}
+.me-core .pulse{stroke:#f5d0fe;stroke-width:1.6;fill:none;stroke-dasharray:6 40;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+@media(max-width:700px){.me-core{transform:scale(.75);bottom:6%}.me-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.me-scan i,.me-fix b,.me-fix b::after,.me-core .pulse,.think-title,.me-crank .as-face,.me-crank .as-ring1,.me-crank .as-ring2,.me-crank .as-rule,.me-crank .as-star,.me-crank .as-waves,.me-crank .as-ring1 circle,.me-crank .as-ring2 circle{animation:none}.me-crank .as-face,.me-crank .as-ring1 circle,.me-crank .as-ring2 circle{stroke-dashoffset:0}.me-crank .as-rule,.me-crank .as-star{opacity:1}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.res-page .reveal{opacity:1;transform:none}
+.res-page .page-loader{animation:meLoaderSafe 0s 3.2s forwards}
+@keyframes meLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}

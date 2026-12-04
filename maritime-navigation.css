@@ -1,0 +1,2037 @@
+
+/* =========================================================
+   MARITERRA — MARITIME NAVIGATION
+   File: maritime-navigation.css
+   Visual Identity: Futuristic Maritime Academy
+   ========================================================= */
+
+/* =========================================================
+   01. DESIGN SYSTEM
+========================================================= */
+
+:root {
+  --mn-bg: #070816;
+  --mn-bg-deep: #050611;
+  --mn-bg-soft: #0c0d20;
+
+  --mn-surface: rgba(16, 17, 40, 0.78);
+  --mn-surface-strong: rgba(20, 20, 48, 0.94);
+  --mn-surface-light: rgba(147, 51, 234, 0.07);
+
+  --mn-purple: #9333ea;
+  --mn-purple-light: #c4b5fd;
+  --mn-purple-bright: #a855f7;
+
+  --mn-blue: #2563eb;
+  --mn-cyan: #38bdf8;
+
+  --mn-white: #f8fafc;
+  --mn-text: #e2e8f0;
+  --mn-muted: #94a3b8;
+
+  --mn-border: rgba(196, 181, 253, 0.15);
+  --mn-border-bright: rgba(168, 85, 247, 0.42);
+
+  --mn-glow:
+    0 0 18px rgba(147, 51, 234, 0.25),
+    0 0 45px rgba(147, 51, 234, 0.10);
+
+  --mn-glow-strong:
+    0 0 12px rgba(168, 85, 247, 0.55),
+    0 0 35px rgba(147, 51, 234, 0.30);
+
+  --mn-radius-sm: 10px;
+  --mn-radius-md: 16px;
+  --mn-radius-lg: 24px;
+  --mn-radius-xl: 30px;
+
+  --mn-transition: 0.3s ease;
+  --mn-content-width: 1440px;
+}
+
+/* =========================================================
+   02. RESET & GLOBAL
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body.mn-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+
+  background: var(--mn-bg);
+  color: var(--mn-text);
+
+  font-family: "Inter", sans-serif;
+  line-height: 1.7;
+}
+
+body.mn-page::selection {
+  background: rgba(147, 51, 234, 0.45);
+  color: white;
+}
+
+.mn-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mn-page button,
+.mn-page input,
+.mn-page textarea,
+.mn-page select {
+  font: inherit;
+}
+
+.mn-page button {
+  cursor: pointer;
+}
+
+.mn-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.mn-page button:focus-visible,
+.mn-page a:focus-visible,
+.mn-page input:focus-visible,
+.mn-page select:focus-visible,
+.mn-page textarea:focus-visible {
+  outline: 2px solid var(--mn-purple-light);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   03. BACKGROUND ATMOSPHERE
+========================================================= */
+
+.mn-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(147, 51, 234, 0.13),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(37, 99, 235, 0.09),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      var(--mn-bg-deep),
+      var(--mn-bg),
+      #09091d
+    );
+}
+
+.mn-background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(147, 51, 234, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(147, 51, 234, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+}
+
+.mn-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.16;
+  animation: mnGlowFloat 12s ease-in-out infinite alternate;
+}
+
+.mn-glow-one {
+  top: 5%;
+  left: -180px;
+  background: var(--mn-purple);
+}
+
+.mn-glow-two {
+  right: -180px;
+  bottom: 5%;
+  background: var(--mn-blue);
+  animation-delay: -5s;
+}
+
+.mn-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 75% 30%, white 50%, transparent 100%),
+    radial-gradient(1px 1px at 45% 70%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 85%, white 50%, transparent 100%),
+    radial-gradient(1px 1px at 25% 90%, white 50%, transparent 100%);
+}
+
+@keyframes mnGlowFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate3d(45px, 35px, 0) scale(1.15);
+  }
+}
+
+/* =========================================================
+   04. LOADER
+========================================================= */
+
+.mn-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--mn-bg-deep);
+
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.mn-loader.mn-loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mn-loader-content {
+  width: min(90%, 360px);
+  text-align: center;
+}
+
+.mn-loader-symbol {
+  width: 85px;
+  height: 85px;
+
+  margin: 0 auto 25px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  font-size: 38px;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 50%;
+
+  background: rgba(147, 51, 234, 0.09);
+  box-shadow: var(--mn-glow-strong);
+
+  animation: mnCompassSpin 8s linear infinite;
+}
+
+.mn-loader-symbol svg {
+  width: 38px;
+  height: 38px;
+}
+
+@keyframes mnCompassSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mn-loader-title {
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+}
+
+.mn-loader-subtitle {
+  margin-top: 12px;
+  color: var(--mn-muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.mn-loader-track {
+  height: 3px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mn-loader-track span {
+  display: block;
+  width: 35%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--mn-purple),
+    var(--mn-purple-light),
+    var(--mn-cyan)
+  );
+
+  box-shadow: 0 0 15px var(--mn-purple);
+  animation: mnLoading 1.7s ease-in-out infinite;
+}
+
+@keyframes mnLoading {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+/* =========================================================
+   05. HEADER
+========================================================= */
+
+.mn-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding: 12px max(5%, calc((100% - 1500px) / 2));
+
+  background: rgba(5, 6, 17, 0.88);
+  border-bottom: 1px solid var(--mn-border);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mn-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mn-brand-icon {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 13px;
+
+  background: rgba(147, 51, 234, 0.12);
+  box-shadow: var(--mn-glow);
+}
+
+.mn-brand-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.mn-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.mn-brand-text strong {
+  font-family: "Orbitron", sans-serif;
+  color: white;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.mn-brand-text small {
+  color: var(--mn-purple-light);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.mn-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mn-header-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 13px;
+
+  color: var(--mn-muted);
+  font-size: 12px;
+  font-weight: 600;
+
+  border-radius: 10px;
+  transition: var(--mn-transition);
+}
+
+.mn-header-nav a svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mn-header-nav a:hover {
+  color: white;
+  background: rgba(147, 51, 234, 0.12);
+}
+
+.mn-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  color: var(--mn-purple-light) !important;
+  font-size: 12px;
+  font-weight: 700;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 10px;
+
+  background: rgba(147, 51, 234, 0.08);
+  transition: var(--mn-transition);
+}
+
+.mn-back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mn-back-link:hover {
+  color: white !important;
+  background: var(--mn-purple);
+  box-shadow: var(--mn-glow-strong);
+  transform: translateY(-2px);
+}
+
+.mn-mobile-menu {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  color: white;
+  border: 1px solid var(--mn-border);
+  border-radius: 10px;
+  background: var(--mn-surface);
+}
+
+/* =========================================================
+   06. MAIN APPLICATION
+========================================================= */
+
+.mn-app {
+  position: relative;
+  width: min(92%, var(--mn-content-width));
+  min-height: 65vh;
+
+  margin: 0 auto;
+  padding: 55px 0 90px;
+}
+
+.mn-initial-state {
+  min-height: 55vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.mn-initial-icon {
+  width: 90px;
+  height: 90px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 25px;
+
+  color: var(--mn-purple-light);
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 28px;
+
+  background: rgba(147, 51, 234, 0.10);
+  box-shadow: var(--mn-glow-strong);
+
+  animation: mnFloat 4s ease-in-out infinite;
+}
+
+.mn-initial-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.mn-initial-state h1 {
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(22px, 4vw, 38px);
+  letter-spacing: 2px;
+  text-shadow: 0 0 25px rgba(147, 51, 234, 0.5);
+}
+
+.mn-initial-state p {
+  margin-top: 14px;
+  color: var(--mn-muted);
+  font-size: 14px;
+}
+
+@keyframes mnFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* =========================================================
+   07. GENERAL TYPOGRAPHY
+========================================================= */
+
+.mn-app h1,
+.mn-app h2,
+.mn-app h3,
+.mn-app h4 {
+  color: var(--mn-white);
+  line-height: 1.3;
+}
+
+.mn-app h1,
+.mn-app h2 {
+  font-family: "Orbitron", sans-serif;
+}
+
+.mn-app p {
+  color: var(--mn-muted);
+}
+
+.mn-section {
+  margin-top: 65px;
+  scroll-margin-top: 110px;
+}
+
+.mn-section-heading {
+  margin-bottom: 28px;
+}
+
+.mn-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 12px;
+
+  color: var(--mn-purple-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mn-section-title {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+}
+
+.mn-section-description {
+  max-width: 760px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================================
+   08. GENERAL CARDS
+========================================================= */
+
+.mn-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(22, 20, 49, 0.92),
+      rgba(10, 11, 29, 0.96)
+    );
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.mn-card::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--mn-purple),
+    var(--mn-cyan),
+    transparent
+  );
+
+  opacity: 0;
+  transition: var(--mn-transition);
+}
+
+.mn-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--mn-border-bright);
+  box-shadow: var(--mn-glow);
+}
+
+.mn-card:hover::before {
+  opacity: 1;
+}
+
+.mn-card-icon {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  color: var(--mn-purple-light);
+  border: 1px solid var(--mn-border);
+  border-radius: 15px;
+
+  background: rgba(147, 51, 234, 0.12);
+}
+
+.mn-card-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.mn-card h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.mn-card p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   09. GRID SYSTEM
+========================================================= */
+
+.mn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mn-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mn-grid-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* =========================================================
+   10. HERO SECTION
+========================================================= */
+
+.mn-hero {
+  position: relative;
+  min-height: 430px;
+
+  display: flex;
+  align-items: center;
+
+  padding: clamp(30px, 6vw, 75px);
+
+  overflow: hidden;
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-xl);
+
+  background:
+    radial-gradient(
+      circle at 85% 45%,
+      rgba(147, 51, 234, 0.23),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(18, 16, 43, 0.98),
+      rgba(8, 10, 27, 0.95)
+    );
+
+  box-shadow: var(--mn-glow);
+}
+
+.mn-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.mn-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 15px;
+  margin-bottom: 24px;
+
+  color: var(--mn-purple-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 30px;
+
+  background: rgba(147, 51, 234, 0.10);
+}
+
+.mn-hero h1 {
+  max-width: 850px;
+
+  font-size: clamp(30px, 5vw, 57px);
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    100deg,
+    white 10%,
+    var(--mn-purple-light) 65%,
+    var(--mn-cyan)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mn-hero-description {
+  max-width: 680px;
+  margin-top: 22px;
+
+  color: #cbd5e1 !important;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.mn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.mn-hero-visual {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+
+  width: 260px;
+  height: 260px;
+
+  display: grid;
+  place-items: center;
+
+  transform: translateY(-50%);
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(147, 51, 234, 0.20),
+    transparent 68%
+  );
+
+  box-shadow:
+    inset 0 0 50px rgba(147, 51, 234, 0.13),
+    0 0 55px rgba(147, 51, 234, 0.12);
+}
+
+.mn-hero-visual svg {
+  width: 100px;
+  height: 100px;
+  color: var(--mn-purple-light);
+  filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.7));
+}
+
+.mn-hero-visual::before,
+.mn-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed rgba(196, 181, 253, 0.35);
+  border-radius: 50%;
+  animation: mnCompassSpin 25s linear infinite;
+}
+
+.mn-hero-visual::after {
+  inset: -12px;
+  border-style: solid;
+  border-color: rgba(147, 51, 234, 0.22);
+  animation-direction: reverse;
+}
+
+/* =========================================================
+   11. BUTTONS
+========================================================= */
+
+.mn-btn {
+  min-height: 45px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 20px;
+
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  transition: var(--mn-transition);
+}
+
+.mn-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mn-btn-primary {
+  background: linear-gradient(
+    120deg,
+    #7e22ce,
+    var(--mn-purple),
+    #a855f7
+  );
+
+  box-shadow: 0 5px 22px rgba(147, 51, 234, 0.25);
+}
+
+.mn-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mn-glow-strong);
+}
+
+.mn-btn-secondary {
+  color: var(--mn-purple-light);
+  border-color: var(--mn-border-bright);
+  background: rgba(147, 51, 234, 0.08);
+}
+
+.mn-btn-secondary:hover {
+  color: white;
+  background: rgba(147, 51, 234, 0.2);
+  transform: translateY(-3px);
+}
+
+.mn-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   12. PROGRESS & STATISTICS
+========================================================= */
+
+.mn-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.mn-stat-card {
+  padding: 22px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-md);
+
+  background: var(--mn-surface);
+  box-shadow: inset 0 0 25px rgba(147, 51, 234, 0.025);
+}
+
+.mn-stat-label {
+  color: var(--mn-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mn-stat-value {
+  display: block;
+  margin-top: 9px;
+
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.mn-stat-icon {
+  color: var(--mn-purple-light);
+}
+
+.mn-progress-track {
+  width: 100%;
+  height: 9px;
+
+  margin-top: 14px;
+  overflow: hidden;
+
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mn-progress-fill {
+  width: 0;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--mn-purple),
+    var(--mn-purple-light),
+    var(--mn-cyan)
+  );
+
+  box-shadow: 0 0 14px rgba(147, 51, 234, 0.55);
+  transition: width 0.8s ease;
+}
+
+/* =========================================================
+   13. MODULE NAVIGATION
+========================================================= */
+
+.mn-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.mn-sidebar {
+  position: sticky;
+  top: 105px;
+
+  max-height: calc(100vh - 125px);
+  overflow-y: auto;
+
+  padding: 20px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+
+  background: rgba(10, 11, 29, 0.92);
+}
+
+.mn-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mn-sidebar::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--mn-purple);
+}
+
+.mn-sidebar-title {
+  margin-bottom: 17px;
+
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 13px;
+}
+
+.mn-sidebar-link {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 12px 10px;
+  margin-bottom: 5px;
+
+  text-align: left;
+  color: var(--mn-muted);
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  transition: var(--mn-transition);
+}
+
+.mn-sidebar-link:hover,
+.mn-sidebar-link.active {
+  color: white;
+  border-color: var(--mn-border);
+  background: rgba(147, 51, 234, 0.12);
+}
+
+.mn-sidebar-number {
+  min-width: 26px;
+  height: 26px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  font-size: 10px;
+  font-weight: 800;
+
+  border-radius: 7px;
+  background: rgba(147, 51, 234, 0.15);
+}
+
+.mn-sidebar-link span:last-child {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.mn-content-panel {
+  min-width: 0;
+}
+
+/* =========================================================
+   14. LEARNING MODULES
+========================================================= */
+
+.mn-module {
+  padding: clamp(22px, 4vw, 38px);
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+
+  background: var(--mn-surface);
+}
+
+.mn-module + .mn-module {
+  margin-top: 25px;
+}
+
+.mn-module-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  padding-bottom: 24px;
+  margin-bottom: 25px;
+
+  border-bottom: 1px solid var(--mn-border);
+}
+
+.mn-module-number {
+  min-width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 15px;
+
+  background: rgba(147, 51, 234, 0.15);
+  box-shadow: var(--mn-glow);
+}
+
+.mn-module-header h2 {
+  font-size: clamp(18px, 2.5vw, 25px);
+}
+
+.mn-module-header p {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.mn-module h3 {
+  margin: 27px 0 13px;
+  color: var(--mn-purple-light);
+  font-size: 17px;
+}
+
+.mn-module p {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.mn-module ul,
+.mn-module ol {
+  padding-left: 23px;
+  margin: 13px 0;
+}
+
+.mn-module li {
+  padding-left: 5px;
+  margin: 9px 0;
+
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mn-module li::marker {
+  color: var(--mn-purple-light);
+}
+
+/* =========================================================
+   15. OBJECTIVES & KEY POINTS
+========================================================= */
+
+.mn-objectives,
+.mn-key-points {
+  padding: 20px;
+  margin: 20px 0;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 14px;
+
+  background: rgba(147, 51, 234, 0.055);
+}
+
+.mn-objectives h3,
+.mn-key-points h3 {
+  margin-top: 0;
+}
+
+.mn-objective-item,
+.mn-key-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  margin-top: 12px;
+  color: var(--mn-text);
+  font-size: 12px;
+}
+
+.mn-objective-item svg,
+.mn-key-point svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--mn-purple-light);
+}
+
+/* =========================================================
+   16. FORMULAS & TECHNICAL EQUATIONS
+========================================================= */
+
+.mn-formula {
+  position: relative;
+
+  padding: 23px;
+  margin: 22px 0;
+
+  text-align: center;
+
+  border: 1px solid rgba(56, 189, 248, 0.23);
+  border-left: 3px solid var(--mn-purple);
+
+  border-radius: 13px;
+  background: rgba(37, 99, 235, 0.055);
+}
+
+.mn-formula-label {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--mn-cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.mn-formula-equation {
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(15px, 2.2vw, 22px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mn-formula-explanation {
+  margin-top: 13px;
+  color: var(--mn-muted);
+  font-size: 11px;
+}
+
+/* =========================================================
+   17. CALLOUTS & CASE NOTES
+========================================================= */
+
+.mn-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 19px;
+  margin: 20px 0;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 13px;
+
+  background: rgba(147, 51, 234, 0.07);
+}
+
+.mn-callout-icon {
+  flex-shrink: 0;
+  color: var(--mn-purple-light);
+}
+
+.mn-callout h4 {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.mn-callout p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.mn-callout.warning {
+  border-color: rgba(245, 158, 11, 0.28);
+  background: rgba(245, 158, 11, 0.055);
+}
+
+.mn-callout.warning .mn-callout-icon {
+  color: #fbbf24;
+}
+
+.mn-callout.success {
+  border-color: rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.055);
+}
+
+.mn-callout.success .mn-callout-icon {
+  color: #4ade80;
+}
+
+/* =========================================================
+   18. CALCULATORS
+========================================================= */
+
+.mn-calculator {
+  padding: 27px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+
+  background: var(--mn-surface);
+}
+
+.mn-calculator h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.mn-calculator-description {
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+
+.mn-form-group {
+  margin-bottom: 17px;
+}
+
+.mn-form-group label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--mn-purple-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mn-input,
+.mn-select,
+.mn-textarea {
+  width: 100%;
+  min-height: 45px;
+
+  padding: 12px 14px;
+
+  color: white;
+  font-size: 13px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 10px;
+
+  outline: none;
+  background: rgba(5, 6, 17, 0.8);
+
+  transition: var(--mn-transition);
+}
+
+.mn-input:focus,
+.mn-select:focus,
+.mn-textarea:focus {
+  border-color: var(--mn-purple);
+  box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12);
+}
+
+.mn-input::placeholder,
+.mn-textarea::placeholder {
+  color: #64748b;
+}
+
+.mn-select option {
+  color: white;
+  background: var(--mn-bg-deep);
+}
+
+.mn-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.mn-result {
+  padding: 18px;
+  margin-top: 20px;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 12px;
+
+  background: rgba(147, 51, 234, 0.10);
+}
+
+.mn-result-label {
+  color: var(--mn-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mn-result-value {
+  display: block;
+  margin-top: 7px;
+
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   19. QUIZ & ASSESSMENT
+========================================================= */
+
+.mn-quiz {
+  padding: clamp(22px, 4vw, 35px);
+
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+
+  background: var(--mn-surface);
+}
+
+.mn-quiz-header {
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--mn-border);
+}
+
+.mn-quiz-header h2 {
+  font-size: 23px;
+}
+
+.mn-quiz-header p {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.mn-question {
+  padding: 21px;
+  margin-bottom: 18px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 14px;
+
+  background: rgba(5, 6, 17, 0.45);
+}
+
+.mn-question-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 17px;
+
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.mn-question-number {
+  min-width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  font-size: 10px;
+
+  border-radius: 8px;
+  background: rgba(147, 51, 234, 0.17);
+}
+
+.mn-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 12px 14px;
+  margin-top: 9px;
+
+  color: var(--mn-text);
+  font-size: 12px;
+
+  border: 1px solid rgba(196, 181, 253, 0.10);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.018);
+  cursor: pointer;
+
+  transition: var(--mn-transition);
+}
+
+.mn-option:hover {
+  border-color: var(--mn-border-bright);
+  background: rgba(147, 51, 234, 0.09);
+}
+
+.mn-option input {
+  margin-top: 4px;
+  accent-color: var(--mn-purple);
+}
+
+.mn-option.correct {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.mn-option.incorrect {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.mn-question-feedback {
+  padding: 15px;
+  margin-top: 14px;
+
+  border-radius: 10px;
+  background: rgba(147, 51, 234, 0.07);
+}
+
+.mn-question-feedback p {
+  margin: 5px 0;
+  font-size: 11px;
+}
+
+.mn-quiz-result {
+  padding: 25px;
+  margin-top: 25px;
+
+  text-align: center;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 15px;
+
+  background: rgba(147, 51, 234, 0.10);
+}
+
+.mn-quiz-score {
+  display: block;
+  margin: 12px 0;
+
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 38px;
+}
+
+/* =========================================================
+   20. CASE STUDIES
+========================================================= */
+
+.mn-case-study {
+  overflow: hidden;
+
+  margin-bottom: 18px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 15px;
+
+  background: var(--mn-surface);
+}
+
+.mn-case-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 20px;
+
+  color: white;
+  text-align: left;
+
+  border: none;
+  background: transparent;
+}
+
+.mn-case-header h3 {
+  font-size: 15px;
+}
+
+.mn-case-content {
+  padding: 0 20px 22px;
+}
+
+.mn-case-content p {
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+/* =========================================================
+   21. REFERENCES
+========================================================= */
+
+.mn-reference-list {
+  display: grid;
+  gap: 13px;
+}
+
+.mn-reference {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  padding: 18px;
+
+  border: 1px solid var(--mn-border);
+  border-radius: 13px;
+
+  background: var(--mn-surface);
+  transition: var(--mn-transition);
+}
+
+.mn-reference:hover {
+  border-color: var(--mn-border-bright);
+  transform: translateX(5px);
+}
+
+.mn-reference-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  border-radius: 11px;
+  background: rgba(147, 51, 234, 0.12);
+}
+
+.mn-reference h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.mn-reference p {
+  font-size: 11px;
+}
+
+.mn-reference a {
+  display: inline-block;
+  margin-top: 8px;
+
+  color: var(--mn-cyan);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   22. MODULE ACTIONS
+========================================================= */
+
+.mn-module-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 22px;
+  margin-top: 25px;
+
+  border-top: 1px solid var(--mn-border);
+}
+
+.mn-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 17px;
+
+  color: var(--mn-purple-light);
+  font-size: 11px;
+  font-weight: 800;
+
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 10px;
+
+  background: rgba(147, 51, 234, 0.08);
+  transition: var(--mn-transition);
+}
+
+.mn-complete-btn:hover,
+.mn-complete-btn.completed {
+  color: white;
+  background: var(--mn-purple);
+  box-shadow: var(--mn-glow);
+}
+
+/* =========================================================
+   23. EMPTY STATES
+========================================================= */
+
+.mn-empty {
+  padding: 50px 20px;
+  text-align: center;
+
+  border: 1px dashed var(--mn-border-bright);
+  border-radius: var(--mn-radius-lg);
+
+  background: rgba(147, 51, 234, 0.035);
+}
+
+.mn-empty svg {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 15px;
+  color: var(--mn-purple-light);
+}
+
+.mn-empty h3 {
+  margin-bottom: 8px;
+}
+
+.mn-empty p {
+  font-size: 12px;
+}
+
+/* =========================================================
+   24. FOOTER
+========================================================= */
+
+.mn-footer {
+  position: relative;
+  margin-top: 50px;
+
+  border-top: 1px solid var(--mn-border);
+
+  background: rgba(5, 6, 17, 0.88);
+}
+
+.mn-footer-inner {
+  width: min(92%, 1400px);
+  margin: auto;
+  padding: 45px 0 25px;
+}
+
+.mn-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.mn-footer-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--mn-purple-light);
+  border: 1px solid var(--mn-border-bright);
+  border-radius: 13px;
+
+  background: rgba(147, 51, 234, 0.10);
+}
+
+.mn-footer-brand strong {
+  display: block;
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 15px;
+}
+
+.mn-footer-brand small {
+  color: var(--mn-muted);
+  font-size: 10px;
+}
+
+.mn-footer-inner > p {
+  max-width: 600px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.mn-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding-top: 20px;
+  margin-top: 28px;
+
+  color: #64748b;
+  font-size: 10px;
+
+  border-top: 1px solid var(--mn-border);
+}
+
+/* =========================================================
+   25. ANIMATION UTILITIES
+========================================================= */
+
+.mn-fade-in {
+  animation: mnFadeIn 0.65s ease both;
+}
+
+.mn-slide-up {
+  animation: mnSlideUp 0.65s ease both;
+}
+
+@keyframes mnFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mnSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   26. RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+  .mn-header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .mn-hero-visual {
+    width: 210px;
+    height: 210px;
+    right: 3%;
+    opacity: 0.7;
+  }
+
+  .mn-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mn-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mn-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   27. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+  .mn-header {
+    min-height: 70px;
+    gap: 10px;
+  }
+
+  .mn-header-nav {
+    display: none;
+  }
+
+  .mn-mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .mn-back-link {
+    margin-left: auto;
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .mn-brand-text strong {
+    font-size: 13px;
+  }
+
+  .mn-brand-text small {
+    font-size: 7px;
+  }
+
+  .mn-app {
+    width: 92%;
+    padding-top: 30px;
+  }
+
+  .mn-hero {
+    min-height: 390px;
+    padding: 30px 24px;
+  }
+
+  .mn-hero-visual {
+    width: 145px;
+    height: 145px;
+    right: -20px;
+    top: 75%;
+    opacity: 0.35;
+  }
+
+  .mn-hero-visual svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .mn-hero-content {
+    z-index: 2;
+  }
+
+  .mn-hero h1 {
+    font-size: clamp(26px, 8vw, 39px);
+  }
+
+  .mn-hero-description {
+    font-size: 13px;
+  }
+
+  .mn-grid,
+  .mn-grid-two,
+  .mn-grid-four {
+    grid-template-columns: 1fr;
+  }
+
+  .mn-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mn-sidebar {
+    position: relative;
+    top: auto;
+    max-height: 330px;
+  }
+
+  .mn-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .mn-stat-card {
+    padding: 16px;
+  }
+
+  .mn-stat-value {
+    font-size: 22px;
+  }
+
+  .mn-module {
+    padding: 20px 16px;
+  }
+
+  .mn-module-header {
+    gap: 12px;
+  }
+
+  .mn-module-number {
+    min-width: 43px;
+    height: 43px;
+    font-size: 12px;
+  }
+
+  .mn-module-header h2 {
+    font-size: 17px;
+  }
+
+  .mn-section {
+    margin-top: 45px;
+  }
+
+  .mn-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================================
+   28. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+  .mn-brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mn-brand {
+    gap: 8px;
+  }
+
+  .mn-back-link span {
+    display: none;
+  }
+
+  .mn-back-link {
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .mn-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mn-hero-actions {
+    flex-direction: column;
+  }
+
+  .mn-hero-actions .mn-btn {
+    width: 100%;
+  }
+
+  .mn-formula {
+    padding: 16px 10px;
+  }
+
+  .mn-formula-equation {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   29. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-page *,
+  .mn-page *::before,
+  .mn-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,82 @@
+/* MARITERRA | Future Fuels page. Loads after academics.css and tech.css */
+.fu-page{background:#03130f}
+.fu-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.fu-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.fu-page .tgrid4{grid-template-columns:repeat(2,1fr)}.fu-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.fu-page .tgrid4,.fu-page .tgrid3{grid-template-columns:1fr}}
+.fu-page .discipline-image.noimg{background:linear-gradient(135deg,#0c3325,#071016)}
+/* loader: a fuel tank fills with liquid while bubbles rise */
+.me-loader{background:radial-gradient(circle at 50% 45%,#0a2b20,#02100c 72%)}
+.me-crank{position:relative;width:210px;height:170px;display:grid;place-items:center}
+.me-crank svg{position:absolute;inset:0;width:100%;height:100%}
+.me-crank .tank-body{fill:#07231a;stroke:rgba(110,231,183,.65);stroke-width:2}
+.me-crank .tank-neck{fill:#07231a;stroke:rgba(110,231,183,.5);stroke-width:1.5}
+.me-crank .liquid{fill:url(#fuGrad);animation:fillUp 3.4s ease-in-out infinite}
+@keyframes fillUp{0%{transform:translateY(62px)}55%{transform:translateY(8px)}75%{transform:translateY(8px)}100%{transform:translateY(62px)}}
+.me-crank .bub{fill:rgba(167,243,208,.8);animation:fuRise 2.6s ease-in infinite}
+.me-crank .bub:nth-child(2){animation-delay:-.9s}.me-crank .bub:nth-child(3){animation-delay:-1.7s}
+.me-crank .bub:nth-child(4){animation-delay:-2.2s}.me-crank .bub:nth-child(5){animation-delay:-.4s}
+@keyframes fuRise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-58px);opacity:0}}
+.me-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:26px;font-weight:700;text-shadow:0 0 18px #34d399;margin-top:10px;letter-spacing:2px}
+.me-num span{font-size:13px;color:#6ee7b7;margin-left:4px;letter-spacing:1px}
+/* mouse glow: cool green-terminal light */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(52,211,153,.13),rgba(34,211,238,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* tank gauge: hex ring fills with scroll like a fuel tank */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#6ee7b7;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #34d399}
+.dg-hex{width:56px;height:56px;position:relative;display:grid;place-items:center}
+.dg-hex svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dg-hex .track{fill:none;stroke:rgba(52,211,153,.25);stroke-width:2.5}
+.dg-hex .fillp{fill:none;stroke:#34d399;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;filter:drop-shadow(0 0 4px #34d399)}
+.dg-hex .core-nd{width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:#a7f3d0;box-shadow:0 0 10px #34d399}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.me-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.me-scene{position:absolute;inset:0;overflow:hidden}
+.me-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.me-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(3,19,15,.15),rgba(3,19,15,.75) 70%),linear-gradient(0deg,#03130f 0%,transparent 30%),linear-gradient(180deg,rgba(3,19,15,.7),transparent 25%)}
+/* rising gas bubbles */
+.me-heat{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.me-heat b{position:absolute;bottom:-18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(167,243,208,.9),rgba(52,211,153,.25) 60%,rgba(52,211,153,0) 75%);border:1px solid rgba(167,243,208,.35);animation:heat 11s linear infinite;opacity:.55}
+.me-heat b:nth-child(1){left:6%;width:10px;height:10px;animation-delay:-1s}.me-heat b:nth-child(2){left:14%;width:16px;height:16px;animation-delay:-6.2s}
+.me-heat b:nth-child(3){left:22%;width:8px;height:8px;animation-delay:-3.4s}.me-heat b:nth-child(4){left:31%;width:13px;height:13px;animation-delay:-8.6s}
+.me-heat b:nth-child(5){left:41%;width:10px;height:10px;animation-delay:-.6s}.me-heat b:nth-child(6){left:50%;width:18px;height:18px;animation-delay:-4.4s}
+.me-heat b:nth-child(7){left:59%;width:9px;height:9px;animation-delay:-9.2s}.me-heat b:nth-child(8){left:67%;width:14px;height:14px;animation-delay:-2s}
+.me-heat b:nth-child(9){left:76%;width:8px;height:8px;animation-delay:-5.8s}.me-heat b:nth-child(10){left:84%;width:12px;height:12px;animation-delay:-1.4s}
+.me-heat b:nth-child(11){left:91%;width:9px;height:9px;animation-delay:-7.6s}.me-heat b:nth-child(12){left:96%;width:11px;height:11px;animation-delay:-3s}
+@keyframes heat{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.65}100%{transform:translateY(-100vh) scale(1.3);opacity:0}}
+/* drifting molecule orbits */
+.me-gear{position:absolute;inset:0;pointer-events:none}
+.me-gear i{position:absolute;border:1.5px solid rgba(110,231,183,.2);border-radius:50%;animation:molDrift 30s ease-in-out infinite alternate}
+.me-gear i::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 12px #34d399}
+.me-gear i:nth-child(1){width:340px;height:340px;left:-110px;top:12%}
+.me-gear i:nth-child(2){width:230px;height:230px;right:-70px;top:44%;animation-duration:24s;animation-delay:-8s}
+.me-gear i:nth-child(3){width:150px;height:150px;left:12%;bottom:8%;animation-duration:18s;animation-delay:-4s}
+@keyframes molDrift{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(24px,-18px) rotate(160deg)}100%{transform:translate(-12px,10px) rotate(360deg)}}
+.me-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.me-hero-content .eyebrow{justify-content:center}
+.me-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.me-hero-content h1 span{color:#6ee7b7;text-shadow:0 0 30px rgba(52,211,153,.8)}
+.think-title{animation:fuGlow 1.6s .3s both ease}
+@keyframes fuGlow{0%{opacity:0;transform:translateY(26px);text-shadow:0 0 0 rgba(52,211,153,0)}60%{opacity:1;text-shadow:0 0 42px rgba(52,211,153,.95)}100%{opacity:1;transform:translateY(0);text-shadow:0 0 18px rgba(52,211,153,.35)}}
+.me-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.me-hero-content .hero-buttons{justify-content:center}
+.me-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(4,26,20,.65);border:1px solid rgba(110,231,183,.5);color:#e0fff4;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(52,211,153,.25);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* molecule diagram pulsing at the bottom of the hero */
+.me-core{position:absolute;left:50%;bottom:9%;width:230px;height:120px;margin-left:-115px;pointer-events:none;z-index:2}
+.me-core svg{width:100%;height:100%;overflow:visible}
+.me-core .cn{fill:#34d399;filter:drop-shadow(0 0 6px #34d399)}
+.me-core .ce{stroke:rgba(110,231,183,.45);stroke-width:1.4;fill:none}
+.me-core .ce circle:first-of-type{fill:none;stroke:rgba(167,243,208,.55);stroke-width:1.6}
+.me-core .pulse{stroke:#a7f3d0;stroke-width:1.6;fill:none;stroke-dasharray:6 40;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+@media(max-width:700px){.me-core{transform:scale(.75);bottom:6%}.me-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.me-heat b,.me-gear i,.me-core .pulse,.think-title,.me-crank .liquid,.me-crank .bub{animation:none}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.fu-page .reveal{opacity:1;transform:none}
+.fu-page .page-loader{animation:meLoaderSafe 0s 3.2s forwards}
+@keyframes meLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}

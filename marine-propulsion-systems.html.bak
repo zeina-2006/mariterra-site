@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <title>Marine Propulsion Systems | MARITERRA</title>
+
+  <meta name="description" content="An advanced academic reference covering marine propulsion systems, propellers, shafting, hydrodynamics, propulsion performance and emerging technologies.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="marine-propulsion-systems.css">
+  <script src="marine-propulsion-systems.js" defer></script>
+</head>
+
+<body class="discipline-page propulsion-page">
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-loader" id="page-loader">
+    <div class="loader-orbit">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <p>Initializing Propulsion Systems...</p>
+    <small>MARITERRA Academic Division</small>
+  </div>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE & TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="academics.html" class="active">Academic Hub</a>
+      <a href="technology.html">Technology</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="academics.html" class="header-button">Academic Hub</a>
+    </div>
+
+    <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="propulsion-hero">
+      <div class="hero-grid-overlay"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          ENGINEERING / DISCIPLINE 08
+        </div>
+
+        <p class="hero-kicker">ADVANCED MARITIME ENGINEERING</p>
+
+        <h1>
+          MARINE
+          <span>PROPULSION</span>
+          SYSTEMS
+        </h1>
+
+        <p class="hero-description">
+          Explore the engineering principles, machinery, hydrodynamics and
+          performance systems that transform onboard power into effective
+          thrust and ship movement.
+        </p>
+
+        <div class="hero-tags">
+          <span>Propeller Engineering</span>
+          <span>Shafting Systems</span>
+          <span>Hydrodynamics</span>
+          <span>Propulsion Performance</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#learning-content" class="primary-button">Explore the Discipline</a>
+          <a href="#propulsion-map" class="secondary-button">View System Diagram</a>
+        </div>
+
+        <div class="hero-statistics">
+          <div>
+            <strong>12</strong>
+            <span>Core Learning Units</span>
+          </div>
+          <div>
+            <strong>20</strong>
+            <span>Assessment Questions</span>
+          </div>
+          <div>
+            <strong>01</strong>
+            <span>Engineering Calculator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="images/marine-propulsion-systems-card.png"
+            alt="Marine propulsion system and propeller"
+            onerror="this.style.display='none';this.parentElement.classList.add('image-fallback');"
+          >
+          <div class="image-overlay"></div>
+          <div class="image-caption">
+            <span class="live-dot"></span>
+            MARINE PROPULSION ENGINEERING
+          </div>
+        </div>
+
+        <div class="floating-data data-one">
+          <small>PROPULSION</small>
+          <strong>THRUST</strong>
+        </div>
+
+        <div class="floating-data data-two">
+          <small>POWER</small>
+          <strong>TRANSMISSION</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section content-section">
+      <div class="section-heading">
+        <span class="section-index">01 / DISCIPLINE OVERVIEW</span>
+        <h2>Understanding <span>Marine Propulsion</span></h2>
+        <p>
+          A ship's propulsion plant is an integrated engineering system,
+          not simply an engine connected to a propeller.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-main">
+          <p>
+            Marine propulsion is the branch of maritime engineering concerned
+            with generating, transmitting and converting power into the thrust
+            required to move a vessel through water.
+          </p>
+
+          <p>
+            The complete system may include the prime mover, reduction gearbox,
+            flexible couplings, intermediate shafts, thrust bearings, stern
+            tube, propeller and associated monitoring and control equipment.
+          </p>
+
+          <p>
+            Its performance depends on the interaction between the machinery,
+            propeller, hull, operating condition and surrounding water.
+            Consequently, propulsion engineering combines mechanical
+            engineering, fluid mechanics, thermodynamics, hydrodynamics,
+            materials science and control systems.
+          </p>
+
+          <div class="engineering-note">
+            <span class="note-symbol">!</span>
+            <div>
+              <strong>Important engineering distinction</strong>
+              <p>
+                Engine power, shaft power, delivered power and thrust power
+                describe different stages of the energy-conversion process.
+                They must not be treated as interchangeable quantities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-image">
+          <img
+            src="images/marine-propulsion-system-overview.png"
+            alt="Overview of a marine propulsion arrangement"
+            loading="lazy"
+          >
+          <span>Typical Marine Propulsion Arrangement</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING CONTENT -->
+    <section class="learning-section content-section" id="learning-content">
+
+      <div class="section-heading">
+        <span class="section-index">02 / ACADEMIC LEARNING</span>
+        <h2>Propulsion <span>Knowledge Modules</span></h2>
+        <p>
+          Study each engineering subject through principles, components,
+          operating behaviour, calculations and practical applications.
+        </p>
+      </div>
+
+      <div class="learning-layout">
+
+        <aside class="learning-sidebar" id="learning-sidebar">
+          <div class="sidebar-title">
+            <span>LEARNING CONTENT</span>
+            <button id="sidebar-toggle" aria-label="Toggle learning navigation">☰</button>
+          </div>
+
+          <div class="sidebar-progress">
+            <div class="progress-label">
+              <span>Learning progress</span>
+              <strong id="progress-percentage">0%</strong>
+            </div>
+            <div class="progress-track">
+              <span id="learning-progress-bar"></span>
+            </div>
+          </div>
+
+          <nav id="module-navigation" class="module-navigation">
+            <!-- Generated by JavaScript -->
+          </nav>
+
+          <a href="#propulsion-calculator" class="sidebar-tool-link">
+            <span>⌁</span> Engineering Calculator
+          </a>
+
+          <a href="#final-assessment" class="sidebar-tool-link">
+            <span>✧</span> Final Assessment
+          </a>
+        </aside>
+
+        <div class="learning-main">
+
+          <div class="module-toolbar">
+            <div>
+              <span class="toolbar-label">CURRENT LEARNING UNIT</span>
+              <h3 id="current-module-title">Select a learning module</h3>
+            </div>
+            <span id="module-counter" class="module-counter">UNIT 01</span>
+          </div>
+
+          <article id="module-content" class="module-content">
+            <div class="module-welcome">
+              <div class="welcome-icon">⚙</div>
+              <h3>Welcome to Marine Propulsion Systems</h3>
+              <p>
+                Select a module from the learning navigation to begin
+                your engineering study.
+              </p>
+            </div>
+          </article>
+
+          <div class="module-navigation-buttons">
+            <button id="previous-module" class="secondary-button" disabled>
+              ← Previous Unit
+            </button>
+            <button id="complete-module" class="primary-button" disabled>
+              Mark as Completed
+            </button>
+            <button id="next-module" class="secondary-button" disabled>
+              Next Unit →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM DIAGRAM -->
+    <section class="system-section content-section" id="propulsion-map">
+      <div class="section-heading">
+        <span class="section-index">03 / SYSTEM ARCHITECTURE</span>
+        <h2>Marine Propulsion <span>Power Flow</span></h2>
+        <p>
+          Follow the energy path from the prime mover to the water,
+          while distinguishing power transmission from thrust generation.
+        </p>
+      </div>
+
+      <div class="power-flow-panel">
+
+        <div class="power-flow">
+          <div class="flow-node">
+            <span class="flow-icon">⚙</span>
+            <strong>Prime Mover</strong>
+            <small>Engine / Motor</small>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="flow-node">
+            <span class="flow-icon">⛭</span>
+            <strong>Gearbox</strong>
+            <small>Speed / Torque</small>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="flow-node">
+            <span class="flow-icon">⌁</span>
+            <strong>Shafting</strong>
+            <small>Power Transmission</small>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="flow-node">
+            <span class="flow-icon">✥</span>
+            <strong>Propeller</strong>
+            <small>Hydrodynamic Loading</small>
+          </div>
+
+          <span class="flow-arrow">→</span>
+
+          <div class="flow-node thrust-node">
+            <span class="flow-icon">≈</span>
+            <strong>Thrust</strong>
+            <small>Ship Movement</small>
+          </div>
+        </div>
+
+        <div class="flow-explanation">
+          <p>
+            <strong>Energy conversion:</strong> The prime mover supplies
+            mechanical power. Transmission components deliver torque and
+            rotational speed to the propeller. The propeller accelerates water
+            and produces a reaction force that contributes to vessel thrust.
+          </p>
+        </div>
+
+        <div class="power-definitions">
+          <div>
+            <strong>Brake / Engine Power</strong>
+            <span>Power produced at the engine output, according to the specified rating point.</span>
+          </div>
+          <div>
+            <strong>Shaft Power</strong>
+            <span>Mechanical power transmitted through a defined shaft section.</span>
+          </div>
+          <div>
+            <strong>Delivered Power</strong>
+            <span>Power delivered to the propeller at its driving shaft.</span>
+          </div>
+          <div>
+            <strong>Thrust Power</strong>
+            <span>Useful propulsive power represented by thrust multiplied by ship speed.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPULSION IMAGES -->
+    <section class="visual-reference-section content-section">
+      <div class="section-heading">
+        <span class="section-index">04 / ENGINEERING VISUAL REFERENCES</span>
+        <h2>Propulsion <span>Components & Technologies</span></h2>
+        <p>
+          Explore representative propulsion equipment and engineering phenomena.
+        </p>
+      </div>
+
+      <div class="visual-reference-grid">
+
+        <figure class="visual-card">
+          <img src="images/marine-propeller-types.png" alt="Marine propeller types" loading="lazy">
+          <figcaption>
+            <strong>Marine Propeller Types</strong>
+            <span>Propeller configurations and blade arrangements</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/fixed-pitch-propeller.png" alt="Fixed pitch marine propeller" loading="lazy">
+          <figcaption>
+            <strong>Fixed Pitch Propeller</strong>
+            <span>Constant blade pitch geometry</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/controllable-pitch-propeller.png" alt="Controllable pitch propeller" loading="lazy">
+          <figcaption>
+            <strong>Controllable Pitch Propeller</strong>
+            <span>Adjustable blade pitch mechanism</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/propeller-cavitation.png" alt="Propeller cavitation" loading="lazy">
+          <figcaption>
+            <strong>Propeller Cavitation</strong>
+            <span>Vapour cavity formation and collapse</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/marine-shafting-system.png" alt="Marine shafting system" loading="lazy">
+          <figcaption>
+            <strong>Shafting System</strong>
+            <span>Torque transmission and shaft alignment</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/marine-thrust-bearing.png" alt="Marine thrust bearing" loading="lazy">
+          <figcaption>
+            <strong>Thrust Bearing</strong>
+            <span>Transfer of propeller axial force to the hull</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/marine-reduction-gearbox.png" alt="Marine reduction gearbox" loading="lazy">
+          <figcaption>
+            <strong>Reduction Gearbox</strong>
+            <span>Rotational speed reduction and torque multiplication</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/azimuth-thruster-pod.png" alt="Azimuth thruster pod" loading="lazy">
+          <figcaption>
+            <strong>Azimuth Thruster</strong>
+            <span>Directional thrust through a rotating propulsion unit</span>
+          </figcaption>
+        </figure>
+
+        <figure class="visual-card">
+          <img src="images/marine-hybrid-electric-propulsion.png" alt="Hybrid electric marine propulsion" loading="lazy">
+          <figcaption>
+            <strong>Hybrid Electric Propulsion</strong>
+            <span>Integrated electrical and mechanical power systems</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="calculator-section content-section" id="propulsion-calculator">
+      <div class="section-heading">
+        <span class="section-index">05 / ENGINEERING APPLICATION</span>
+        <h2>Propulsion <span>Power Calculator</span></h2>
+        <p>
+          Calculate rotational shaft power from torque and rotational speed.
+        </p>
+      </div>
+
+      <div class="calculator-panel">
+        <div class="calculator-description">
+          <span class="calculator-icon">∑</span>
+          <h3>Shaft Power Calculation</h3>
+          <p>
+            Mechanical power transmitted by a rotating shaft can be calculated
+            from its torque and angular velocity.
+          </p>
+
+          <div class="equation-box">
+            <span>Power = Torque × Angular Velocity</span>
+            <strong>P = 2πNT / 60</strong>
+          </div>
+
+          <ul class="variable-list">
+            <li><strong>P</strong> = Power (W)</li>
+            <li><strong>N</strong> = Rotational speed (rpm)</li>
+            <li><strong>T</strong> = Torque (N·m)</li>
+          </ul>
+        </div>
+
+        <div class="calculator-inputs">
+          <label for="shaft-speed">Rotational Speed (rpm)</label>
+          <input type="number" id="shaft-speed" min="0" step="any" value="120">
+
+          <label for="shaft-torque">Shaft Torque (N·m)</label>
+          <input type="number" id="shaft-torque" min="0" step="any" value="50000">
+
+          <button id="calculate-power" class="primary-button">
+            Calculate Shaft Power
+          </button>
+
+          <div class="calculator-result" id="calculator-result" aria-live="polite">
+            <small>CALCULATED SHAFT POWER</small>
+            <strong id="power-result">628.32 kW</strong>
+            <span id="power-result-note">Enter values and calculate.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="engineering-warning">
+        <strong>Engineering limitation:</strong>
+        This calculator determines shaft power only. It does not independently
+        calculate propeller thrust, effective power or overall propulsion efficiency.
+        Those require additional hydrodynamic and vessel-performance data.
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="case-study-section content-section">
+      <div class="section-heading">
+        <span class="section-index">06 / ENGINEERING INVESTIGATION</span>
+        <h2>Operational <span>Case Studies</span></h2>
+        <p>
+          Understand how propulsion engineering principles apply to real operating conditions.
+        </p>
+      </div>
+
+      <div class="case-study-grid">
+
+        <article class="case-card">
+          <span class="case-number">CASE 01</span>
+          <h3>Excessive Propeller Vibration</h3>
+          <p>
+            A vessel experiences increased vibration after a period of operation.
+            The investigation must distinguish between propeller damage,
+            shaft misalignment, bearing defects and hydrodynamic excitation.
+          </p>
+          <div class="case-focus">
+            Investigation focus:
+            <strong>Vibration spectrum, blade condition and shaft alignment.</strong>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <span class="case-number">CASE 02</span>
+          <h3>Loss of Propulsion Efficiency</h3>
+          <p>
+            Fuel consumption rises while the vessel maintains a similar operating
+            speed. Possible contributors include hull fouling, propeller fouling,
+            increased resistance, adverse weather and machinery deterioration.
+          </p>
+          <div class="case-focus">
+            Investigation focus:
+            <strong>Speed-power curves, fuel data and hull-propeller condition.</strong>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <span class="case-number">CASE 03</span>
+          <h3>Propeller Cavitation Damage</h3>
+          <p>
+            Surface erosion and abnormal noise are identified around the propeller.
+            The investigation considers local pressure reduction, blade loading,
+            wake distribution and operating conditions.
+          </p>
+          <div class="case-focus">
+            Investigation focus:
+            <strong>Pressure distribution, blade loading and cavitation patterns.</strong>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references-section content-section">
+      <div class="section-heading">
+        <span class="section-index">07 / TECHNICAL LIBRARY</span>
+        <h2>Academic & <span>Technical References</span></h2>
+        <p>
+          Use authoritative technical publications and professional resources
+          to extend your understanding.
+        </p>
+      </div>
+
+      <div class="references-grid">
+
+        <a href="https://www.sname.org/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">PROFESSIONAL SOCIETY</span>
+          <strong>Society of Naval Architects and Marine Engineers</strong>
+          <p>Naval architecture, marine engineering and technical publications.</p>
+          <span class="reference-link">Visit SNAME ↗</span>
+        </a>
+
+        <a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">INTERNATIONAL ORGANIZATION</span>
+          <strong>International Maritime Organization</strong>
+          <p>International maritime safety, environmental and efficiency frameworks.</p>
+          <span class="reference-link">Visit IMO ↗</span>
+        </a>
+
+        <a href="https://www.dnv.com/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">CLASSIFICATION & ENGINEERING</span>
+          <strong>DNV</strong>
+          <p>Technical standards, maritime systems and classification resources.</p>
+          <span class="reference-link">Visit DNV ↗</span>
+        </a>
+
+        <a href="https://www.wartsila.com/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">MARINE TECHNOLOGY</span>
+          <strong>Wärtsilä</strong>
+          <p>Marine propulsion technologies and power-system engineering.</p>
+          <span class="reference-link">Visit Wärtsilä ↗</span>
+        </a>
+
+        <a href="https://www.man-es.com/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">PROPULSION MANUFACTURER</span>
+          <strong>Everllence (formerly MAN Energy Solutions)</strong>
+          <p>Marine engines, propulsion machinery and technical resources.</p>
+          <span class="reference-link">Visit Website ↗</span>
+        </a>
+
+        <a href="https://www.kongsberg.com/" target="_blank" rel="noopener noreferrer" class="reference-card">
+          <span class="reference-type">MARINE SYSTEMS</span>
+          <strong>Kongsberg Maritime</strong>
+          <p>Propulsion, thrusters, automation and integrated vessel systems.</p>
+          <span class="reference-link">Visit Kongsberg ↗</span>
+        </a>
+
+      </div>
+
+      <p class="reference-disclaimer">
+        References provide additional technical information. Always consult
+        the applicable manufacturer manuals, class requirements and vessel-specific
+        documentation when dealing with actual machinery.
+      </p>
+    </section>
+
+    <!-- FINAL ASSESSMENT -->
+    <section class="assessment-section content-section" id="final-assessment">
+
+      <div class="section-heading">
+        <span class="section-index">08 / KNOWLEDGE ASSESSMENT</span>
+        <h2>Final Engineering <span>Assessment</span></h2>
+        <p>
+          Evaluate your understanding of propulsion machinery, propeller theory,
+          power transmission and operational performance.
+        </p>
+      </div>
+
+      <div class="assessment-intro">
+        <div>
+          <strong>20 Questions</strong>
+          <span>Technical knowledge assessment</span>
+        </div>
+        <div>
+          <strong>70%</strong>
+          <span>Required passing score</span>
+        </div>
+        <div>
+          <strong>Detailed Feedback</strong>
+          <span>Correct answers and explanations</span>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="quiz-container">
+
+        <div class="quiz-start" id="quiz-start">
+          <div class="quiz-start-icon">✧</div>
+          <h3>Test Your Propulsion Engineering Knowledge</h3>
+          <p>
+            Answer all 20 questions to receive your score, corrections
+            and technical explanations.
+          </p>
+          <button id="start-quiz" class="primary-button">Start Assessment</button>
+        </div>
+
+        <div id="quiz-questions" class="quiz-questions" hidden>
+          <div class="quiz-progress-heading">
+            <span id="quiz-question-number">Question 1 of 20</span>
+            <span id="quiz-progress-percent">5%</span>
+          </div>
+
+          <div class="progress-track">
+            <span id="quiz-progress-bar"></span>
+          </div>
+
+          <div id="quiz-question-content"></div>
+
+          <div class="quiz-controls">
+            <button id="quiz-previous" class="secondary-button" disabled>
+              Previous
+            </button>
+            <button id="quiz-next" class="primary-button">
+              Next Question
+            </button>
+            <button id="submit-quiz" class="primary-button" hidden>
+              Submit Assessment
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-results" class="quiz-results" hidden>
+          <div class="result-symbol" id="result-symbol">✓</div>
+          <h3 id="result-title">Assessment Completed</h3>
+          <strong class="final-score" id="final-score">0%</strong>
+          <p id="result-message"></p>
+
+          <div class="result-details">
+            <div>
+              <strong id="correct-count">0</strong>
+              <span>Correct</span>
+            </div>
+            <div>
+              <strong id="incorrect-count">0</strong>
+              <span>Incorrect</span>
+            </div>
+            <div>
+              <strong>70%</strong>
+              <span>Pass Mark</span>
+            </div>
+          </div>
+
+          <div id="quiz-review" class="quiz-review"></div>
+
+          <button id="restart-quiz" class="primary-button">
+            Retake Assessment
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="discipline-disclaimer">
+      <div class="disclaimer-icon">ⓘ</div>
+      <div>
+        <strong>Academic Reference Notice</strong>
+        <p>
+          MARITERRA provides educational and technical reference material.
+          This content does not replace approved vessel procedures, manufacturer
+          instructions, classification requirements, professional supervision
+          or statutory training.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>MARITERRA</strong>
+      <span>The Future of Maritime Knowledge</span>
+    </div>
+
+    <p>
+      An independent maritime knowledge platform founded by
+      <strong>Engineer Zeinab Mohamed</strong>.
+    </p>
+
+    <span class="copyright">© 2026 MARITERRA. All Rights Reserved.</span>
+  </footer>
+
+</body>
+</html>

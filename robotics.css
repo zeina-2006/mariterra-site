@@ -1,0 +1,62 @@
+/* MARITERRA | Marine Robotics page. Loads after academics.css and tech.css */
+.rob-page{background:#05061a}
+.rob-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.rob-page .tgrid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.rob-page .tgrid4{grid-template-columns:1fr}}
+.rob-page .discipline-image.noimg{background:linear-gradient(135deg,#1b1146,#0a0b22)}
+/* loader: sonar dive */
+.rob-loader{background:radial-gradient(circle at 50% 45%,#16103a,#04050f 70%)}
+.dive-load{position:relative;width:180px;height:180px;display:grid;place-items:center}
+.dive-load .sonar i{position:absolute;inset:0;border:1.5px solid rgba(167,139,250,.7);border-radius:50%;animation:ping 2.1s ease-out infinite;opacity:0}
+.dive-load .sonar i:nth-child(2){animation-delay:.7s}.dive-load .sonar i:nth-child(3){animation-delay:1.4s}
+@keyframes ping{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.dive-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:34px;font-weight:700;text-shadow:0 0 18px #9333ea}
+.dive-num span{font-size:14px;margin-left:4px;color:#c4b5fd}
+/* spotlight that follows the mouse */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(196,181,253,.18),rgba(147,51,234,.08) 40%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* depth gauge */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#c4b5fd;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.7;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #9333ea}
+.dg-track{width:4px;height:150px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.dg-track i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(#e9d5ff,#9333ea);box-shadow:0 0 10px #9333ea}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.rob-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.rob-scene{position:absolute;inset:0;overflow:hidden}
+.rob-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.62;filter:saturate(1.15)}
+.rob-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(5,6,26,.15),rgba(5,6,26,.72) 70%),linear-gradient(0deg,#05061a 0%,transparent 30%),linear-gradient(180deg,rgba(5,6,26,.7),transparent 25%)}
+.rays{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.rays i{position:absolute;top:-10%;width:12vw;height:130%;background:linear-gradient(180deg,rgba(221,214,254,.28),transparent 75%);transform-origin:top center;filter:blur(18px);animation:ray 9s ease-in-out infinite}
+.rays i:nth-child(1){left:6%;transform:rotate(12deg)}.rays i:nth-child(2){left:26%;transform:rotate(6deg);animation-delay:-2s}.rays i:nth-child(3){left:48%;transform:rotate(-2deg);animation-delay:-4s}.rays i:nth-child(4){left:68%;transform:rotate(-9deg);animation-delay:-6s}.rays i:nth-child(5){left:86%;transform:rotate(-15deg);animation-delay:-8s}
+@keyframes ray{0%,100%{opacity:.25}50%{opacity:.8}}
+.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bubbles b{position:absolute;bottom:-20px;width:10px;height:10px;border:1.5px solid rgba(221,214,254,.6);border-radius:50%;animation:rise 9s linear infinite}
+.bubbles b:nth-child(3n){width:16px;height:16px;animation-duration:12s}.bubbles b:nth-child(4n){width:6px;height:6px;animation-duration:7s}
+.bubbles b:nth-child(1){left:5%;animation-delay:0s}.bubbles b:nth-child(2){left:12%;animation-delay:-2s}.bubbles b:nth-child(3){left:20%;animation-delay:-5s}.bubbles b:nth-child(4){left:29%;animation-delay:-1s}.bubbles b:nth-child(5){left:37%;animation-delay:-7s}.bubbles b:nth-child(6){left:45%;animation-delay:-3s}.bubbles b:nth-child(7){left:53%;animation-delay:-6s}.bubbles b:nth-child(8){left:61%;animation-delay:-4s}.bubbles b:nth-child(9){left:69%;animation-delay:-8s}.bubbles b:nth-child(10){left:76%;animation-delay:-2.5s}.bubbles b:nth-child(11){left:83%;animation-delay:-9s}.bubbles b:nth-child(12){left:90%;animation-delay:-5.5s}.bubbles b:nth-child(13){left:95%;animation-delay:-1.5s}.bubbles b:nth-child(14){left:50%;animation-delay:-10s}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) translateX(22px);opacity:0}}
+.rob-hero-content{position:relative;z-index:3;max-width:860px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.rob-hero-content .eyebrow{justify-content:center}
+.rob-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.rob-hero-content h1 span{color:#c4b5fd;text-shadow:0 0 30px rgba(147,51,234,.9)}
+.sonar-title{animation:sonarIn 1.8s .3s both cubic-bezier(.2,.7,.2,1)}
+@keyframes sonarIn{0%{opacity:0;letter-spacing:.35em;filter:blur(14px)}100%{opacity:1;letter-spacing:normal;filter:blur(0)}}
+.rob-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.rob-hero-content .hero-buttons{justify-content:center}
+.rob-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(10,8,34,.6);border:1px solid rgba(196,181,253,.45);color:#e9e5ff;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(147,51,234,.35);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* swimming ROV */
+.swim{position:absolute;z-index:2;bottom:9%;left:-240px;width:210px;color:#c4b5fd;fill:rgba(18,12,48,.92);stroke:#c4b5fd;stroke-width:2;animation:swim 26s linear infinite;filter:drop-shadow(0 0 14px rgba(147,51,234,.9));overflow:visible}
+.swim .teth{fill:none;stroke:rgba(196,181,253,.5);stroke-width:1.5;stroke-dasharray:4 4}
+.swim .eye{fill:#fff;stroke:none;animation:eye 2s ease-in-out infinite}
+.swim .thr{fill:#a78bfa;stroke:#fff;animation:thr .6s linear infinite}
+.swim .rovg{animation:bob 3s ease-in-out infinite}
+.swim path:not(.teth){fill:none}
+@keyframes swim{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 480px))}}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes eye{50%{opacity:.4}}
+@keyframes thr{50%{opacity:.35;transform:scale(.8)}}
+@media(max-width:700px){.swim{width:130px}.rob-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.rays i,.bubbles b,.swim,.dive-load .sonar i,.sonar-title{animation:none}.spot{display:none}}

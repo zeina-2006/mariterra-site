@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 21 | Maritime Law and Regulations | MARITERRA</title>
+<link rel="stylesheet" href="maritime-law-regulations.css">
+</head>
+<body>
+
+<!-- Page backdrop: night sea with a faint scales of justice and gavel. -->
+<div id="oceanBg" aria-hidden="true"></div>
+
+<!-- ===== INTRO BLOCK (swappable): replace everything between the markers, keep id="intro" ===== -->
+<div id="intro">
+  <svg id="introSvg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="bp grid"><path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/></g>
+    <!-- scales of justice -->
+    <g class="bp draw d1">
+      <path d="M400 92V318M350 330H450M368 330L380 316H420L432 330"/><circle cx="400" cy="82" r="10"/>
+      <path d="M290 112H510"/><path d="M290 112L250 212M290 112L330 212M510 112L470 212M510 112L550 212"/>
+      <path d="M240 212Q290 256 340 212Z"/><path d="M460 212Q510 256 560 212Z"/>
+    </g>
+    <!-- container ship -->
+    <g class="bp draw d2">
+      <path d="M40 366H250L232 390H62Z"/><path d="M70 366V342H105V366M105 366V342H140V366M140 366V342H175V366M88 342V320H123V342M123 342V320H158V342M205 366V338H225V366M205 338H225"/>
+    </g>
+    <!-- gavel -->
+    <g class="bp draw d3">
+      <path d="M598 120L640 98L664 146L622 168Z"/><path d="M640 160L708 296"/><path d="M670 316H760M690 316V300H740V316"/>
+    </g>
+    <!-- seal -->
+    <g class="bp draw d3"><circle cx="690" cy="60" r="34"/><circle cx="690" cy="60" r="26"/><path d="M690 42l5 11h12l-10 7 4 12-11-7-11 7 4-12-10-7h12z"/></g>
+    <g class="bp flare"><circle cx="690" cy="60" r="30"/></g>
+    <g class="bp draw d4"><path d="M20 404q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></g>
+  </svg>
+  <div class="introText">
+    <div class="field">FIELD 21</div>
+    <h1>MARITIME LAW AND REGULATIONS</h1>
+    <div class="sub">RULES. RIGHTS. LIABILITY. JUSTICE.</div>
+  </div>
+  <div class="lampLoader" aria-hidden="true"><div class="lampDisc"></div><span class="lampCap">OPENING THE SCROLL</span></div>
+  <button id="skipIntro" type="button">Skip</button>
+</div>
+<!-- ===== END INTRO BLOCK ===== -->
+
+<header class="top">
+  <nav id="cardNav"></nav>
+</header>
+
+<main id="app" hidden>
+  <section class="hero" id="heroBg">
+    <div class="heroIn">
+      <div class="badge">FIELD 21 / LAW AND REGULATIONS</div>
+      <h2 class="gsplit">Maritime Law &amp; Regulations</h2>
+      <p>The law of the sea and of shipping: UNCLOS zones, flag State and port State control, safety and pollution law, collision and salvage, general average, carriage of goods, charterparties, liens and arrest, limitation of liability, insurance and P&amp;I, seafarers' rights and dispute resolution.</p>
+      <div class="prog"><div class="progBar"><div id="progFill"></div></div><span id="progText"></span></div>
+    </div>
+    <div class="heroPic"><img id="heroImg" alt="A gavel, scales of justice and a container ship at dusk"></div>
+  </section>
+  <div class="hazbar" aria-hidden="true"></div>
+
+  <div id="catalogue">
+    <h2 class="sec gsplit">The 14 units</h2>
+    <section id="units" class="units"></section>
+    <div class="hazbar" aria-hidden="true"></div>
+    <h2 class="sec gsplit">Deep dive</h2>
+    <p class="note" style="max-width:1100px;margin:0 auto 6px;padding:0 20px">More explanation for every unit, with diagrams drawn in code. It adds to the unit cards and does not repeat them.</p>
+    <section id="deepAll"></section>
+    <section class="exam">
+      <h2 class="sec gsplit">Final exam</h2>
+      <p class="note">20 questions on all 14 units. Pass mark 70% (14 of 20). Each question is corrected and explained after you submit.</p>
+      <button class="btn" id="startQuiz" type="button">Start the exam</button>
+      <div id="quizBox" hidden></div>
+    </section>
+  </div>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<div id="figurePanel" class="figurePanel" hidden></div>
+
+<button id="marinaBtn" class="marinaBtn" type="button" aria-label="Ask Marina"><span>Marina</span></button>
+<div id="marinaPanel" class="marinaPanel" hidden>
+  <div class="mHead"><strong>Marina</strong><span>Card 21 assistant</span><button type="button" id="marinaClose" aria-label="Close">×</button></div>
+  <div id="marinaLog" class="mLog"></div>
+  <form id="marinaForm" class="mForm"><input id="marinaInput" type="text" dir="auto" autocomplete="off" placeholder="Ask in any language"><button type="submit">Send</button></form>
+</div>
+
+<script src="maritime-law-regulations.js"></script>
+<script src="marina.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* MARITERRA | Navigation & Operations Overview page. Loads after academics.css and tech.css */
+.sh-page{background:#170b04}
+.sh-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.sh-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.sh-page .tgrid4{grid-template-columns:repeat(2,1fr)}.sh-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sh-page .tgrid4,.sh-page .tgrid3{grid-template-columns:1fr}}
+.sh-page .discipline-image.noimg{background:linear-gradient(135deg,#0a2440,#071016)}
+/* loader: a propeller spins up, then eases to idle */
+.me-loader{background:radial-gradient(circle at 50% 45%,#241004,#170b04 72%)}
+.me-crank{position:relative;width:210px;height:170px;display:grid;place-items:center}
+.me-crank svg{position:absolute;inset:0;width:100%;height:100%}
+.me-crank .rose-outer{fill:none;stroke:rgba(251,146,60,.5);stroke-width:2}
+.me-crank .rose-inner{fill:none;stroke:rgba(251,146,60,.28);stroke-width:1.2;stroke-dasharray:3 5}
+.me-crank .tick{stroke:rgba(251,146,60,.6);stroke-width:1.6}
+.me-crank .needle-g{transform-origin:105px 80px;animation:nvSwing 3.2s ease-in-out infinite}
+.me-crank .needle-n{fill:url(#nvGrad)}
+.me-crank .needle-s{fill:#123;stroke:rgba(251,146,60,.7);stroke-width:1}
+.me-crank .pivot{fill:#241004;stroke:#fb923c;stroke-width:2}
+@keyframes nvSwing{0%{transform:rotate(0)}20%{transform:rotate(52deg)}45%{transform:rotate(-34deg)}68%{transform:rotate(16deg)}85%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.me-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:26px;font-weight:700;text-shadow:0 0 18px #f97316;margin-top:10px;letter-spacing:2px}
+.me-num span{font-size:13px;color:#fb923c;margin-left:4px;letter-spacing:1px}
+/* mouse glow: copper deck floodlight */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(249,115,22,.13),rgba(251,146,60,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* heading gauge: ring fills with scroll while the needle swings to the course */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fb923c;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #f97316}
+.dg-hex{width:56px;height:56px;position:relative;display:grid;place-items:center}
+.dg-hex svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dg-hex .track{fill:none;stroke:rgba(249,115,22,.25);stroke-width:2.5}
+.dg-hex .fillp{fill:none;stroke:#f97316;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;filter:drop-shadow(0 0 4px #f97316)}
+.dg-hex .core-nd{width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(45deg);background:#fdba74;box-shadow:0 0 10px #f97316;transition:transform .2s linear}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.me-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.me-scene{position:absolute;inset:0;overflow:hidden}
+.me-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.me-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(4,16,31,.15),rgba(4,16,31,.75) 70%),linear-gradient(0deg,#170b04 0%,transparent 30%),linear-gradient(180deg,rgba(4,16,31,.7),transparent 25%)}
+/* twinkling starfield */
+.me-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.me-stars b{position:absolute;width:2px;height:2px;border-radius:50%;background:#e0f2fe;box-shadow:0 0 6px #fb923c;animation:nvTwinkle 5s ease-in-out infinite;opacity:.2}
+.me-stars b:nth-child(1){left:8%;top:14%;animation-delay:-.5s}.me-stars b:nth-child(2){left:16%;top:30%;animation-delay:-2.1s}
+.me-stars b:nth-child(3){left:24%;top:10%;animation-delay:-3.6s}.me-stars b:nth-child(4){left:33%;top:22%;animation-delay:-1.2s}
+.me-stars b:nth-child(5){left:44%;top:8%;animation-delay:-4.4s}.me-stars b:nth-child(6){left:52%;top:26%;animation-delay:-.9s}
+.me-stars b:nth-child(7){left:61%;top:12%;animation-delay:-2.8s}.me-stars b:nth-child(8){left:70%;top:24%;animation-delay:-3.9s}
+.me-stars b:nth-child(9){left:79%;top:9%;animation-delay:-1.7s}.me-stars b:nth-child(10){left:88%;top:20%;animation-delay:-4.8s}
+.me-stars b:nth-child(11){left:12%;top:44%;animation-delay:-2.5s}.me-stars b:nth-child(12){left:92%;top:38%;animation-delay:-.2s}
+@keyframes nvTwinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.4)}}
+/* slow radar sweep */
+.me-sweep{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.me-sweep i{width:130vmin;height:130vmin;border-radius:50%;background:conic-gradient(from 0deg,rgba(249,115,22,.16),transparent 60deg);animation:nvSweep 14s linear infinite;mix-blend-mode:screen}
+@keyframes nvSweep{to{transform:rotate(360deg)}}
+.me-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.me-hero-content .eyebrow{justify-content:center}
+.me-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.me-hero-content h1 span{color:#fb923c;text-shadow:0 0 30px rgba(249,115,22,.8)}
+.think-title{animation:shWake2 1.7s .3s both ease}
+@keyframes shWake2{0%{opacity:0;transform:translateX(56px) skewX(4deg)}55%{opacity:1}100%{opacity:1;transform:translateX(0) skewX(0)}}
+.me-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.me-hero-content .hero-buttons{justify-content:center}
+.me-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(4,16,31,.65);border:1px solid rgba(251,146,60,.5);color:#e0f2fe;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(249,115,22,.25);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* ship-over-wake outline pulsing at the bottom of the hero */
+.me-core{position:absolute;left:50%;bottom:9%;width:230px;height:120px;margin-left:-115px;pointer-events:none;z-index:2}
+.me-core svg{width:100%;height:100%;overflow:visible}
+.me-core .cn{fill:#f97316;filter:drop-shadow(0 0 6px #f97316)}
+.me-core .ce{stroke:rgba(251,146,60,.45);stroke-width:1.4;fill:none}
+.me-core .ce circle:first-of-type{fill:none;stroke:rgba(253,186,116,.55);stroke-width:1.6}
+.me-core .pulse{stroke:#fdba74;stroke-width:1.6;fill:none;stroke-dasharray:6 40;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+@media(max-width:700px){.me-core{transform:scale(.75);bottom:6%}.me-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.me-wake i,.me-foam b,.me-core .pulse,.think-title,.me-crank .prop-g{animation:none}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.sh-page .reveal{opacity:1;transform:none}
+.sh-page .page-loader{animation:meLoaderSafe 0s 3.2s forwards}
+@keyframes meLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}

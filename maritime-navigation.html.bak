@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070816">
+
+  <meta
+    name="description"
+    content="Explore Maritime Navigation through an advanced academic learning experience covering navigation principles, bridge systems, passage planning, collision avoidance, and professional maritime practice."
+  >
+
+  <title>MARITERRA | Maritime Navigation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Maritime Navigation Styles -->
+  <link rel="stylesheet" href="maritime-navigation.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <!-- Maritime Navigation Engine -->
+  <script src="maritime-navigation.js" defer></script>
+</head>
+
+<body class="mn-page">
+
+  <!-- Background Atmosphere -->
+  <div class="mn-background" aria-hidden="true">
+    <div class="mn-background-grid"></div>
+    <div class="mn-glow mn-glow-one"></div>
+    <div class="mn-glow mn-glow-two"></div>
+    <div class="mn-stars"></div>
+  </div>
+
+  <!-- Page Loader -->
+  <div class="mn-loader" id="mnLoader">
+    <div class="mn-loader-content">
+      <div class="mn-loader-symbol">
+        <i data-lucide="compass"></i>
+      </div>
+
+      <div class="mn-loader-title">MARITERRA</div>
+
+      <div class="mn-loader-subtitle">
+        Preparing Maritime Navigation Academy
+      </div>
+
+      <div class="mn-loader-track">
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="mn-header">
+
+    <a href="index.html" class="mn-brand" aria-label="MARITERRA Home">
+      <span class="mn-brand-icon">
+        <i data-lucide="ship"></i>
+      </span>
+
+      <span class="mn-brand-text">
+        <strong>MARITERRA</strong>
+        <small>MARITIME KNOWLEDGE</small>
+      </span>
+    </a>
+
+    <nav class="mn-header-nav" aria-label="Main navigation">
+      <a href="index.html">
+        <i data-lucide="house"></i>
+        <span>Home</span>
+      </a>
+
+      <a href="academics.html">
+        <i data-lucide="graduation-cap"></i>
+        <span>Academic Hub</span>
+      </a>
+
+      <a href="technology.html">
+        <i data-lucide="cpu"></i>
+        <span>Technology</span>
+      </a>
+    </nav>
+
+    <a href="academics.html" class="mn-back-link">
+      <i data-lucide="arrow-left"></i>
+      <span>Back to Disciplines</span>
+    </a>
+
+    <button
+      class="mn-mobile-menu"
+      id="mnMobileMenu"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+    >
+      <i data-lucide="menu"></i>
+    </button>
+
+  </header>
+
+  <!-- Main Application Root -->
+  <main id="mn-app" class="mn-app">
+
+    <div class="mn-initial-state">
+      <div class="mn-initial-icon">
+        <i data-lucide="compass"></i>
+      </div>
+
+      <h1>MARITIME NAVIGATION</h1>
+
+      <p>
+        Initializing the Maritime Navigation learning environment...
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mn-footer">
+    <div class="mn-footer-inner">
+
+      <div class="mn-footer-brand">
+        <span class="mn-footer-icon">
+          <i data-lucide="anchor"></i>
+        </span>
+
+        <div>
+          <strong>MARITERRA</strong>
+          <small>The Future of Maritime Knowledge</small>
+        </div>
+      </div>
+
+      <p>
+        Academic learning resource for maritime knowledge,
+        navigation systems, and professional development.
+      </p>
+
+      <div class="mn-footer-bottom">
+        <span>© 2026 MARITERRA</span>
+        <span>Founded by Engineer Zeinab Mohamed</span>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!--
+  MARITERRA — Card 16: Ship Design & Construction
+  ============================================================
+  How to wire this card into the site:
+  1) Put the three files in the same folder as the rest of the site pages
+     (ship-design-construction.html / .css / .js).
+  2) On the cards page (index / Academic Hub) point Card 16 at this page:
+     <a href="ship-design-construction.html">Card 16 — Ship Design &amp; Construction</a>
+  3) Images are read from an "images" folder next to these files.
+     Every expected file name is listed in one place at the top of the
+     JavaScript file (the UNITS array) and in the References section notes.
+     A missing image hides itself; it never shows a broken icon.
+-->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card 16 — Ship Design &amp; Construction | MARITERRA</title>
+<meta name="description" content="MARITERRA Card 16 — Ship Design & Construction: 12 units, from the owner's requirements to sea trials, with case studies, calculators and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ship-design-construction.css">
+</head>
+<body>
+
+<!-- Ocean background: the wave crosses the screen once, then stays behind the card -->
+<canvas id="oceanBg" aria-hidden="true"></canvas>
+
+<!-- ===== Loading scene: a container ship assembled block by block in a dry dock ===== -->
+<div class="loader" id="loader" aria-label="Loading">
+  <div class="loader-scene">
+    <svg id="buildShip" viewBox="0 0 900 460" role="img" aria-label="A container ship under construction in a shipyard">
+      <!-- blueprint grid -->
+      <g class="bp-grid" aria-hidden="true">
+        <path d="M0 60 H900 M0 120 H900 M0 180 H900 M0 240 H900 M0 300 H900 M0 360 H900 M0 420 H900"/>
+        <path d="M60 0 V460 M180 0 V460 M300 0 V460 M420 0 V460 M540 0 V460 M660 0 V460 M780 0 V460"/>
+      </g>
+
+      <!-- dry dock -->
+      <g class="dock" aria-hidden="true">
+        <path d="M100 300 V420 H800 V300"/>
+        <path d="M140 342 H760"/>
+        <path d="M170 342 L196 300 M230 342 L256 300 M700 342 L674 300 M740 342 L714 300"/>
+      </g>
+
+      <!-- gantry crane -->
+      <g class="crane" aria-hidden="true">
+        <path d="M120 300 V70 M780 300 V70"/>
+        <path d="M90 70 H810"/>
+        <path d="M120 300 L152 300 M780 300 L748 300"/>
+        <path d="M96 70 L120 104 M804 70 L780 104"/>
+        <line id="craneCable" x1="450" y1="70" x2="450" y2="150"/>
+        <rect id="craneHook" x="442" y="150" width="16" height="14" rx="2"/>
+      </g>
+
+      <!-- the ship, drawn faintly in full and then lit up block by block -->
+      <g class="ghost" aria-hidden="true">
+        <path d="M150 225 L180 300 H690 L730 225 Z"/>
+        <path d="M600 225 V150 H690 V225"/>
+        <path d="M592 166 H700"/>
+        <path d="M200 196 H564 M200 166 H564 M200 136 H564"/>
+      </g>
+
+      <!-- built by JavaScript as the loading bar fills -->
+      <g id="shipBlocks"></g>
+    </svg>
+    <div class="loader-bar"><div id="loaderFill"></div></div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <img class="hero-img" src="images/ship-design-hero.png" alt="Container ship at sea" onerror="this.remove()">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-overlay">
+    <p class="hero-kicker">MARITERRA — Academic Hub</p>
+    <h1>Card 16<br><span>Ship Design &amp; Construction</span></h1>
+    <p class="hero-sub">How a ship is designed and built: from the owner's first requirement to the sea trials that prove the ship is what was ordered.</p>
+    <div class="hero-meta">
+      <span>12 units</span><span>6 phases</span><span>40-question assessment</span>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch between dark and light mode">🌙</button>
+  </div>
+</header>
+
+<!-- ===== Sticky contents ===== -->
+<nav class="toc" id="toc" aria-label="Card contents">
+  <a href="#overview">Overview</a>
+  <a href="#scope">Scope</a>
+  <a href="#units">Units</a>
+  <a href="#drawings">Drawings</a>
+  <a href="#how">How a ship is built</a>
+  <a href="#calculators">Calculators</a>
+  <a href="#cases">Case studies</a>
+  <a href="#project">Design project</a>
+  <a href="#assessment">Assessment</a>
+  <a href="#references">References</a>
+  <a href="#progress">Progress</a>
+</nav>
+
+<main>
+
+<!-- ===== 1) Overview ===== -->
+<section id="overview" class="section">
+  <h2>Explore the discipline<span class="en">EXPLORE THE DISCIPLINE</span></h2>
+  <p class="lead">
+    This card covers <strong>ship design and construction</strong>: the whole journey of a ship,
+    from the first idea in an owner's head to a delivered vessel that passes its trials.
+    It is about how an engineer turns a commercial or operational need into a real ship:
+    dimensions, hull form, powering, systems, structure, and the yard that builds it.
+  </p>
+  <p>
+    The card is written as a working reference rather than a summary. Each unit has a definition,
+    the engineering reason it matters, the applications, the mistakes that are made most often,
+    and its links to the other units. Diagrams sit with the units they explain.
+  </p>
+  <ul class="goals">
+    <li>Understand the design spiral and why design decisions are coupled.</li>
+    <li>Run a complete preliminary design path with numbers that agree with each other.</li>
+    <li>Tell design, production and quality apart, and see how they feed each other.</li>
+    <li>Use real calculation tools, and know where those tools stop being valid.</li>
+  </ul>
+  <p class="note">
+    The figures in this card are teaching figures. They are built to show how the quantities move
+    together, not to be used as final design values. A real design needs project data,
+    class rules and review by a qualified engineer.
+  </p>
+</section>
+
+<!-- ===== 2) Scope and boundaries ===== -->
+<section id="scope" class="section">
+  <h2>Scope and boundaries with the other cards<span class="en">SCOPE &amp; BOUNDARIES</span></h2>
+  <p>
+    The same subject can appear in more than one card, so each card has a defined edge. This is where
+    Card 16 stops and the neighbouring cards start.
+  </p>
+  <table class="bounds-table">
+    <thead>
+      <tr><th>Card</th><th>What it covers</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Card 07 — Marine Diesel Engines</td><td>The engine as a machine: cycles, components, injection, cooling</td></tr>
+      <tr><td>Card 08 — Marine Propulsion Systems</td><td>The propulsion system itself: propellers, shafting, gears, drives</td></tr>
+      <tr><td>Card 13 — Naval Architecture</td><td>Naval architecture as the underlying theory</td></tr>
+      <tr><td>Card 14 — Ship Stability &amp; Hydrodynamics</td><td>Stability and hydrodynamics in full calculational detail</td></tr>
+      <tr><td>Card 15 — Ship Structures &amp; Materials</td><td>Structures, materials, stress and fatigue</td></tr>
+      <tr class="self"><td>Card 16 — Ship Design &amp; Construction</td><td>The design process itself: requirements, concept, definition, production, delivery</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Stability, resistance and structure appear here as <strong>inputs to a design decision</strong>.
+    Their full theory lives in the cards that own them. Where this card uses a stability result,
+    it says so, and it does not pretend to teach the calculation that produced it.
+  </p>
+</section>
+
+<!-- ===== 3) The 12 units ===== -->
+<section id="units" class="section">
+  <h2>The twelve academic units<span class="en">12 ACADEMIC UNITS · 6 PHASES</span></h2>
+  <p class="note">
+    Select a unit to open its explanation: definition, engineering importance, applications,
+    common mistakes, links to other units, and its figures. Figures whose file is not in the
+    <code>images</code> folder are simply not shown.
+  </p>
+  <input type="search" id="unitSearch" class="unit-search" placeholder="Search the units (for example: CFD, weight, propeller)">
+  <div id="phasesContainer"><!-- built by JavaScript --></div>
+</section>
+
+<!-- ===== 4) Engineering drawings ===== -->
+<section id="drawings" class="section">
+  <h2>Engineering drawings<span class="en">DRAWINGS</span></h2>
+  <p>
+    These are schematic teaching drawings, drawn to show how a ship is described on paper:
+    what a general arrangement contains, how a midship section is read, how the lines plan
+    defines the hull, how the power chain is laid out, and how the hull is divided into blocks.
+    They are not the drawings of one particular ship, and they are not to scale.
+  </p>
+
+  <figure class="drawing">
+    <svg viewBox="0 0 660 280" role="img" aria-label="General arrangement, side elevation">
+      <g class="grid">
+        <path d="M0 40 H660 M0 80 H660 M0 120 H660 M0 160 H660 M0 200 H660 M0 240 H660"/>
+        <path d="M60 0 V280 M160 0 V280 M260 0 V280 M360 0 V280 M460 0 V280 M560 0 V280"/>
+      </g>
+      <path class="water" d="M20 214 H640"/>
+      <path class="outline" d="M50 130 H520 L586 214 H96 Z"/>
+      <path class="line" d="M50 160 H556"/>
+      <rect class="box" x="392" y="132" width="96" height="80"/>
+      <text x="440" y="178" class="lbl mid">ER</text>
+      <rect class="box" x="120" y="132" width="80" height="80"/>
+      <rect class="box" x="212" y="132" width="80" height="80"/>
+      <rect class="box" x="304" y="132" width="80" height="80"/>
+      <text x="160" y="178" class="lbl mid">hold</text>
+      <text x="252" y="178" class="lbl mid">hold</text>
+      <text x="344" y="178" class="lbl mid">hold</text>
+      <rect class="box" x="496" y="66" width="66" height="64"/>
+      <path class="line" d="M488 82 H570"/>
+      <text x="529" y="106" class="lbl mid">bridge</text>
+      <circle class="line" cx="122" cy="202" r="9"/>
+      <path class="dim" d="M50 40 H586"/>
+      <text x="318" y="34" class="lbl mid">length overall</text>
+      <path class="dim" d="M622 130 V214"/>
+      <text x="632" y="176" class="lbl">depth</text>
+      <text x="20" y="234" class="lbl">waterline</text>
+    </svg>
+    <figcaption>
+      <strong>Drawing 1 — General arrangement, side elevation.</strong>
+      The general arrangement is the drawing that proves the ship works as a set of spaces:
+      cargo holds or tanks, the engine room, the superstructure and bridge, the watertight
+      boundaries, and the routes people and cargo take through them. Every space on it comes
+      from a requirement, and every space has a weight and a centre that feed back into the
+      weight and stability calculations.
+    </figcaption>
+  </figure>
+
+  <figure class="drawing">
+    <svg viewBox="0 0 420 320" role="img" aria-label="Midship section">
+      <g class="grid">
+        <path d="M0 60 H420 M0 120 H420 M0 180 H420 M0 240 H420"/>
+        <path d="M60 0 V320 M120 0 V320 M180 0 V320 M240 0 V320 M300 0 V320 M360 0 V320"/>
+      </g>
+      <path class="outline" d="M60 60 H360 V220 Q360 248 330 250 H90 Q60 248 60 220 Z"/>
+      <path class="line" d="M60 220 H360"/>
+      <path class="line" d="M120 60 V220 M300 60 V220"/>
+      <path class="line" d="M60 150 H360"/>
+      <path class="water" d="M20 180 H400"/>
+      <rect class="box" x="80" y="20" width="60" height="40"/>
+      <rect class="box" x="150" y="20" width="60" height="40"/>
+      <rect class="box" x="220" y="20" width="60" height="40"/>
+      <rect class="box" x="290" y="20" width="60" height="40"/>
+      <text x="210" y="14" class="lbl mid">deck cargo</text>
+      <text x="210" y="106" class="lbl mid">cargo tank / hold</text>
+      <text x="210" y="168" class="lbl mid">double bottom</text>
+      <text x="210" y="240" class="lbl mid">B (breadth)</text>
+      <text x="30" y="140" class="lbl">D</text>
+      <text x="392" y="186" class="lbl">T</text>
+      <path class="dim" d="M60 258 H360"/>
+      <path class="dim" d="M42 60 V250"/>
+    </svg>
+    <figcaption>
+      <strong>Drawing 2 — Midship section.</strong>
+      One cross-section, taken at the middle of the ship, carries most of the structural argument:
+      the double bottom, the side shell, the deck, the longitudinal bulkheads, and the thickness
+      of each. Read together with the breadth B, depth D and draught T, it shows why a deeper
+      double bottom costs cargo volume, and why the deck cargo above it raises the centre of gravity.
+    </figcaption>
+  </figure>
+
+  <figure class="drawing">
+    <svg viewBox="0 0 660 300" role="img" aria-label="Lines plan: profile, half-breadth and body plan">
+      <g class="grid">
+        <path d="M0 60 H660 M0 120 H660 M0 180 H660 M0 240 H660"/>
+        <path d="M120 0 V300 M240 0 V300 M360 0 V300 M480 0 V300"/>
+      </g>
+      <path class="outline" d="M20 60 H240 L268 130 H52 Z"/>
+      <path class="line" d="M20 78 H246 M20 96 H252 M20 114 H258"/>
+      <text x="140" y="150" class="lbl mid">profile</text>
+      <path class="outline" d="M20 190 H268 L268 250 H20 Z"/>
+      <path class="line" d="M40 196 H252 M56 210 H252 M72 224 H252 M88 238 H252"/>
+      <text x="140" y="272" class="lbl mid">half-breadth</text>
+      <g>
+        <path class="outline" d="M360 60 H470 V130 H360 Z"/>
+        <path class="line" d="M360 60 Q392 96 360 130"/>
+        <path class="line" d="M360 60 Q404 96 372 130"/>
+        <path class="line" d="M360 60 Q418 96 392 130"/>
+        <path class="line" d="M360 60 Q434 96 414 130"/>
+        <path class="line" d="M360 60 Q452 96 440 130"/>
+        <text x="470" y="150" class="lbl mid">body plan</text>
+      </g>
+      <path class="line" d="M560 40 V260"/>
+      <text x="600" y="60" class="lbl">buttocks</text>
+      <text x="600" y="110" class="lbl">waterlines</text>
+      <text x="600" y="160" class="lbl">sections</text>
+      <text x="600" y="210" class="lbl">= hull surface</text>
+    </svg>
+    <figcaption>
+      <strong>Drawing 3 — Lines plan.</strong>
+      Three views of one surface: the profile shows the buttock lines and the stem and stern,
+      the half-breadth shows the waterlines in plan, and the body plan shows the sections.
+      A lines plan is not decoration: it is the definition of the hull, and every hydrostatic
+      quantity in Unit 5 is calculated from it.
+    </figcaption>
+  </figure>
+
+  <figure class="drawing">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Power chain from effective power to engine rating">
+      <g class="grid">
+        <path d="M0 50 H660 M0 100 H660 M0 150 H660"/>
+      </g>
+      <rect class="box" x="20" y="60" width="86" height="60"/>
+      <text x="63" y="86" class="lbl mid">PE</text>
+      <text x="63" y="104" class="lbl mid">hull</text>
+      <path class="arrow" d="M106 90 H142"/>
+      <text x="124" y="78" class="lbl mid">ηD</text>
+      <rect class="box" x="142" y="60" width="86" height="60"/>
+      <text x="185" y="86" class="lbl mid">PD</text>
+      <text x="185" y="104" class="lbl mid">propeller</text>
+      <path class="arrow" d="M228 90 H264"/>
+      <text x="246" y="78" class="lbl mid">ηS</text>
+      <rect class="box" x="264" y="60" width="86" height="60"/>
+      <text x="307" y="86" class="lbl mid">PS</text>
+      <text x="307" y="104" class="lbl mid">shaft</text>
+      <path class="arrow" d="M350 90 H386"/>
+      <text x="368" y="78" class="lbl mid">ηG</text>
+      <rect class="box" x="386" y="60" width="86" height="60"/>
+      <text x="429" y="86" class="lbl mid">PB</text>
+      <text x="429" y="104" class="lbl mid">engine</text>
+      <path class="arrow" d="M472 90 H508"/>
+      <text x="490" y="78" class="lbl mid">+SM</text>
+      <rect class="box" x="508" y="60" width="66" height="60"/>
+      <text x="541" y="86" class="lbl mid">Pserv</text>
+      <text x="541" y="104" class="lbl mid">sea</text>
+      <path class="arrow" d="M574 90 H610"/>
+      <text x="592" y="78" class="lbl mid">/load</text>
+      <rect class="box" x="610" y="60" width="40" height="60"/>
+      <text x="630" y="94" class="lbl mid">MCR</text>
+      <text x="20" y="150" class="lbl">efficiencies divide, margins multiply after the chain</text>
+    </svg>
+    <figcaption>
+      <strong>Drawing 4 — The power chain.</strong>
+      Effective power at the hull becomes brake power at the engine by dividing by each efficiency
+      in turn; the sea margin is then added once, and the engine load factor turns the service
+      power into the maximum continuous rating the engine has to be able to give. Putting a margin
+      inside an efficiency, or applying it twice, is the error this drawing exists to prevent.
+    </figcaption>
+  </figure>
+
+  <figure class="drawing">
+    <svg viewBox="0 0 660 170" role="img" aria-label="Block erection sequence from keel block to full hull">
+      <g class="grid">
+        <path d="M0 60 H660 M0 110 H660"/>
+      </g>
+      <g class="step">
+        <path class="outline" d="M20 110 H90 L98 140 H28 Z"/>
+        <text x="59" y="158" class="lbl mid">1 keel</text>
+      </g>
+      <g class="step">
+        <path class="outline" d="M120 90 H190 L198 140 H128 Z"/>
+        <text x="159" y="158" class="lbl mid">2 bottom</text>
+      </g>
+      <g class="step">
+        <path class="outline" d="M220 70 H290 L298 140 H228 Z"/>
+        <path class="line" d="M220 100 H292"/>
+        <text x="259" y="158" class="lbl mid">3 sides</text>
+      </g>
+      <g class="step">
+        <path class="outline" d="M320 50 H390 L398 140 H328 Z"/>
+        <path class="line" d="M320 80 H392 M320 110 H394"/>
+        <text x="359" y="158" class="lbl mid">4 deck</text>
+      </g>
+      <g class="step">
+        <path class="outline" d="M420 50 H490 L498 140 H428 Z"/>
+        <path class="line" d="M420 80 H492 M420 110 H494"/>
+        <rect class="box" x="450" y="26" width="34" height="24"/>
+        <text x="459" y="158" class="lbl mid">5 house</text>
+      </g>
+      <g class="step">
+        <path class="outline" d="M520 50 H590 L598 140 H528 Z"/>
+        <path class="line" d="M520 80 H592 M520 110 H594"/>
+        <rect class="box" x="550" y="26" width="34" height="24"/>
+        <path class="arrow" d="M540 120 H590"/>
+        <text x="559" y="158" class="lbl mid">6 launch</text>
+      </g>
+    </svg>
+    <figcaption>
+      <strong>Drawing 5 — Block erection sequence.</strong>
+      A hull is not built as one object. It is cut into blocks that the yard can handle, lift and
+      turn, and the erection plan is the order in which those blocks are joined in the dock. The
+      division into blocks is a design decision taken with the yard, because it sets crane capacity,
+      weld length, access and the amount of work done at height.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 5) How a ship is built, in detail ===== -->
+<section id="how" class="section">
+  <h2>How a ship is built<span class="en">FROM REQUIREMENT TO DELIVERY</span></h2>
+  <p class="lead">
+    The units in this card are the chapters of one story. Read end to end, they answer a single
+    question: how does a need become a ship that floats, works, is legal, and was built on time?
+    This is that story, in order, with the unit that carries each stage.
+  </p>
+
+  <h3>1. A need becomes a requirement</h3>
+  <p>
+    Nobody designs a ship because they want a ship. They design it because a cargo has to move, a
+    crossing has to be made, a wind farm has to be serviced, or a navy has a job to do. The first
+    engineering act is to turn that need into written requirements: cargo or passengers, route,
+    speed, port access, endurance, crew, rules to be met, budget, and the date the ship is needed.
+    The difference between a wish and a requirement is that a requirement can be tested. Unit 3
+    carries this stage, and Unit 1 explains why the rest of the design is only as good as it.
+  </p>
+
+  <h3>2. The concept, and the first estimates</h3>
+  <p>
+    With requirements in hand, the designer proposes concepts and estimates their size. Length,
+    breadth, draught and block coefficient come first, because displacement follows from them, and
+    displacement is the currency every other calculation is paid in. At this stage the numbers come
+    from statistics, from a reference ship and from scaling, and the honest word for them is
+    approximate. Unit 2 is the method: what to scale, what must not be scaled, and how to know when
+    an estimate is good enough to carry forward.
+  </p>
+
+  <h3>3. The spiral, not a straight line</h3>
+  <p>
+    The first concept will not close. The weight estimate exceeds the displacement, or the power
+    needed is larger than the engine room can hold, or the general arrangement leaves no route for
+    the cargo. So the designer changes a dimension, re-runs the estimates, and checks again. This is
+    the design spiral: each loop passes through the same disciplines, and each loop leaves the design
+    a little more consistent. Convergence means every constraint is satisfied together within an
+    accepted tolerance, not that one number stopped moving.
+  </p>
+
+  <h3>4. Hull form and the hydrostatic argument</h3>
+  <p>
+    Once the dimensions are close, the hull is given a form. The lines plan defines it; the
+    hydrostatics of Unit 5 turn that form into displacement, draft, trim and the curves that describe
+    how the ship floats at any loading. This is where the weight estimate meets Archimedes, and where
+    a design either balances or goes back into the loop.
+  </p>
+
+  <h3>5. Performance: resistance, power, behaviour</h3>
+  <p>
+    Resistance sets the power, and the power chain (Unit 6) turns effective power at the hull into
+    the engine rating the ship has to carry, with efficiencies divided and margins added in the right
+    order. Maneuvering and seakeeping (Unit 7) then ask whether the ship can be handled in a port and
+    lived with in a seaway. Modern practice adds CFD and optimization (Unit 10) to test alternatives
+    before any steel is cut.
+  </p>
+
+  <h3>6. Systems, space and structure</h3>
+  <p>
+    A hull is a shell around systems: machinery and its auxiliaries (Unit 8), electrical and service
+    networks, tanks and piping, and the structure that carries all of it (Card 15 owns the structural
+    theory). Digital models (Unit 9) hold the geometry and the interfaces, so that a pipe and a frame
+    are discovered to clash in the model rather than in the dock.
+  </p>
+
+  <h3>7. Approval before construction</h3>
+  <p>
+    Before steel is ordered, the design is checked against the rules: classification society rules,
+    IMO instruments such as SOLAS and MARPOL, and flag state requirements. Approval is not paperwork
+    at the end; it is a design constraint that shapes subdivision, escape routes, tank arrangement and
+    structural scantlings. Unit 12 covers the system that enforces it.
+  </p>
+
+  <h3>8. Steel: plates, profiles and blocks</h3>
+  <p>
+    Construction starts with plates and profiles, cut, formed and joined into sub-assemblies, then
+    into blocks. Welding shrinks, so tolerances and sequence matter; surface protection starts at this
+    stage, not after launching. The yard's layout and material flow decide how much of the ship can be
+    built at ground level, which is cheaper and safer than building it in the air. Unit 11 is this
+    stage in full.
+  </p>
+
+  <h3>9. Erection, launching and outfitting</h3>
+  <p>
+    Blocks are lifted into the dock and welded into a hull, with dimensional control after every
+    major join. Then the ship is launched or floated out, and outfitting continues afloat: machinery
+    alignment, piping, cabling, insulation, accommodation, painting. Commissioning brings systems to
+    life one by one, and the dock trial proves them alongside before the ship goes to sea.
+  </p>
+
+  <h3>10. Sea trials and delivery</h3>
+  <p>
+    Sea trials measure what the contract promised: speed and power on a measured course, fuel
+    consumption, maneuvering, stopping, and the behaviour of every essential system. Acceptance
+    criteria are agreed before the trial, not after it, because a trial without agreed criteria
+    cannot produce a decision. Delivery transfers the ship, with its class certificates, its
+    drawings, and its records.
+  </p>
+
+  <h3>What is inside this card</h3>
+  <p>
+    Twelve units in six phases: foundations (1 to 3), hull design and naval architecture (4 and 5),
+    performance engineering (6 to 8), advanced design technologies (9 and 10), shipbuilding and
+    production (11), and quality and applied engineering (12). Each unit opens with its definition,
+    its engineering importance, its applications and its common mistakes, then its chapters and its
+    figures. The figures open with their own explanation. The drawings above show what the documents
+    in the trade actually look like. The calculators let you move the numbers yourself. The case
+    studies show real ships where these decisions were made under real constraints. The assessment
+    tests the whole card.
+  </p>
+</section>
+
+<!-- ===== 6) Calculators ===== -->
+<section id="calculators" class="section">
+  <h2>Engineering visualization lab<span class="en">CALCULATORS</span></h2>
+  <p class="note">
+    These calculators are for learning the relationships, not for producing design values.
+    Each one shows its inputs, its equation, its result and the limits of the model. A real
+    design needs project data, class rules and an engineer's review.
+  </p>
+  <div class="calc-tabs" id="calcTabs"><!-- built by JavaScript --></div>
+  <div class="calc-panel" id="calcPanel"><!-- built by JavaScript --></div>
+</section>
+
+<!-- ===== 7) Case studies ===== -->
+<section id="cases" class="section">
+  <h2>Case studies from real ships<span class="en">CASE STUDIES</span></h2>
+  <p>
+    A case study here is not a description of a ship. Each one follows the design decisions:
+    what was demanded, what was chosen, what that choice cost, and what would have happened if
+    the other option had been taken.
+  </p>
+
+  <details class="case" open>
+    <summary>A — Crossing the Suez Canal: the Port Said and Port Fouad ferries</summary>
+
+    <p>
+      At Port Said the Suez Canal separates the city from Port Fouad on the Sinai bank. There is no
+      bridge across the canal at that point, so the ferry link is the road connection between the
+      two banks: a short crossing, made many times a day, carrying passengers, cars and light trucks.
+      For a naval architect that is a very specific design brief, and it explains almost every
+      feature of the vessels that serve it.
+    </p>
+
+    <div id="ferryFigures">
+      <div class="unit-gallery" hidden>
+        <figure class="unit-fig" hidden>
+          <img src="images/ferry-port-said-hero.png" data-file="ferry-port-said-hero.png" data-caption="The crossing: Port Said and Port Fouad across the Suez Canal" data-optional alt="The crossing: Port Said and Port Fouad across the Suez Canal">
+          <figcaption>The crossing: Port Said and Port Fouad across the Suez Canal</figcaption>
+        </figure>
+        <figure class="unit-fig" hidden>
+          <img src="images/ferry-old-generation.png" data-file="ferry-old-generation.png" data-caption="Generation 1: the older ferry on the crossing" data-optional alt="Generation 1: the older ferry on the crossing">
+          <figcaption>Generation 1: the older ferry on the crossing</figcaption>
+        </figure>
+        <figure class="unit-fig" hidden>
+          <img src="images/ferry-old-vs-new.png" data-file="ferry-old-vs-new.png" data-caption="Older ferry against the Tahia Misr class" data-optional alt="Older ferry against the Tahia Misr class">
+          <figcaption>Older ferry against the Tahia Misr class</figcaption>
+        </figure>
+        <figure class="unit-fig" hidden>
+          <img src="images/ferry-tahia-misr-general-arrangement.png" data-file="ferry-tahia-misr-general-arrangement.png" data-caption="Tahia Misr: general arrangement of a double-ended vehicle ferry" data-optional alt="Tahia Misr: general arrangement of a double-ended vehicle ferry">
+          <figcaption>Tahia Misr: general arrangement of a double-ended vehicle ferry</figcaption>
+        </figure>
+        <figure class="unit-fig" hidden>
+          <img src="images/ferry-voith-schneider-propulsion.png" data-file="ferry-voith-schneider-propulsion.png" data-caption="Voith Schneider cycloidal propulsion: thrust in any direction" data-optional alt="Voith Schneider cycloidal propulsion: thrust in any direction">
+          <figcaption>Voith Schneider cycloidal propulsion: thrust in any direction</figcaption>
+        </figure>
+      </div>
+      <p class="note">These are illustrations drawn for this card, not photographs of the real vessels. Click one for the explanation of what it shows.</p>
+    </div>
+
+    <h4>Generation 1 — the older ferries and the French connection</h4>
+    <ul>
+      <li>The ferry line between Port Said and Port Fouad grew with the town of Port Fouad and with the movement of workers and goods across the canal.</li>
+      <li>Historical accounts say the first two ferries on the regular service were built in France. That is an account, not a settled fact, and it is treated as such here.</li>
+      <li>The old design was a straightforward double-ended vehicle and passenger ferry, sized to the crossing and to the vehicles of its period.</li>
+      <li>The class evolved over decades: capacity, vehicle deck height, passenger accommodation and propulsion were all changed as traffic grew.</li>
+    </ul>
+    <p class="warn">
+      Sourcing rule for this section: the design of the older ferries, and who introduced them,
+      is not attributed to any person, company or yard here without a documented historical source.
+      Established facts and unresolved accounts are kept apart on purpose.
+    </p>
+
+    <h4>Generation 2 — the Tahia Misr ferries</h4>
+    <ul>
+      <li>Two new ferries entered service in <strong>2015</strong>, built in Egypt at the Port Said shipyard of the Suez Canal Authority, and they took part in the opening of the New Suez Canal that August.</li>
+      <li><strong>Design:</strong> a double-ended ro-ro passenger and vehicle ferry, designed for a short, high-frequency crossing rather than for speed.</li>
+      <li><strong>Propulsion:</strong> two Voith Schneider cycloidal propellers (VSP, size 14). Thrust can be directed instantly in any direction, which is what a ferry needs to hold position in a cross-current, to come alongside without a tug, and to reverse without turning round.</li>
+      <li><strong>Operating systems:</strong> vehicle deck with bow and stern ramps so vehicles drive on and off without reversing; separate passenger accommodation; bridge at both ends, because the ship never turns.</li>
+      <li><strong>Fabrication and assembly:</strong> built from steel in the yard's own shops (hull, outfit, painting, electrical), which is why the class is used here as an example of local shipbuilding capability as well as of design.</li>
+    </ul>
+
+    <h4>Published preliminary data — Tahia Misr 1</h4>
+    <table class="spec-table">
+      <tr><th>Characteristic</th><th>Value</th></tr>
+      <tr><td>Length overall</td><td>57 m</td></tr>
+      <tr><td>Breadth</td><td>15 m</td></tr>
+      <tr><td>Length on waterline</td><td>40.4 m</td></tr>
+      <tr><td>Main engines</td><td>2 × 263 kW</td></tr>
+      <tr><td>Propulsion</td><td>2 × Voith Schneider (VSP)</td></tr>
+      <tr><td>Passenger seats</td><td>266</td></tr>
+      <tr><td>Design speed</td><td>12 km/h</td></tr>
+    </table>
+    <p class="warn">
+      These figures are preliminary published data, and published figures for this class differ
+      between sources: 2015 press reports describe the first pair as about 72 m long, 210 t load,
+      28 cars and 266 seats, while a report on the "New Canal 1" ferry gives 43 m length, 15 m beam,
+      2.5 m draught, 32 cars and 266 seats. Use the table as an order of magnitude and check the
+      yard's or the Suez Canal Authority's own documents before quoting any number as final.
+    </p>
+
+    <h4>Old design against new: what actually changed</h4>
+    <div class="two-col">
+      <div>
+        <p><strong>Older ferries</strong></p>
+        <ul>
+          <li>Capacity matched to a smaller vehicle fleet</li>
+          <li>Simpler propulsion and control</li>
+          <li>Passenger space secondary to the vehicle deck</li>
+          <li>Longer loading and unloading cycle</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Tahia Misr class</strong></p>
+        <ul>
+          <li>Cycloidal propulsion for precise maneuvering in current</li>
+          <li>Double-ended operation: no turning time lost</li>
+          <li>Bow and stern ramps: drive-through loading</li>
+          <li>Passenger accommodation treated as a design requirement, not an afterthought</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Design lessons this case gives</h4>
+    <ul>
+      <li><strong>Mission first.</strong> A crossing measured in minutes sets the design: cycle time, ramp layout and maneuverability matter more than a knot of speed.</li>
+      <li><strong>The water is a constraint.</strong> The canal is a working waterway with large ships and strong currents; a ferry design that ignores that is unsafe regardless of how good its hull is.</li>
+      <li><strong>Propulsion is a design decision, not a purchase.</strong> VSP thrust vectoring removes the need for tugs and for turning, which changes the whole operating pattern.</li>
+      <li><strong>Numbers need a source.</strong> Published performance data for real ships disagree; a design study must say which figure it used and where it came from.</li>
+    </ul>
+    <p class="note">
+      Sources for this case: Suez Canal Authority shipyards; Elwatan News, 8 July 2015 (trials of the Tahia Misr ferry between Port Said and Port Fouad); MarineLink, 7 July 2006 (Suez Canal Authority order for Voith Schneider propellers for ferries and water tractors built at Port Said shipyard). Full citations are in the References section.
+    </p>
+  </details>
+
+  <details class="case">
+    <summary>B — Container ship</summary>
+    <p>A container ship is a design exercise in one variable: how many boxes, of what size, and how fast they have to move.</p>
+    <ul>
+      <li><strong>Cargo requirement.</strong> TEU capacity drives dimensions, deck area, stack height and the structural grid of the hull.</li>
+      <li><strong>Service speed.</strong> The balance between passage time and fuel burn decides the power installed, and the power decides the engine room.</li>
+      <li><strong>Cellular layout.</strong> Guides and cell structures below deck, lashing systems above it, and a hull form wide enough to carry the stacks without excessive rolling.</li>
+      <li><strong>Stability with high deck cargo.</strong> Containers on deck raise the centre of gravity; stability and lashing become limiting design constraints, not details.</li>
+      <li><strong>Economics and emissions.</strong> Fuel efficiency is both a competitive and a regulatory variable, which pushes hull form and speed optimisation.</li>
+    </ul>
+    <p class="note">Design question to carry away: at what point does adding capacity stop paying for the fuel and the port constraints it brings?</p>
+  </details>
+
+  <details class="case">
+    <summary>C — Oil tanker</summary>
+    <p>An oil tanker is a floating arrangement of tanks, and its design is dominated by what happens when something goes wrong.</p>
+    <ul>
+      <li><strong>Double hull.</strong> An environmental requirement after major spills; it changes weight, arrangement and the way the cargo area is built.</li>
+      <li><strong>Segregated ballast.</strong> Ballast water carried in tanks that never carry cargo, which costs capacity and must be designed in from the start.</li>
+      <li><strong>Inert gas systems.</strong> Fire and explosion protection that constrains the cargo piping and deck arrangement.</li>
+      <li><strong>Size classes.</strong> From Aframax to VLCC, and the effect of size on which ports and canals the ship can use at all.</li>
+      <li><strong>Regulation as a design input.</strong> MARPOL and safety requirements are not additions at the end; they shape the tank plan.</li>
+    </ul>
+    <p class="note">Design question to carry away: how much cargo capacity does a safety requirement cost, and who pays for it?</p>
+  </details>
+
+  <details class="case">
+    <summary>D — Passenger ship</summary>
+    <p>A passenger ship has two designs inside one hull: the ship that moves, and the building that people live in.</p>
+    <ul>
+      <li><strong>Safety first.</strong> SOLAS, evacuation analysis and watertight subdivision set the arrangement before comfort does.</li>
+      <li><strong>Comfort as a requirement.</strong> Cabin and public space are the product; their area and layout are design requirements, not finishing.</li>
+      <li><strong>Stability with a tall superstructure.</strong> High centres of gravity and large windage areas constrain the layout and the ballast system.</li>
+      <li><strong>Hotel load.</strong> Electrical and thermal loads for passengers run alongside propulsion power and can dominate the machinery selection.</li>
+      <li><strong>Trade-offs.</strong> Capacity, comfort and operating cost pull against each other; the design is the record of how that was settled.</li>
+    </ul>
+    <p class="note">Design question to carry away: which requirement wins when evacuation time and cabin count disagree?</p>
+  </details>
+</section>
+
+<!-- ===== 8) Design project ===== -->
+<section id="project" class="section">
+  <h2>Design your own ship<span class="en">DESIGN PROJECTS</span></h2>
+  <p>
+    Ten steps, in order. Mark each step when it is done; progress is saved on your own device.
+    The output is a preliminary design file that shows how you thought, what you calculated and why
+    you chose what you chose. It is not expected to be a production design of a real ship.
+  </p>
+  <ol class="dys-list" id="dysList">
+    <li>Choose the ship type and its mission.</li>
+    <li>State the owner's requirements.</li>
+    <li>Set the principal dimensions.</li>
+    <li>Choose the hull form.</li>
+    <li>Estimate displacement and weights.</li>
+    <li>Produce a general arrangement.</li>
+    <li>Estimate resistance and power.</li>
+    <li>Choose a preliminary propulsion system.</li>
+    <li>Identify the regulatory requirements.</li>
+    <li>Write up the design file and justify every decision.</li>
+  </ol>
+  <p class="note">
+    Go back and change an earlier step whenever a later one teaches you something new. That is what
+    a real designer does in the spiral, and the write-up should show it happening.
+  </p>
+</section>
+
+<!-- ===== 9) Assessment ===== -->
+<section id="assessment" class="section">
+  <h2>Assessment — 40 questions<span class="en">ASSESSMENT · 40 QUESTIONS</span></h2>
+  <table class="quiz-dist">
+    <tr><th>Type</th><th>Questions</th></tr>
+    <tr><td>Multiple choice</td><td>8</td></tr>
+    <tr><td>True / false</td><td>8</td></tr>
+    <tr><td>Matching</td><td>10</td></tr>
+    <tr><td>Written answers</td><td>8</td></tr>
+    <tr><td>Calculations</td><td>6</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>40</strong></td></tr>
+  </table>
+  <p>
+    Pass mark: <strong>70%</strong>. Multiple choice, true/false, matching and calculation questions
+    are marked automatically. Written answers are self-reviewed against a model answer, and are not
+    counted in the score.
+  </p>
+  <button id="startQuiz" class="btn" type="button">Start the assessment</button>
+  <div id="quizBox" class="quiz-box" hidden></div>
+</section>
+
+<!-- ===== 10) References ===== -->
+<section id="references" class="section">
+  <h2>References<span class="en">SOURCES</span></h2>
+  <p>
+    References are part of the card, not decoration at the bottom of the page. Each entry below is a
+    source that a unit actually draws on. Where a book is under copyright, the link goes to the
+    publisher's page, not to a free copy.
+  </p>
+
+  <h3>Design method and general naval architecture</h3>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">Rawson, K.J. &amp; Tupper, E.C. — <em>Basic Ship Theory</em>, 5th edition, Butterworth-Heinemann, 2001.</span>
+      <span class="ref-meta">The standard first text on ship geometry, hydrostatics, stability and resistance. Used by Units 4, 5 and 6.</span>
+      <a href="https://shop.elsevier.com/books/basic-ship-theory-combined-volume/tupper/978-0-7506-5398-5" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+    <li>
+      <span class="ref-title">Watson, D.G.M. — <em>Practical Ship Design</em>, Elsevier Ocean Engineering Series, Vol. 1, 1998.</span>
+      <span class="ref-meta">Preliminary design, design data and the design spiral in practice. Used by Units 1, 2 and 3.</span>
+      <a href="https://shop.elsevier.com/books/practical-ship-design/watson/978-0-08-042999-1" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+    <li>
+      <span class="ref-title">Schneekluth, H. &amp; Bertram, V. — <em>Ship Design for Efficiency and Economy</em>, 2nd edition, Butterworth-Heinemann, 1998.</span>
+      <span class="ref-meta">Design optimisation against cost and efficiency. Used by Units 2 and 10.</span>
+    </li>
+    <li>
+      <span class="ref-title">Lamb, T. (editor) — <em>Ship Design and Construction</em>, SNAME, 2003.</span>
+      <span class="ref-meta">The Society of Naval Architects and Marine Engineers' reference on design practice and ship types. Used by Units 1 to 3 and 12.</span>
+      <a href="https://sname.org/ship-design-and-construction" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+  </ul>
+
+  <h3>Resistance, hydrodynamics and propulsion</h3>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">Molland, A.F., Turnock, S.R. &amp; Hudson, D.A. — <em>Ship Resistance and Propulsion</em>, 2nd edition, Cambridge University Press, 2017.</span>
+      <span class="ref-meta">Practical estimation of resistance and propulsive power. The basis for the power chain in Unit 6 and the calculators.</span>
+      <a href="https://www.cambridge.org/core/books/ship-resistance-and-propulsion/567A08976F5A1B4C6D1CC7E9100092F3" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+    <li>
+      <span class="ref-title">Carlton, J.S. — <em>Marine Propellers and Propulsion</em>, 4th edition, Butterworth-Heinemann, 2018.</span>
+      <span class="ref-meta">Propeller geometry, cavitation and propeller-hull interaction. Used by Unit 6.</span>
+      <a href="https://shop.elsevier.com/books/marine-propellers-and-propulsion/carlton/978-0-08-100366-4" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+    <li>
+      <span class="ref-title">International Towing Tank Conference (ITTC) — <em>Recommended Procedures and Guidelines 7.5-02-03-01.1, Resistance Test</em>.</span>
+      <span class="ref-meta">The procedure behind model resistance tests and full-scale prediction. Used by Units 6 and 10.</span>
+      <a href="https://www.ittc.info/media/9607/75-02-03-011.pdf" target="_blank" rel="noopener">Procedure (PDF)</a>
+    </li>
+  </ul>
+
+  <h3>Construction and production</h3>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">Eyres, D.J. &amp; Bruce, G.J. — <em>Ship Construction</em>, 7th edition, Butterworth-Heinemann, 2012.</span>
+      <span class="ref-meta">Materials, structural elements, fabrication, welding and launching. Used by Unit 11.</span>
+      <a href="https://shop.elsevier.com/books/ship-construction/bruce/978-0-08-097239-8" target="_blank" rel="noopener">Publisher page</a>
+    </li>
+  </ul>
+
+  <h3>Regulation and classification</h3>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">International Maritime Organization — <em>SOLAS, International Convention for the Safety of Life at Sea, 1974</em> (consolidated).</span>
+      <span class="ref-meta">Subdivision, stability, fire safety and life-saving requirements. Used by Units 3 and 12.</span>
+      <a href="https://www.imo.org/en/about/conventions/pages/international-convention-for-the-safety-of-life-at-sea-(solas),-1974.aspx" target="_blank" rel="noopener">IMO page</a>
+    </li>
+    <li>
+      <span class="ref-title">International Maritime Organization — <em>MARPOL, International Convention for the Prevention of Pollution from Ships</em>.</span>
+      <span class="ref-meta">Pollution prevention requirements that shape tankers and fuel systems. Used by Unit 12 and case study C.</span>
+      <a href="https://www.imo.org/en/about/conventions/pages/international-convention-for-the-prevention-of-pollution-from-ships-(marpol).aspx" target="_blank" rel="noopener">IMO page</a>
+    </li>
+    <li>
+      <span class="ref-title">DNV — <em>Rules and standards for classification of ships</em>.</span>
+      <span class="ref-meta">An example of a classification society's rule set. Used by Unit 12.</span>
+      <a href="https://www.dnv.com/rules-standards/" target="_blank" rel="noopener">Rules portal</a>
+    </li>
+    <li>
+      <span class="ref-title">Lloyd's Register — <em>Rules and Regulations for the Classification of Ships</em>.</span>
+      <span class="ref-meta">Class rules from the oldest classification society. Used by Unit 12.</span>
+      <a href="https://www.lr.org/en/knowledge/lloyds-register-rules/rules-and-regulations-for-the-classification-of-ships/" target="_blank" rel="noopener">Rules page</a>
+    </li>
+    <li>
+      <span class="ref-title">Bureau Veritas Marine &amp; Offshore — <em>NR467, Rules for the Classification of Steel Ships</em>.</span>
+      <span class="ref-meta">A second class rule set, useful for comparing requirements. Used by Unit 12.</span>
+      <a href="https://marine-offshore.bureauveritas.com/nr467-rules-classification-steel-ships" target="_blank" rel="noopener">Rules page</a>
+    </li>
+  </ul>
+
+  <h3>Case study sources</h3>
+  <ul class="refs">
+    <li>
+      <span class="ref-title">Suez Canal Authority — <em>Shipyards: Port Said and Port Tawfiq</em>.</span>
+      <span class="ref-meta">The authority that owns the Port Said shipyard where the Tahia Misr ferries were built.</span>
+      <a href="https://www.suezcanal.gov.eg/English/Shipyards/Pages/About.aspx" target="_blank" rel="noopener">SCA page</a>
+    </li>
+    <li>
+      <span class="ref-title">Elwatan News, 8 July 2015 — <em>Trials of the Tahia Misr ferry between Port Said and Port Fouad</em> (Arabic).</span>
+      <span class="ref-meta">Contemporary report giving capacity, vehicle numbers, propeller type and engine power for the class.</span>
+      <a href="https://www.elwatannews.com/news/details/766245" target="_blank" rel="noopener">Article</a>
+    </li>
+    <li>
+      <span class="ref-title">MarineLink, 7 July 2006 — <em>Suez Canal orders ferries, tractors</em>.</span>
+      <span class="ref-meta">Record of the Voith Schneider propeller order for the Suez Canal ferries and water tractors built at Port Said.</span>
+      <a href="https://www.marinelink.com/news/tractors-ferries-orders310544" target="_blank" rel="noopener">Article</a>
+    </li>
+  </ul>
+  <p class="note">
+    Reference list status: the books and rule sets above are the ones this card is written against.
+    Unit-by-unit reference lists, with the specific chapter used for each topic, are the next step
+    for this card.
+  </p>
+</section>
+
+<!-- ===== 11) Progress ===== -->
+<section id="progress" class="section">
+  <h2>Progress tracker<span class="en">PROGRESS TRACKER</span></h2>
+  <p>Mark the units you have finished. Progress is stored on your own device (localStorage) and survives closing the page.</p>
+  <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  <p id="progressText">0%</p>
+  <div id="progressUnits" class="progress-units"><!-- built by JavaScript --></div>
+  <button id="resetProgress" class="btn btn-ghost" type="button">Reset progress</button>
+</section>
+
+<!-- ===== Closing ===== -->
+<section class="section conclusion">
+  <h2>In closing<span class="en">SUMMARY</span></h2>
+  <ul>
+    <li>This card is the spine of the discipline: how a ship comes into being, from requirement to delivery.</li>
+    <li>The twelve units are coupled. A decision in one returns as a constraint in another.</li>
+    <li>Use the calculators to train your feel for the relationships, never as a substitute for engineering judgement.</li>
+    <li>When Unit 1 is solid, move to Unit 2: the design spiral and the methods that keep it honest.</li>
+  </ul>
+  <p class="credit">MARITERRA — The Future of Maritime Knowledge · Founder: Engineer Zeinab Mohamed</p>
+  <a href="#top" class="to-top">↑ Back to top</a>
+</section>
+
+</main>
+</div><!-- /.page -->
+
+<!-- Unit explanation window -->
+<div class="modal" id="unitModal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Figure explanation panel -->
+<div class="figure-panel" id="figurePanel" hidden>
+  <div class="figure-card">
+    <button class="modal-close" id="figureClose" type="button" aria-label="Close">×</button>
+    <img id="figureImg" alt="">
+    <h3 id="figureTitle"></h3>
+    <p class="fig-cap" id="figureCaption"></p>
+    <div class="fig-detail" id="figureDetail"></div>
+    <p class="fig-file" id="figureFile"></p>
+  </div>
+</div>
+
+<!-- Marina — the card assistant -->
+<button class="marina-btn" id="marinaBtn" type="button" aria-label="Ask Marina, the card assistant">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/>
+    <path d="M12 6.5 15 12l-3 5.5L9 12z"/>
+  </svg>
+  <span>Marina</span>
+</button>
+
+<div class="marina-panel" id="marinaPanel" hidden>
+  <div class="marina-head">
+    <div>
+      <strong>Marina</strong>
+      <small>Card 16 assistant</small>
+    </div>
+    <button id="marinaClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="marina-log" id="marinaLog"></div>
+  <form class="marina-form" id="marinaForm">
+    <input id="marinaInput" type="text" autocomplete="off" placeholder="Ask about a unit, a figure, a case study or a reference…">
+    <button type="submit">Ask</button>
+  </form>
+</div>
+
+<script src="ship-design-construction.js"></script>
+</body>
+</html>

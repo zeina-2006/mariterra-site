@@ -1,0 +1,79 @@
+/* MARITERRA | Safety & Sustainability Overview page. Loads after academics.css and tech.css */
+.saf-page{background:#0d0903}
+.saf-page .tgrid4{grid-template-columns:repeat(4,1fr)}
+.saf-page .tgrid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){.saf-page .tgrid4{grid-template-columns:repeat(2,1fr)}.saf-page .tgrid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.saf-page .tgrid4,.saf-page .tgrid3{grid-template-columns:1fr}}
+.saf-page .discipline-image.noimg{background:linear-gradient(135deg,#1c1206,#0d0903)}
+/* loader: a lifebuoy drawing itself, its beacon waking above the waves */
+.me-loader{background:radial-gradient(circle at 50% 45%,#1c1206,#0d0903 72%)}
+.me-crank{position:relative;width:210px;height:170px;display:grid;place-items:center}
+.me-crank svg{position:absolute;inset:0;width:100%;height:100%}
+.me-crank .lb-ring{fill:rgba(245,158,11,.07);stroke:rgba(252,211,77,.7);stroke-width:1.6;stroke-dasharray:264;stroke-dashoffset:264;animation:safFrame 1.6s .2s ease forwards}
+.me-crank .lb-ring2{fill:none;stroke:rgba(245,158,11,.85);stroke-width:1.6;stroke-dasharray:164;stroke-dashoffset:164;animation:safFrame 1.1s .8s ease forwards}
+.me-crank .lb-straps{stroke:rgba(253,230,138,.6);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;animation:safFrame 1.2s 1.5s ease forwards}
+.me-crank .lb-light{fill:url(#safGrad);opacity:0;animation:safFade .5s 2.2s forwards,safRise 6s 2.2s ease-in-out infinite;filter:drop-shadow(0 0 10px #f59e0b)}
+.me-crank .lb-waves{fill:none;stroke:rgba(245,158,11,.4);stroke-width:1.4;stroke-dasharray:6 8;animation:safDash 3s linear infinite}
+@keyframes safFrame{to{stroke-dashoffset:0}}
+@keyframes safFade{to{opacity:1}}
+@keyframes safDash{to{stroke-dashoffset:-56}}
+@keyframes safRise{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.me-num{position:relative;font-family:var(--display,Orbitron),sans-serif;color:#fff;font-size:26px;font-weight:700;text-shadow:0 0 18px #f59e0b;margin-top:10px;letter-spacing:2px}
+.me-num span{font-size:13px;color:#fcd34d;margin-left:4px;letter-spacing:1px}
+/* mouse glow: searchlight lamp glow */
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(245,158,11,.12),rgba(253,230,138,.06) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+/* vigilance gauge: ring fills with scroll while the marker turns */
+.depth-gauge{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fcd34d;font-family:var(--display,Orbitron),sans-serif;pointer-events:none}
+.depth-gauge small{font-size:8px;letter-spacing:2px;opacity:.75;text-align:center;max-width:70px}
+.depth-gauge b{font-size:13px;color:#fff;text-shadow:0 0 10px #f59e0b}
+.dg-hex{width:56px;height:56px;position:relative;display:grid;place-items:center}
+.dg-hex svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dg-hex .track{fill:none;stroke:rgba(245,158,11,.25);stroke-width:2.5}
+.dg-hex .fillp{fill:none;stroke:#f59e0b;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;filter:drop-shadow(0 0 4px #f59e0b)}
+.dg-hex .core-nd{width:9px;height:9px;border-radius:2px;background:#fde68a;box-shadow:0 0 10px #f59e0b;transition:transform .2s linear}
+@media(max-width:1250px){.depth-gauge{display:none}}
+/* hero */
+.me-hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 24px 120px;width:100%}
+.me-scene{position:absolute;inset:0;overflow:hidden}
+.me-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.6;filter:saturate(1.1)}
+.me-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(28,18,6,.15),rgba(28,18,6,.78) 70%),linear-gradient(0deg,#0d0903 0%,transparent 30%),linear-gradient(180deg,rgba(28,18,6,.72),transparent 25%)}
+/* slow lantern-light sweep crossing the watch */
+.me-scan{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.me-scan i{position:absolute;top:0;bottom:0;width:140px;background:linear-gradient(90deg,transparent,rgba(253,230,138,.13),transparent);filter:blur(2px);animation:safScan 12s ease-in-out infinite}
+@keyframes safScan{0%{left:-160px}50%{left:calc(100% + 20px)}100%{left:-160px}}
+/* pulsing harbor lights */
+.me-fix{position:absolute;inset:0;pointer-events:none}
+.me-fix b{position:absolute;width:10px;height:10px;border-radius:50%;background:#fcd34d;box-shadow:0 0 12px #f59e0b;opacity:.5;animation:safFix 4.5s ease-in-out infinite}
+.me-fix b::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(253,230,138,.6);animation:safFixRing 4.5s ease-in-out infinite}
+.me-fix b:nth-child(1){left:18%;top:30%}
+.me-fix b:nth-child(2){left:76%;top:24%;animation-delay:-1.5s}
+.me-fix b:nth-child(2)::after{animation-delay:-1.5s}
+.me-fix b:nth-child(3){left:64%;top:64%;animation-delay:-3s}
+.me-fix b:nth-child(3)::after{animation-delay:-3s}
+@keyframes safFix{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.8;transform:scale(1.1)}}
+@keyframes safFixRing{0%,100%{opacity:.5;transform:scale(.7)}50%{opacity:0;transform:scale(1.8)}}
+.me-hero-content{position:relative;z-index:3;max-width:880px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.me-hero-content .eyebrow{justify-content:center}
+.me-hero-content h1{font-size:clamp(34px,5.6vw,72px);line-height:1.05;margin:14px 0 18px}
+.me-hero-content h1 span{color:#fcd34d;text-shadow:0 0 30px rgba(245,158,11,.75)}
+.think-title{animation:safDraw 1.6s .3s both ease}
+@keyframes safDraw{0%{opacity:0;transform:translateY(34px);filter:blur(7px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.me-hero-content .hero-description{max-width:660px;margin:0 auto 24px}
+.me-hero-content .hero-buttons{justify-content:center}
+.me-hero-content .hero-highlights{justify-content:center;margin-top:30px}
+.scene-btn{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(28,18,6,.65);border:1px solid rgba(253,230,138,.5);color:#f2f8fd;border-radius:30px;padding:9px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.scene-btn:hover{background:rgba(245,158,11,.22);transform:translateY(-2px)}
+.scene-btn svg{width:16px;height:16px}
+/* a small lifebuoy at the bottom of the hero */
+.me-core{position:absolute;left:50%;bottom:9%;width:230px;height:120px;margin-left:-115px;pointer-events:none;z-index:2}
+.me-core svg{width:100%;height:100%;overflow:visible}
+.me-core .cn{fill:#f59e0b;filter:drop-shadow(0 0 6px #f59e0b)}
+.me-core .ce{stroke:rgba(253,230,138,.45);stroke-width:1.4;fill:none}
+.me-core .pulse{stroke:#fde68a;stroke-width:1.6;fill:none;stroke-dasharray:6 40;animation:dash 3.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+@media(max-width:700px){.me-core{transform:scale(.75);bottom:6%}.me-hero{padding:110px 18px 90px}}
+@media(prefers-reduced-motion:reduce){.me-scan i,.me-fix b,.me-fix b::after,.me-core .pulse,.think-title,.me-crank .lb-ring,.me-crank .lb-ring2,.me-crank .lb-straps,.me-crank .lb-light,.me-crank .lb-waves{animation:none}.me-crank .lb-ring,.me-crank .lb-ring2,.me-crank .lb-straps{stroke-dashoffset:0}.me-crank .lb-light{opacity:1}.spot{display:none}}
+/* Content remains usable if optional reveal scripting cannot start. */
+.saf-page .reveal{opacity:1;transform:none}
+.saf-page .page-loader{animation:safLoaderSafe 0s 3.2s forwards}
+@keyframes safLoaderSafe{to{opacity:0;visibility:hidden;pointer-events:none}}

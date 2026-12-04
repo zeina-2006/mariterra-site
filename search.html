@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<meta name="description" content="MARITERRA — The Future of Maritime Knowledge">
+<title>Search | MARITERRA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050816;
+  --bg-2:#0a0b24;
+  --purple:#7c3aed;
+  --purple-light:#a78bfa;
+  --purple-pale:#c4b5fd;
+  --silver:#d9d9e5;
+  --white:#fff;
+  --soft:#d9d6ee;
+  --blue:#5b8cff;
+  --glow:rgba(139,92,246,.55);
+  --content:min(1440px,calc(100% - 10vw));
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  min-width:320px;
+  color:var(--white);
+  background:var(--bg);
+  font-family:"Inter",sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{color:inherit}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero{
+  min-height:600px;
+  height:66.667vw;
+  max-height:680px;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  background:#050816;
+}
+
+.hero-art{
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  background-image:url("images/hero-mariterra.png");
+  background-size:cover;
+  background-position:center 48%;
+  background-repeat:no-repeat;
+  transform:scale(1.015);
+  animation:sceneReveal 1.4s ease both;
+}
+.hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:
+    linear-gradient(90deg,
+      rgba(3,5,17,.94) 0%,
+      rgba(4,5,19,.84) 25%,
+      rgba(5,5,22,.48) 47%,
+      rgba(5,5,22,.08) 75%,
+      rgba(5,5,22,.16) 100%),
+    linear-gradient(180deg,
+      rgba(4,5,18,.32) 0%,
+      transparent 30%,
+      transparent 69%,
+      rgba(5,8,22,.95) 100%);
+}
+.hero-vignette{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 70% 45%,transparent 25%,rgba(2,4,15,.18) 75%),
+    linear-gradient(0deg,rgba(5,8,22,.35),transparent 28%);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#a78bfa,#fff,#8b5cf6,transparent);
+  box-shadow:0 0 16px rgba(139,92,246,.8);
+  opacity:.8;
+  pointer-events:none;
+}
+@keyframes sceneReveal{
+  from{opacity:.55;transform:scale(1.045)}
+  to{opacity:1;transform:scale(1.015)}
+}
+
+/* ========================================
+   COMPACT SINGLE-ROW NAVIGATION
+======================================== */
+
+.navbar{
+  width:100%;
+  min-height:88px;
+  height:auto;
+  padding:8px clamp(14px,2vw,30px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:12px;
+  position:relative;
+  z-index:100;
+  background:linear-gradient(180deg,rgba(3,5,18,.77),rgba(5,8,22,.30));
+  border-bottom:1px solid rgba(167,139,250,.19);
+  backdrop-filter:blur(7px);
+}
+
+.navbar::after{
+  content:"";
+  position:absolute;
+  left:7%;
+  right:7%;
+  bottom:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#7c3aed,#c4b5fd,#fff,#7c3aed,transparent);
+  box-shadow:0 0 10px rgba(167,139,250,.45);
+  pointer-events:none;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  flex:0 0 auto;
+  width:fit-content;
+}
+.brand-symbol{
+  width:61px;
+  height:62px;
+  flex:0 0 auto;
+  filter:drop-shadow(0 0 8px rgba(196,181,253,.45));
+}
+.brand-copy{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.brand-name{
+  font-family:"Exo 2",sans-serif;
+  font-size:clamp(25px,2vw,34px);
+  line-height:.98;
+  font-style:italic;
+  font-weight:900;
+  letter-spacing:.015em;
+}
+.brand-name .mari{
+  background:linear-gradient(180deg,#fff 0%,#d4d4e1 45%,#858598 100%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.brand-name .terra{
+  background:linear-gradient(180deg,#e4d9ff 0%,#a78bfa 48%,#7135d5 100%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  text-shadow:0 0 19px rgba(139,92,246,.22);
+}
+.brand-tagline{
+  font-size:9px;
+  color:#e7e2f5;
+  font-style:italic;
+  letter-spacing:.025em;
+}
+
+/* NAV LINKS */
+
+.nav-links{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:0;
+  border:0;
+}
+
+.nav-item{
+  min-width:0;
+  min-height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  flex:0 0 auto;
+}
+
+.nav-link{
+  width:auto;
+  min-height:38px;
+  padding:7px 8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  position:relative;
+  color:rgba(255,255,255,.91);
+  border:1px solid transparent;
+  border-radius:8px;
+  font-size:clamp(11px,.8vw,12.5px);
+  font-weight:600;
+  letter-spacing:.005em;
+  text-align:center;
+  white-space:nowrap;
+  line-height:1.2;
+  transition:.23s ease;
+}
+
+.nav-link > svg{
+  display:none;
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  color:#c4b5fd;
+  transition:.23s ease;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-item.open > .nav-link{
+  color:#fff;
+  background:rgba(124,58,237,.16);
+  border-color:rgba(167,139,250,.28);
+  box-shadow:0 0 15px rgba(124,58,237,.12);
+}
+
+.nav-link:hover > svg,
+.nav-link.active > svg{
+  filter:drop-shadow(0 0 5px #a78bfa);
+}
+
+.nav-link::after{
+  content:"";
+  position:absolute;
+  bottom:2px;
+  left:25%;
+  width:0;
+  height:2px;
+  border-radius:3px;
+  background:linear-gradient(90deg,transparent,#c4b5fd,transparent);
+  box-shadow:0 0 8px #8b5cf6;
+  transition:width .23s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after{width:50%}
+
+.chevron{
+  width:6px;
+  height:6px;
+  flex:0 0 auto;
+  border-right:1.5px solid #e6ddff;
+  border-bottom:1.5px solid #e6ddff;
+  transform:rotate(45deg) translateY(-2px);
+  transition:transform .2s ease;
+}
+.nav-item.open .chevron{
+  transform:rotate(225deg) translate(-2px,-1px);
+}
+
+/* DROPDOWNS */
+
+.dropdown{
+  position:absolute;
+  top:calc(100% + 7px);
+  left:0;
+  min-width:235px;
+  max-width:290px;
+  max-height:min(70vh,520px);
+  overflow-y:auto;
+  padding:9px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  border:1px solid rgba(167,139,250,.36);
+  border-radius:11px;
+  background:rgba(8,9,30,.98);
+  backdrop-filter:blur(18px);
+  box-shadow:0 15px 40px rgba(0,0,0,.48),0 0 18px rgba(124,58,237,.16);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .2s ease,visibility .2s ease,transform .2s ease;
+  z-index:120;
+}
+
+.nav-item:nth-last-child(-n+3) .dropdown{
+  left:auto;
+  right:0;
+}
+
+.nav-item.open .dropdown{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 11px;
+  border-radius:7px;
+  color:#e8e4f5;
+  font-size:11px;
+  line-height:1.4;
+  transition:.2s ease;
+}
+.dropdown a::before{
+  content:"";
+  width:5px;
+  height:5px;
+  flex:0 0 auto;
+  border-radius:50%;
+  background:#a78bfa;
+  box-shadow:0 0 7px #a78bfa;
+}
+.dropdown a:hover{
+  background:rgba(139,92,246,.18);
+  color:#fff;
+  padding-left:16px;
+}
+
+/* SEARCH AND ACCOUNT ACTIONS */
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  min-width:0;
+  flex:0 0 auto;
+}
+
+.search-box{
+  height:37px;
+  width:135px;
+  display:flex;
+  align-items:center;
+  padding:0 9px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:30px;
+  background:rgba(10,10,30,.48);
+  backdrop-filter:blur(9px);
+  transition:.2s ease;
+}
+.search-box:focus-within{
+  border-color:#a78bfa;
+  box-shadow:0 0 13px rgba(124,58,237,.25);
+}
+.search-box input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  color:#fff;
+  background:transparent;
+  font-size:11px;
+}
+.search-box input::placeholder{color:#c1bad6}
+.search-box button{
+  width:23px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+.search-box svg{width:17px;height:17px}
+
+.account-btn{
+  height:37px;
+  min-width:68px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  padding:0 9px;
+  border-radius:25px;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:.22s ease;
+}
+.account-btn:hover{transform:translateY(-2px)}
+
+.signin-btn{
+  border:1px solid rgba(196,181,253,.62);
+  background:rgba(76,29,149,.24);
+  box-shadow:0 0 12px rgba(139,92,246,.12);
+}
+.signin-btn:hover{
+  background:rgba(124,58,237,.38);
+  box-shadow:0 0 19px rgba(139,92,246,.32);
+}
+.login-btn{
+  border:1.5px solid #8b5cf6;
+  background:linear-gradient(110deg,rgba(76,29,149,.72),rgba(109,40,217,.65));
+  box-shadow:0 0 15px rgba(139,92,246,.24);
+}
+.login-btn:hover{box-shadow:0 0 23px rgba(139,92,246,.55)}
+.account-btn svg{width:14px;height:14px;flex:0 0 auto}
+
+.menu-toggle{
+  display:none;
+  width:41px;
+  height:40px;
+  border:1px solid rgba(196,181,253,.5);
+  border-radius:9px;
+  background:rgba(10,10,30,.7);
+  cursor:pointer;
+}
+.menu-toggle span{
+  display:block;
+  width:19px;
+  height:2px;
+  margin:5px auto;
+  background:#fff;
+  border-radius:2px;
+  transition:.22s ease;
+}
+.menu-toggle.menu-active span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle.menu-active span:nth-child(2){opacity:0}
+.menu-toggle.menu-active span:last-child{transform:translateY(-7px) rotate(-45deg)}
+
+/* ========================================
+   HERO CONTENT
+======================================== */
+
+.hero-content{
+  width:var(--content);
+  margin:0 auto;
+  padding-top:clamp(35px,3.4vw,55px);
+  position:relative;
+  z-index:2;
+}
+.hero-title{
+  font-family:"Exo 2",sans-serif;
+  font-size:clamp(58px,6vw,96px);
+  line-height:.98;
+  letter-spacing:.015em;
+  font-style:italic;
+  font-weight:900;
+  white-space:nowrap;
+  width:fit-content;
+  max-width:100%;
+  text-shadow:0 3px 15px rgba(0,0,0,.25);
+}
+.hero-title .mari{
+  background:linear-gradient(180deg,#fff 0%,#d5d5e0 46%,#858596 100%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.hero-title .terra{
+  background:linear-gradient(180deg,#e5d9ff 0%,#c4b5fd 40%,#793ce0 100%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 0 13px rgba(139,92,246,.42));
+}
+.hero-subtitle{
+  margin:9px 0 27px 5px;
+  color:#e8e6f5;
+  font-size:clamp(23px,2.5vw,40px);
+  font-weight:400;
+  font-style:italic;
+  letter-spacing:-.025em;
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+.hero-lead{
+  margin:0 0 12px 5px;
+  font-size:clamp(17px,1.55vw,25px);
+  color:#fff;
+  font-weight:400;
+}
+.hero-lead strong{font-weight:700}
+.hero-description{
+  margin-left:5px;
+  color:#d9d6ee;
+  font-size:clamp(15px,1.38vw,22px);
+  line-height:1.42;
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+.hero-buttons{
+  display:flex;
+  align-items:center;
+  gap:34px;
+  margin:28px 0 0 2px;
+}
+.btn{
+  height:53px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  padding:0 24px;
+  border-radius:40px;
+  font-size:16px;
+  font-weight:500;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  min-width:188px;
+  border:1.5px solid #a78bfa;
+  background:linear-gradient(90deg,#4c1d95,#6d28d9);
+  box-shadow:0 0 20px rgba(139,92,246,.55);
+}
+.btn-primary:hover{box-shadow:0 0 30px rgba(139,92,246,.85)}
+.btn-secondary{
+  min-width:223px;
+  border:1px solid rgba(255,255,255,.75);
+  background:rgba(5,7,24,.42);
+  backdrop-filter:blur(7px);
+}
+.btn-secondary:hover{
+  background:rgba(139,92,246,.18);
+  box-shadow:0 0 18px rgba(139,92,246,.22);
+}
+.btn svg{width:21px;height:21px}
+
+/* ========================================
+   FEATURE STRIP
+======================================== */
+
+.feature-strip{
+  height:70px;
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,rgba(5,8,22,.93),rgba(5,8,22,.98));
+  border-bottom:1px solid rgba(167,139,250,.52);
+  box-shadow:0 5px 20px rgba(124,58,237,.12);
+}
+.feature-strip::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,#7135d5 17%,#a78bfa 42%,#fff 50%,#a78bfa 58%,#7135d5 83%,transparent 100%);
+  box-shadow:0 0 10px rgba(167,139,250,.8);
+}
+.feature-list{
+  width:min(1200px,90%);
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  align-items:center;
+}
+.feature-item{
+  min-height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  position:relative;
+  color:#f5f2ff;
+  font-size:14px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.feature-item:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  height:35px;
+  width:1px;
+  background:rgba(226,220,255,.5);
+}
+.feature-item:nth-child(2)::after{
+  height:41px;
+  background:rgba(255,255,255,.72);
+  box-shadow:0 0 8px rgba(196,181,253,.5);
+}
+.feature-item svg{
+  width:37px;
+  height:37px;
+  flex:0 0 auto;
+  stroke:#f5f1ff;
+  stroke-width:1.35;
+  fill:none;
+  filter:drop-shadow(0 0 4px rgba(196,181,253,.25));
+}
+
+/* ========================================
+   WHY MARITERRA
+======================================== */
+
+.why-section{
+  min-height:180px;
+  height:180px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:300px minmax(400px,1fr) minmax(390px,475px);
+  align-items:center;
+  gap:clamp(25px,4vw,65px);
+  padding:0 50px 0 0;
+  background:
+    radial-gradient(ellipse at 55% 15%,rgba(74,39,135,.17),transparent 48%),
+    linear-gradient(90deg,#07091d,#090b24 55%,#08091d);
+}
+.why-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.3;
+  background-image:
+    radial-gradient(1px 1px at 20% 20%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 42% 65%,#c4b5fd 98%,transparent),
+    radial-gradient(1px 1px at 70% 35%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 86% 72%,#a78bfa 98%,transparent);
+  background-size:170px 120px,230px 180px,260px 160px,310px 190px;
+}
+.map-art{
+  height:180px;
+  width:300px;
+  align-self:stretch;
+  position:relative;
+  overflow:hidden;
+  clip-path:polygon(0 0,100% 100%,0 100%);
+  background:
+    linear-gradient(135deg,rgba(21,18,24,.15),rgba(7,9,27,.3)),
+    repeating-linear-gradient(20deg,transparent 0 12px,rgba(208,174,113,.12) 13px,transparent 14px),
+    linear-gradient(135deg,#776044,#b39a70 40%,#3c342b 100%);
+  filter:drop-shadow(0 0 10px rgba(139,92,246,.4));
+}
+.map-art::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.5;
+  background:
+    repeating-radial-gradient(ellipse at 35% 60%,transparent 0 17px,rgba(53,40,28,.65) 18px 19px,transparent 20px 27px),
+    repeating-linear-gradient(75deg,transparent 0 30px,rgba(245,215,157,.25) 31px,transparent 32px);
+}
+.map-lines{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.brass-compass{
+  position:absolute;
+  left:42px;
+  top:24px;
+  width:94px;
+  height:94px;
+  border:3px solid #d4b276;
+  border-radius:50%;
+  background:radial-gradient(circle,#54412c,#a78650 52%,#3b3026 72%);
+  box-shadow:0 0 0 5px rgba(40,29,18,.5),0 0 14px rgba(239,196,113,.35);
+  display:grid;
+  place-items:center;
+}
+.brass-compass::before,.brass-compass::after{
+  content:"";
+  position:absolute;
+  background:#e5c58b;
+  box-shadow:0 0 5px #e5c58b;
+}
+.brass-compass::before{width:2px;height:76px}
+.brass-compass::after{height:2px;width:76px}
+.compass-needle{
+  width:0;height:0;
+  border-left:13px solid transparent;
+  border-right:13px solid transparent;
+  border-bottom:36px solid #f0d29b;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 0 2px #302315);
+}
+.compass-needle::after{
+  content:"";
+  position:absolute;
+  top:36px;left:-13px;
+  width:0;height:0;
+  border-left:13px solid transparent;
+  border-right:13px solid transparent;
+  border-top:30px solid #493524;
+}
+.map-circuit{
+  position:absolute;
+  z-index:2;
+  left:180px;top:28px;
+  width:180px;height:130px;
+  overflow:visible;
+  pointer-events:none;
+}
+.why-copy{
+  text-align:center;
+  align-self:center;
+  position:relative;
+  padding:0 5px;
+}
+.why-title{
+  font-family:"Exo 2",sans-serif;
+  font-style:italic;
+  font-weight:800;
+  font-size:clamp(28px,2.45vw,38px);
+  line-height:1.1;
+  white-space:nowrap;
+}
+.why-title .silver{
+  background:linear-gradient(180deg,#fff,#aaaaba);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.why-title .violet{
+  background:linear-gradient(180deg,#e3d7ff,#8b5cf6);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+.why-underline{
+  height:1px;
+  width:min(330px,80%);
+  margin:12px auto 11px;
+  background:linear-gradient(90deg,transparent,rgba(196,181,253,.8),transparent);
+}
+.why-copy p{color:#e5e3f3;font-size:15px;line-height:1.65}
+.message-card{
+  min-height:110px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:18px 30px 18px 42px;
+  isolation:isolate;
+  border:1px solid transparent;
+  border-radius:0 19px 19px 0;
+  background:
+    linear-gradient(110deg,rgba(9,15,43,.94),rgba(25,17,61,.88)) padding-box,
+    linear-gradient(110deg,#5b8cff,#8b5cf6 75%,#b8a0ff) border-box;
+  clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,0 17%);
+  box-shadow:0 0 20px rgba(91,140,255,.15);
+  backdrop-filter:blur(15px);
+}
+.message-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:8%;right:0;bottom:10px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#5b8cff,#b9a7ff,transparent);
+  box-shadow:0 0 9px #5b8cff;
+  transform:skewY(-2deg);
+}
+.message-card p{font-size:clamp(14px,1.12vw,18px);line-height:1.5;color:#f4f2ff}
+.message-card strong{color:#c4b5fd;font-weight:600}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer{
+  height:50px;
+  min-height:50px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:0 20px;
+  background:
+    radial-gradient(ellipse at 85% 50%,rgba(92,40,166,.18),transparent 42%),
+    rgba(4,6,19,.98);
+}
+.footer::before,.footer::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:29%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,.7));
+  box-shadow:0 0 8px rgba(139,92,246,.35);
+}
+.footer::before{left:0}
+.footer::after{right:0;transform:rotate(180deg)}
+.footer p{
+  position:relative;
+  z-index:1;
+  color:#d9d6ee;
+  font-size:12px;
+  text-align:center;
+}
+.footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* ========================================
+   DESKTOP COMPACT ADJUSTMENTS
+======================================== */
+
+@media(min-width:1501px){
+  .navbar{gap:8px;padding-left:10px;padding-right:10px}
+  .brand{gap:6px}
+  .brand-symbol{width:44px;height:45px}
+  .brand-name{font-size:21px}
+  .nav-links{gap:2px}
+  .nav-link{font-size:clamp(12.75px,calc((100vw - 1501px) * .0074 + 12.75px),16px);padding:7px 5px;gap:0;white-space:nowrap}
+  .nav-actions{gap:6px}
+  .search-box{width:118px}
+  .account-btn{min-width:44px;padding:0 6px;font-size:10px}
+  .account-btn svg{width:12px;height:12px}
+}
+
+@media(min-width:1501px) and (max-width:1720px){
+  .brand-tagline{display:none}
+}
+
+/* ========================================
+   TABLET AND MOBILE NAVIGATION
+======================================== */
+
+@media(max-width:1500px){
+  .navbar{
+    min-height:84px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    padding:8px 20px;
+    gap:10px;
+  }
+
+  .brand-symbol{width:62px;height:62px}
+  .brand-name{font-size:30px}
+  .brand-tagline{font-size:9px}
+
+  .menu-toggle{
+    display:block;
+    order:3;
+    flex:0 0 auto;
+  }
+
+  .nav-actions{margin-left:auto}
+  .search-box{width:130px}
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:18px;
+    right:18px;
+    width:auto;
+    max-height:calc(100vh - 105px);
+    overflow-y:auto;
+    padding:12px;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:4px;
+    border:1px solid rgba(167,139,250,.4);
+    border-radius:14px;
+    background:rgba(5,7,25,.98);
+    box-shadow:0 15px 35px rgba(0,0,0,.45);
+    backdrop-filter:blur(18px);
+  }
+
+  .nav-links.mobile-open{display:flex}
+
+  .nav-item{
+    min-height:42px;
+    display:block;
+    width:100%;
+    flex:0 0 auto;
+  }
+
+  .nav-link{
+    min-height:44px;
+    justify-content:flex-start;
+    text-align:left;
+    padding:9px 12px;
+    font-size:15px;
+    white-space:normal;
+  }
+
+  .nav-link::after{display:none}
+  .nav-link .chevron{margin-left:auto}
+
+  .dropdown,
+  .nav-item:nth-last-child(-n+3) .dropdown{
+    position:static;
+    display:none;
+    min-width:0;
+    max-width:none;
+    max-height:none;
+    overflow:visible;
+    margin:2px 0 7px;
+    padding:5px 8px 5px 18px;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:none;
+    border:0;
+    border-left:1px solid rgba(167,139,250,.4);
+    border-radius:0;
+    box-shadow:none;
+    background:rgba(124,58,237,.07);
+  }
+
+  .nav-item.open .dropdown{display:flex}
+
+  .hero{height:650px;min-height:650px}
+  .hero-content{padding-top:60px}
+  .hero-title{font-size:clamp(58px,9vw,82px)}
+  .hero-subtitle{font-size:clamp(24px,4vw,34px)}
+
+  .feature-strip{height:auto;min-height:120px;padding:17px 0}
+  .feature-list{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .feature-item:nth-child(2)::after{display:none}
+
+  .why-section{
+    height:auto;
+    min-height:240px;
+    grid-template-columns:180px 1fr;
+    padding:25px;
+  }
+  .map-art{width:180px;height:190px;grid-row:span 2}
+  .why-copy{grid-column:2}
+  .message-card{grid-column:2;min-height:90px}
+  .brass-compass{width:80px;height:80px;left:12px}
+}
+
+@media(min-width:1151px) and (max-width:1500px){
+  .navbar{min-height:74px;padding:8px 18px}
+  .brand-symbol{width:48px;height:49px}
+  .brand-name{font-size:23px}
+  .brand-tagline{display:none}
+  .search-box{width:150px}
+  .nav-link{font-size:15.5px}
+  .dropdown a{font-size:14px}
+}
+
+@media(max-width:620px){
+  .navbar{min-height:78px;padding:0 12px;gap:7px}
+  .brand{gap:7px}
+  .brand-symbol{width:46px;height:51px}
+  .brand-name{font-size:23px}
+  .brand-tagline{font-size:8px}
+  .search-box{display:none}
+  .account-btn{height:36px;min-width:0;padding:0 9px;font-size:10px}
+  .menu-toggle{width:38px;height:38px}
+
+  .hero{height:650px;min-height:650px}
+  .hero-art{background-position:55% center}
+  .hero-shade{
+    background:
+      linear-gradient(90deg,rgba(3,5,17,.88),rgba(4,5,19,.56) 72%,rgba(4,5,19,.25)),
+      linear-gradient(180deg,rgba(3,5,17,.4),transparent 30%,rgba(5,8,22,.95) 100%);
+  }
+  .hero-content{width:calc(100% - 36px);padding-top:75px}
+  .hero-title{font-size:clamp(43px,12vw,67px);letter-spacing:-.025em}
+  .hero-subtitle{margin:13px 0 28px 2px;font-size:clamp(21px,6vw,29px)}
+  .hero-lead{font-size:18px;margin-left:2px}
+  .hero-description{font-size:15px;margin-left:2px;line-height:1.65}
+  .hero-buttons{gap:12px;margin-top:25px;flex-wrap:wrap}
+  .btn{height:47px;min-width:0;padding:0 17px;font-size:13px}
+  .btn-primary{width:46%}
+  .btn-secondary{width:50%}
+
+  .feature-strip{padding:18px 0}
+  .feature-list{width:94%;column-gap:8px;row-gap:20px}
+  .feature-item{justify-content:flex-start;gap:8px;font-size:11px;white-space:normal}
+  .feature-item svg{width:27px;height:27px}
+  .feature-item::after{display:none}
+
+  .why-section{display:flex;flex-direction:column;gap:20px;padding:26px 18px}
+  .map-art{
+    width:100%;
+    height:145px;
+    clip-path:polygon(0 0,100% 0,85% 100%,0 100%)
+  }
+  .brass-compass{
+    left:50%;
+    top:24px;
+    transform:translateX(-50%);
+    width:83px;
+    height:83px
+  }
+  .map-circuit{display:none}
+  .why-copy{width:100%}
+  .why-title{font-size:31px}
+  .why-copy p{font-size:13px}
+  .message-card{width:100%;min-height:100px;padding:18px 25px 18px 34px}
+  .message-card p{font-size:14px}
+  .footer{min-height:62px;height:auto;padding:15px 12px}
+  .footer p{font-size:10px;line-height:1.6}
+  .footer::before,.footer::after{width:10%}
+}
+
+@media(max-width:390px){
+  .brand-symbol{width:38px;height:43px}
+  .brand-name{font-size:19px}
+  .brand-tagline{font-size:7px}
+  .nav-actions{gap:5px}
+  .account-btn{padding:0 7px;font-size:9px}
+  .menu-toggle{width:34px;height:36px}
+}
+
+.nav-link:focus-visible,
+.dropdown a:focus-visible,
+.account-btn:focus-visible,
+.menu-toggle:focus-visible,
+.search-box button:focus-visible{
+  outline:2px solid #c4b5fd;
+  outline-offset:3px;
+}
+body.navigation-open{overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+/* ================= SEARCH PAGE ================= */
+.hero{min-height:0!important;height:auto!important;max-height:none!important}
+.srch-wrap{max-width:900px;margin:0 auto;padding:70px 20px 100px;min-height:70vh}
+.srch-wrap h1{font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.srch-sub{color:var(--soft);margin-bottom:34px;font-size:15.5px}
+.srch-count{color:var(--purple-pale);font-size:14px;margin-bottom:18px;min-height:1.2em}
+.srch-item{display:block;background:var(--bg-2);border:1px solid rgba(167,139,250,.16);border-radius:14px;padding:18px 22px;margin-bottom:12px;transition:border-color .25s,transform .25s}
+.srch-item:hover{border-color:var(--purple-light);transform:translateY(-2px)}
+.srch-item .st{font-size:11.5px;color:var(--purple-pale);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.srch-item .tt{font-weight:600;font-size:17px}
+.srch-item .uu{font-size:12px;color:#8f8fb0;margin-top:6px;direction:ltr;text-align:left}
+.srch-none{color:var(--soft);padding:50px 0;text-align:center;font-size:15.5px}
+@media (max-width:640px){.srch-wrap{padding-top:44px}}
+/* --- search the web (results from outside MARITERRA) --- */
+.websec{margin-top:46px;padding-top:34px;border-top:1px solid rgba(167,139,250,.18)}
+.web-h{font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+.web-sub{color:var(--soft);font-size:14.5px;margin-bottom:20px}
+.web-engines{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.web-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid rgba(167,139,250,.35);background:var(--bg-2);font-size:14px;font-weight:600;color:var(--text);transition:border-color .25s,transform .25s,background .25s}
+.web-btn:hover{border-color:var(--purple-light);transform:translateY(-2px);background:rgba(167,139,250,.10)}
+.web-btn::after{content:"\2197";font-size:13px;color:var(--purple-pale)}
+.web-tag-h{font-size:11.5px;color:var(--purple-pale);letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.web-tag{font-size:10px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid rgba(167,139,250,.35);color:#cbb8ff;background:rgba(167,139,250,.08)}
+.web-ai{background:var(--bg-2);border:1px solid rgba(167,139,250,.18);border-radius:14px;padding:18px 22px;margin-bottom:18px}
+.web-ai-status{color:var(--soft);font-size:13.5px}
+.web-ai-text{font-size:15.5px;line-height:1.75;margin-top:8px}
+.web-srcs{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.web-src{font-size:13.5px;color:#b9a9f5;text-decoration:none;direction:ltr;text-align:left;word-break:break-word}
+.web-src:hover{text-decoration:underline}
+.web-wiki .wiki-item{display:block;background:var(--bg-2);border:1px solid rgba(167,139,250,.16);border-radius:14px;padding:16px 20px;margin-bottom:10px;transition:border-color .25s,transform .25s}
+.web-wiki .wiki-item:hover{border-color:var(--purple-light);transform:translateY(-2px)}
+.wiki-item .tt{font-weight:600;font-size:16px;margin-bottom:4px}
+.wiki-item .sn{font-size:13.5px;color:var(--soft);line-height:1.6}
+.wiki-item .uu{font-size:11.5px;color:#8f8fb0;margin-top:6px;direction:ltr;text-align:left}
+@media (max-width:640px){.web-btn{padding:10px 16px;font-size:13.5px}}
+
+
+</style>
+</head>
+
+<body>
+<main>
+<section class="hero" id="home">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <header class="navbar">
+
+    <!-- MARITERRA BRAND -->
+    <a href="#home" class="brand" aria-label="MARITERRA Home">
+      <svg class="brand-symbol" viewBox="0 0 110 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset=".35" stop-color="#aeb4c8"/>
+            <stop offset=".6" stop-color="#f8f5ff"/>
+            <stop offset="1" stop-color="#72778c"/>
+          </linearGradient>
+        </defs>
+        <path d="M7 39C23 24 37 22 55 25C73 22 88 24 103 39" stroke="url(#chrome)" stroke-width="2"/>
+        <path d="M5 48C23 36 37 34 55 37C73 34 89 36 105 48" stroke="url(#chrome)" stroke-width="1.2" opacity=".75"/>
+        <path d="M12 56C28 47 40 45 55 47C70 45 84 47 98 56" stroke="url(#chrome)" stroke-width="1" opacity=".65"/>
+        <circle cx="55" cy="43" r="27" stroke="url(#chrome)" stroke-width="1.8"/>
+        <circle cx="55" cy="43" r="21" stroke="#c4b5fd" stroke-width=".7" opacity=".8"/>
+        <path d="M55 12L61 36L55 43L49 36L55 12Z" fill="url(#chrome)"/>
+        <path d="M55 74L49 50L55 43L61 50L55 74Z" fill="#9299ad"/>
+        <path d="M24 43L48 37L55 43L48 49L24 43Z" fill="#cbd0df"/>
+        <path d="M86 43L62 49L55 43L62 37L86 43Z" fill="#aeb4c8"/>
+        <path d="M55 27V78" stroke="#f4f0ff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M43 64V77C43 84 48 88 55 88C62 88 67 84 67 77V64" stroke="url(#chrome)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M43 69H67" stroke="url(#chrome)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M43 77L31 77C28 77 26 80 28 83C35 93 46 96 55 96C64 96 75 93 82 83C84 80 82 77 79 77H67" stroke="url(#chrome)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="55" cy="43" r="3" fill="#fff"/>
+      </svg>
+
+      <span class="brand-copy">
+        <span class="brand-name"><span class="mari">MARI</span><span class="terra">TERRA</span></span>
+        <span class="brand-tagline">The Future of Maritime Knowledge</span>
+      </span>
+    </a>
+
+    <!-- MAIN NAVIGATION: 9 GROUPS -->
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+
+      <!-- 01 HOME -->
+      <div class="nav-item">
+        <a class="nav-link active" href="#home">
+          <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+          Home
+        </a>
+      </div>
+
+      <!-- 02 ACADEMICS -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="academics.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg>
+          Academics <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="academics.html">Academic Hub</a>
+          <a href="disciplines.html">Maritime Disciplines</a>
+          <a href="learning-pathways.html">Learning Pathways</a>
+          <a href="learning-foundations.html">Learning Foundations</a>
+        </div>
+      </div>
+
+      <!-- 03 TECHNOLOGY & ENGINEERING -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="technology.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></svg>
+          Technology &amp; Engineering <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="technology.html">Technology Overview</a>
+          <a href="marine-robotics.html">Marine Robotics</a>
+          <a href="smart-navigation.html">Smart Navigation</a>
+          <a href="autonomous-ships.html">Autonomous Ships</a>
+          <a href="artificial-intelligence.html">Artificial Intelligence</a>
+          <a href="marine-engineering-hub.html">Marine Engineering Technology</a>
+          <a href="meh-future-fuels.html">Future Fuels &amp; Clean Shipping</a>
+        </div>
+      </div>
+
+      <!-- 04 NAVIGATION & VESSEL DESIGN -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="navigation-operations.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.3 5.2-4.7 2 2-4.8 5-2.4Z"/></svg>
+          Navigation &amp; Operations <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="navigation-operations.html">Navigation &amp; Operations Overview</a>
+          <a href="bridge-operations.html">Bridge Operations</a>
+          <a href="ship-handling.html">Ship Handling</a>
+          <a href="ecdis.html">ECDIS &amp; Integrated Systems</a>
+        </div>
+      </div>
+
+      <!-- 05 MARITIME INDUSTRY & DIRECTORY -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="maritime-industry.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 12h18M7 12v9m5-9v9m5-9v9"/></svg>
+          Industry &amp; Directory <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="maritime-industry.html">Maritime Industry Overview</a>
+          <a href="shipping.html">Shipping &amp; Ship Operations</a>
+          <a href="shipyards.html">Shipyards &amp; Shipbuilding</a>
+          <a href="global-maritime-directory.html">Global Maritime Directory</a>
+          <a href="world-ports.html">World Ports</a>
+          <a href="global-shipyards.html">Global Shipyards</a>
+          <a href="maritime-universities.html">Maritime Universities</a>
+          <a href="maritime-researchers.html">Researchers &amp; Scientists</a>
+          <a href="learning-platforms.html">Learning Platforms</a>
+          <a href="maritime-educators.html">Maritime Educators</a>
+          <a href="maritime-publications.html">Publications</a>
+        </div>
+      </div>
+
+      <!-- 06 SAFETY, LAW & ENVIRONMENT -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="safety-maritime-law.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          Safety &amp; Sustainability <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="safety-maritime-law.html">Safety &amp; Maritime Law Overview</a>
+          <a href="emergency-management.html">Emergency Management</a>
+          <a href="port-state-control.html">Port State Control</a>
+          <a href="ship-security.html">Ship Security (ISPS)</a>
+          <a href="maritime-cyber-security.html">Maritime Cyber Security</a>
+          <a href="marine-pollution.html">Marine Pollution</a>
+          <a href="sustainable-shipping.html">Sustainable Shipping</a>
+          <a href="marine-conservation.html">Marine Conservation</a>
+        </div>
+      </div>
+
+      <!-- 07 SUEZ CANAL -->
+      <div class="nav-item has-dropdown">
+        <a class="nav-link dropdown-trigger" href="sz_overview.html" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M3 4c4 2 4 5 0 8s-4 6 0 8M21 4c-4 2-4 5 0 8s4 6 0 8"/><path d="M8 4c2 3 2 5 0 8s-2 5 0 8m8-16c-2 3-2 5 0 8s2 5 0 8"/></svg>
+          Suez Canal <span class="chevron"></span>
+        </a>
+        <div class="dropdown">
+          <a href="sz_overview.html">Suez Canal Overview</a>
+          <a href="sz_history.html">History of the Canal</a>
+          <a href="sz_route.html">The Route &amp; the Waterway</a>
+          <a href="sz_transit.html">Tolls &amp; Transit</a>
+          <a href="sz_expansion.html">Widening the Canal</a>
+          <a href="sz_economy.html">The Canal &amp; Egypt</a>
+          <a href="sz_evergiven.html">The Ever Given</a>
+          <a href="sz_authority.html">The Authority</a>
+        </div>
+      </div>
+
+      <!-- 09 ABOARD MARITERRA -->
+      <div class="nav-item">
+        <a class="nav-link" href="about.html">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.4 1.9c-1.2 1-1.9 1.4-1.9 3.1M12 17.5h.01"/></svg>
+          Aboard MARITERRA
+        </a>
+      </div>
+
+    </nav>
+
+    <!-- SEARCH + ACCOUNT -->
+    <div class="nav-actions">
+      <form class="search-box" id="searchForm" role="search">
+        <input type="search" id="siteSearch" placeholder="Search" aria-label="Search MARITERRA">
+        <button type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+      </form>
+
+      <a href="signup.html" class="account-btn signin-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="9" cy="8" r="3.5"/>
+          <path d="M3 20c.5-3.5 2.5-5.5 6-5.5 1.5 0 2.7.3 3.7 1"/>
+          <path d="M18 13v8m-4-4h8"/>
+        </svg>
+        Sign In
+      </a>
+
+      <a href="login.html" class="account-btn login-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M10 17l5-5-5-5M15 12H3"/>
+          <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/>
+        </svg>
+        Login
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+</section><!-- /hero -->
+
+<!-- SEARCH RESULTS -->
+<section class="srch-wrap">
+  <h1>Search MARITERRA</h1>
+  <p class="srch-sub">Type in the search box above, in English or Arabic. Results update as you type.</p>
+  <div class="srch-count" id="srchCount" role="status"></div>
+  <div id="srchResults"></div>
+
+  <section class="websec" id="webSec" hidden aria-label="Search the web">
+    <h2 class="web-h">Search the web</h2>
+    <p class="web-sub">These results come from outside MARITERRA. The buttons open Google, Google Scholar or Bing in a new tab with the same words.</p>
+    <div class="web-engines">
+      <a class="web-btn" id="engGoogle" target="_blank" rel="noopener noreferrer">Google</a>
+      <a class="web-btn" id="engScholar" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a class="web-btn" id="engBing" target="_blank" rel="noopener noreferrer">Bing</a>
+    </div>
+    <div class="web-ai" id="webAI" hidden>
+      <div class="web-tag-h">Summary from the web <span class="web-tag">external</span></div>
+      <div class="web-ai-status" id="webAIStatus"></div>
+      <div class="web-ai-text" id="webAIText"></div>
+      <div class="web-srcs" id="webSources" hidden></div>
+    </div>
+    <div class="web-wiki" id="webWiki" hidden>
+      <div class="web-tag-h">From Wikipedia <span class="web-tag">external</span></div>
+      <div id="webWikiList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>
+    © 2026 MARITERRA. All rights reserved.
+    &nbsp;|&nbsp; Designed &amp; Developed by
+    <a href="#home">Engineer Zeinab Mohamed</a>
+  </p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const navbar = document.querySelector(".navbar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const dropdownItems = navbar.querySelectorAll(".nav-item.has-dropdown");
+  const dropdownTriggers = navbar.querySelectorAll(".dropdown-trigger");
+  const searchForm = document.getElementById("searchForm");
+  const searchInput = document.getElementById("siteSearch");
+
+  /* Keep this value synchronized with the CSS breakpoint. */
+  const mobileBreakpoint = 1150;
+
+  /* MOBILE MENU */
+
+  function openMobileMenu() {
+    navLinks.classList.add("mobile-open");
+    menuToggle.classList.add("menu-active");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
+    document.body.classList.add("navigation-open");
+  }
+
+  function closeMobileMenu() {
+    navLinks.classList.remove("mobile-open");
+    menuToggle.classList.remove("menu-active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    document.body.classList.remove("navigation-open");
+    closeAllDropdowns();
+  }
+
+  menuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    if (navLinks.classList.contains("mobile-open")) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
+  /* DROPDOWN MENUS */
+
+  function closeAllDropdowns(except = null) {
+    dropdownItems.forEach((item) => {
+      if (item === except) return;
+
+      item.classList.remove("open");
+
+      const trigger = item.querySelector(".dropdown-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function toggleDropdown(item) {
+    const wasOpen = item.classList.contains("open");
+    closeAllDropdowns();
+
+    if (!wasOpen) {
+      item.classList.add("open");
+      const trigger = item.querySelector(".dropdown-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  dropdownTriggers.forEach((trigger) => {
+    const parent = trigger.closest(".nav-item");
+
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleDropdown(parent);
+    });
+
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        closeAllDropdowns();
+        parent.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+        parent.querySelector(".dropdown a")?.focus();
+      }
+    });
+  });
+
+  /* KEYBOARD NAVIGATION INSIDE DROPDOWNS */
+
+  dropdownItems.forEach((item) => {
+    const links = item.querySelectorAll(".dropdown a");
+
+    links.forEach((link, index) => {
+      link.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          (links[index + 1] || links[0]).focus();
+        }
+
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          (links[index - 1] || links[links.length - 1]).focus();
+        }
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeAllDropdowns();
+          item.querySelector(".dropdown-trigger")?.focus();
+        }
+      });
+    });
+  });
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+
+  document.addEventListener("click", (event) => {
+    if (!navbar.contains(event.target)) {
+      closeAllDropdowns();
+
+      if (window.innerWidth <= mobileBreakpoint) {
+        closeMobileMenu();
+      }
+    }
+  });
+
+  /* ESCAPE */
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAllDropdowns();
+
+      if (window.innerWidth <= mobileBreakpoint) {
+        closeMobileMenu();
+      }
+    }
+  });
+
+  /* CLOSE MOBILE MENU AFTER SELECTING A DESTINATION */
+
+  navLinks.querySelectorAll("a:not(.dropdown-trigger)").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth <= mobileBreakpoint) {
+        closeMobileMenu();
+      }
+    });
+  });
+
+  /* SEARCH */
+
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const query = searchInput.value.trim();
+    if (!query) {
+      searchInput.focus();
+      return;
+    }
+
+    window.location.href = "search.html?q=" + encodeURIComponent(query);
+  });
+
+  /* ACTIVE NAVIGATION */
+
+  function normalizePath(path) {
+    const clean = path.split("?")[0].split("#")[0];
+    if (!clean || clean === "/") return "index.html";
+    return clean.split("/").pop().toLowerCase();
+  }
+
+  const currentPage = normalizePath(window.location.pathname);
+
+  navbar.querySelectorAll(".nav-link, .dropdown a").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#")) return;
+
+    if (normalizePath(href) === currentPage) {
+      link.classList.add("active");
+
+      const parent = link.closest(".nav-item.has-dropdown");
+      if (parent) {
+        parent.querySelector(".dropdown-trigger")?.classList.add("active");
+      }
+    }
+  });
+
+  /* RESIZE RESET */
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > mobileBreakpoint) {
+      closeMobileMenu();
+    }
+  });
+});
+</script>
+
+<script>
+(function(){
+  var MT_INDEX = [
+{u:"index.html",t:"Home",s:"Home",k:"home index الرئيسية البداية"},
+{u:"academics.html",t:"Academic Hub",s:"Academics",k:"academic hub academics أكاديميات تعليم دراسة أكاديمي"},
+{u:"disciplines.html",t:"Maritime Disciplines",s:"Academics",k:"maritime disciplines disciplines تخصصات بحرية علوم"},
+{u:"learning-pathways.html",t:"Learning Pathways",s:"Academics",k:"learning pathways learning pathways مسارات تعلم طريق"},
+{u:"learning-foundations.html",t:"Learning Foundations",s:"Academics",k:"learning foundations learning foundations أساسيات التعلم"},
+{u:"technology.html",t:"Technology Overview",s:"Technology & Engineering",k:"technology overview technology تقنيات تكنولوجيا هندسة"},
+{u:"marine-robotics.html",t:"Marine Robotics",s:"Technology & Engineering",k:"marine robotics marine robotics روبوتات بحرية"},
+{u:"smart-navigation.html",t:"Smart Navigation",s:"Technology & Engineering",k:"smart navigation smart navigation ملاحة ذكية"},
+{u:"autonomous-ships.html",t:"Autonomous Ships",s:"Technology & Engineering",k:"autonomous ships autonomous ships سفن ذاتية القيادة بدون طاقم"},
+{u:"artificial-intelligence.html",t:"Artificial Intelligence",s:"Technology & Engineering",k:"artificial intelligence artificial intelligence ذكاء اصطناعي"},
+{u:"marine-engineering-hub.html",t:"Marine Engineering Technology",s:"Technology & Engineering",k:"marine engineering technology marine engineering hub هندسة بحرية محركات"},
+{u:"meh-future-fuels.html",t:"Future Fuels & Clean Shipping",s:"Technology & Engineering",k:"future fuels & clean shipping meh future fuels وقود المستقبل وقود نظيف"},
+{u:"navigation-operations.html",t:"Navigation & Operations Overview",s:"Navigation & Vessel Design",k:"navigation & operations overview navigation operations ملاحة عمليات"},
+{u:"bridge-operations.html",t:"Bridge Operations",s:"Navigation & Vessel Design",k:"bridge operations bridge operations غرفة القيادة عمليات الجسر"},
+{u:"ship-handling.html",t:"Ship Handling",s:"Navigation & Vessel Design",k:"ship handling ship handling مناورة السفن قيادة"},
+{u:"ecdis.html",t:"ECDIS & Integrated Systems",s:"Navigation & Vessel Design",k:"ecdis & integrated systems ecdis خرائط إكديس أنظمة ملاحية"},
+{u:"maritime-industry.html",t:"Maritime Industry Overview",s:"Maritime Industry & Directory",k:"maritime industry overview maritime industry صناعة بحرية"},
+{u:"shipping.html",t:"Shipping & Ship Operations",s:"Maritime Industry & Directory",k:"shipping & ship operations shipping شحن سفن عمليات"},
+{u:"shipyards.html",t:"Shipyards & Shipbuilding",s:"Maritime Industry & Directory",k:"shipyards & shipbuilding shipyards ترسانات بناء سفن"},
+{u:"global-maritime-directory.html",t:"Global Maritime Directory",s:"Maritime Industry & Directory",k:"global maritime directory global maritime directory دليل بحري عالمي"},
+{u:"world-ports.html",t:"World Ports",s:"Maritime Industry & Directory",k:"world ports world ports موانئ العالم مواني"},
+{u:"global-shipyards.html",t:"Global Shipyards",s:"Maritime Industry & Directory",k:"global shipyards global shipyards ترسانات عالمية"},
+{u:"maritime-universities.html",t:"Maritime Universities",s:"Maritime Industry & Directory",k:"maritime universities maritime universities جامعات بحرية دراسة"},
+{u:"maritime-researchers.html",t:"Researchers & Scientists",s:"Maritime Industry & Directory",k:"researchers & scientists maritime researchers باحثون علماء أبحاث"},
+{u:"learning-platforms.html",t:"Learning Platforms",s:"Maritime Industry & Directory",k:"learning platforms learning platforms منصات تعلم كورسات"},
+{u:"maritime-educators.html",t:"Maritime Educators",s:"Maritime Industry & Directory",k:"maritime educators maritime educators معلمون مدربون بحريون"},
+{u:"maritime-publications.html",t:"Publications",s:"Maritime Industry & Directory",k:"publications maritime publications منشورات كتب مقالات"},
+{u:"safety-maritime-law.html",t:"Safety & Maritime Law Overview",s:"Safety, Law & Environment",k:"safety & maritime law overview safety maritime law سلامة قانون بحري"},
+{u:"emergency-management.html",t:"Emergency Management",s:"Safety, Law & Environment",k:"emergency management emergency management إدارة طوارئ"},
+{u:"port-state-control.html",t:"Port State Control",s:"Safety, Law & Environment",k:"port state control port state control رقابة دولة الميناء تفتيش"},
+{u:"ship-security.html",t:"Ship Security (ISPS)",s:"Safety, Law & Environment",k:"ship security (isps) ship security أمن السفن"},
+{u:"maritime-cyber-security.html",t:"Maritime Cyber Security",s:"Safety, Law & Environment",k:"maritime cyber security maritime cyber security أمن سيبراني"},
+{u:"marine-pollution.html",t:"Marine Pollution",s:"Safety, Law & Environment",k:"marine pollution marine pollution تلوث بحري"},
+{u:"sustainable-shipping.html",t:"Sustainable Shipping",s:"Safety, Law & Environment",k:"sustainable shipping sustainable shipping شحن مستدام بيئة"},
+{u:"marine-conservation.html",t:"Marine Conservation",s:"Safety, Law & Environment",k:"marine conservation marine conservation حماية البيئة البحرية"},
+{u:"sz_overview.html",t:"Suez Canal Overview",s:"Suez Canal",k:"suez canal overview sz_overview قناة السويس نظرة عامة"},
+{u:"sz_history.html",t:"History of the Canal",s:"Suez Canal",k:"history of the canal sz_history تاريخ قناة السويس"},
+{u:"sz_route.html",t:"The Route & the Waterway",s:"Suez Canal",k:"the route & the waterway sz_route الممر الملاحي قناة السويس"},
+{u:"sz_transit.html",t:"Tolls & Transit",s:"Suez Canal",k:"tolls & transit sz_transit رسوم العبور قناة السويس"},
+{u:"sz_expansion.html",t:"Widening the Canal",s:"Suez Canal",k:"widening the canal sz_expansion توسعة قناة السويس"},
+{u:"sz_economy.html",t:"The Canal & Egypt",s:"Suez Canal",k:"the canal & egypt sz_economy قناة السويس ومصر الاقتصاد"},
+{u:"sz_evergiven.html",t:"The Ever Given",s:"Suez Canal",k:"the ever given sz_evergiven إيفر جيفن جنوح"},
+{u:"sz_authority.html",t:"The Authority",s:"Suez Canal",k:"the authority sz_authority هيئة قناة السويس"},
+{u:"about.html",t:"Aboard MARITERRA",s:"About",k:"about mariterra aboard على متن ماريتيرا عن الموقع زينب تواصل ماريتيرا"},
+{u:"login.html",t:"Login",s:"Account",k:"login login دخول تسجيل دخول"},
+{u:"signup.html",t:"Sign Up",s:"Account",k:"sign up signup حساب جديد تسجيل"}
+  ];
+  function norm(s){
+    return (s||"").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[\u0623\u0625\u0622\u0627]/g,"\u0627")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/\u0649/g,"\u064A");
+  }
+  var box = document.getElementById("siteSearch");
+  var out = document.getElementById("srchResults");
+  var cnt = document.getElementById("srchCount");
+  function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+  function run(q){
+    q = (q||"").trim();
+    var toks = norm(q).split(/\s+/).filter(Boolean);
+    var hits = !toks.length ? MT_INDEX : MT_INDEX.filter(function(e){
+      var hay = norm(e.t+" "+e.s+" "+e.k+" "+e.u);
+      return toks.every(function(t){ return hay.indexOf(t)!==-1; });
+    });
+    cnt.textContent = !toks.length
+      ? "All pages ("+hits.length+")"
+      : (hits.length ? hits.length+" result"+(hits.length>1?"s":"")+" for “"+q+"”" : "");
+    webRun(toks.length ? q : "");
+    if(toks.length && !hits.length){
+      out.innerHTML = '<div class="srch-none">No results for “'+esc(q)+'”. Try different words, in English or Arabic.</div>';
+      return;
+    }
+    out.innerHTML = hits.map(function(e){
+      return '<a class="srch-item" href="'+e.u+'"><div class="st">'+esc(e.s)+'</div><div class="tt">'+esc(e.t)+'</div><div class="uu">'+esc(e.u)+'</div></a>';
+    }).join("");
+  }
+  /* ---- Search the web: results from outside MARITERRA ---- */
+  var WEB_EP = ["/api/websearch", "http://localhost:3000/api/websearch"];
+  var webSec = document.getElementById("webSec"),
+      engG = document.getElementById("engGoogle"),
+      engS = document.getElementById("engScholar"),
+      engB = document.getElementById("engBing"),
+      webAI = document.getElementById("webAI"),
+      webAIStatus = document.getElementById("webAIStatus"),
+      webAIText = document.getElementById("webAIText"),
+      webSources = document.getElementById("webSources"),
+      webWiki = document.getElementById("webWiki"),
+      webWikiList = document.getElementById("webWikiList");
+  var webTimer = null, webSeq = 0, webCache = {};
+
+  function webLinks(q){
+    var e = encodeURIComponent(q);
+    if(engG) engG.href = "https://www.google.com/search?q=" + e;
+    if(engS) engS.href = "https://scholar.google.com/scholar?q=" + e;
+    if(engB) engB.href = "https://www.bing.com/search?q=" + e;
+  }
+  function webAsk(i, q, lang){
+    if(i >= WEB_EP.length) return Promise.reject(new Error("no endpoint"));
+    var ctl = new AbortController(), timer = setTimeout(function(){ ctl.abort(); }, 14000);
+    return fetch(WEB_EP[i], {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ q:q, lang:lang }),
+      signal: ctl.signal
+    }).then(function(r){
+      clearTimeout(timer);
+      if(!r.ok) return webAsk(i+1, q, lang);
+      return r.json();
+    }).catch(function(){ clearTimeout(timer); return webAsk(i+1, q, lang); });
+  }
+  function webRender(j, q){
+    var hasAI = !!(j && j.ai && j.answer), srcs = (j && j.sources) || [], items = (j && j.results) || [];
+    if(hasAI){
+      webAI.hidden = false;
+      webAIStatus.textContent = "";
+      webAIText.textContent = j.answer;
+      webSources.innerHTML = srcs.map(function(s, i){
+        var label = (s.title ? s.title + " - " : "") + s.url;
+        return '<a class="web-src" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+(i+1)+". "+esc(label)+'</a>';
+      }).join("");
+      webSources.hidden = !srcs.length;
+    } else {
+      webAI.hidden = true;
+      webAIText.textContent = "";
+      webSources.innerHTML = "";
+    }
+    if(items.length){
+      webWiki.hidden = false;
+      webWikiList.innerHTML = items.map(function(it){
+        return '<a class="wiki-item" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer"><div class="tt">'+esc(it.title)+'</div><div class="sn">'+esc(it.snippet||"")+'</div><div class="uu">'+esc(it.source||"")+'</div></a>';
+      }).join("");
+    } else if(!hasAI){
+      webWiki.hidden = false;
+      webWikiList.innerHTML = '<div class="srch-none" style="padding:18px 0;text-align:left">No open-web results came back for this query. The buttons above search the whole web.</div>';
+    } else {
+      webWiki.hidden = true;
+      webWikiList.innerHTML = "";
+    }
+  }
+  function webRun(q){
+    if(!webSec) return;
+    q = (q||"").trim();
+    if(!q){ webSec.hidden = true; return; }
+    webSec.hidden = false;
+    webLinks(q);
+    clearTimeout(webTimer);
+    if(webCache[q]){ webRender(webCache[q], q); return; }
+    var seq = ++webSeq, lang = /[\u0600-\u06FF]/.test(q) ? "ar" : "en";
+    webAI.hidden = false;
+    webAIStatus.textContent = "Looking outside the site...";
+    webAIText.textContent = "";
+    webSources.innerHTML = "";
+    webSources.hidden = true;
+    webWiki.hidden = true;
+    webWikiList.innerHTML = "";
+    webTimer = setTimeout(function(){
+      webAsk(0, q, lang).then(function(j){
+        if(seq !== webSeq) return;
+        webCache[q] = j;
+        webRender(j, q);
+      }).catch(function(){ if(seq === webSeq) webAI.hidden = true; });
+    }, 550);
+  }
+
+  var q0 = new URLSearchParams(location.search).get("q") || "";
+  if(q0 && box) box.value = q0;
+  run(q0);
+  if(box) box.addEventListener("input", function(){ run(box.value); });
+})();
+</script>
+
+
+<script src="auth.js"></script>
+<script src="marina.js" defer></script>
+</body>
+</html>
